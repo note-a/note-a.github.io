@@ -198,7 +198,7 @@ body.nogl #nogl{display:block;}
 </div>
 <div class="hud" id="h-br"><div id="tgt">NO TARGET</div><div id="tgt-s">HOVER A FEED TO HIJACK</div></div>
 <div class="hud" id="h-help">DRAG · SCROLL TO MOVE &nbsp;/&nbsp; CLICK FEED TO BREACH</div>
-<div class="hud" id="h-l">THE MEASURER IS MEASURED</div>
+<div class="hud" id="h-l">THE MEASURER IS MEASURED · SUSPENDED GAZE</div>
 <div class="hud" id="h-r">12 FEEDS · 1 OBSERVER · 0 EXIT</div>
 
 <div id="ret"><div class="c"></div><div class="k" id="ret-k">TRK 0000 0000</div></div>
@@ -464,8 +464,8 @@ function buildRacks(){
 }
 buildRacks();
 
-/* ══ FOREGROUND BOKEH (off) ══ */
-if(false){
+/* ══ FOREGROUND BOKEH ══ */
+{
   const N=isMob?18:40,p=new Float32Array(N*3),s=new Float32Array(N);
   for(let i=0;i<N;i++){p[i*3]=(Math.random()-.5)*7;p[i*3+1]=-0.5+Math.random()*4.5;p[i*3+2]=(isMob?14:5)+Math.random()*4.5;s[i]=Math.random();}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('aS',new THREE.BufferAttribute(s,1));
@@ -829,7 +829,7 @@ const tubes=[];
 {
   const tg=new THREE.BoxGeometry(isMob?2.2:4.2,0.04,0.09);
   const zs=isMob?[-2,-6,-10]:[-1,-4.2,-7.4];
-  if(false)zs.forEach((z,k)=>[-1,1].forEach(sx=>{
+  zs.forEach((z,k)=>[-1,1].forEach(sx=>{
     if(isMob&&sx>0)return;
     const t=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({color:0x5fbf80}));
     t.position.set(isMob?0:sx*3.1,6.2,z);scene.add(t);
@@ -1103,6 +1103,35 @@ function drawPanel(p,t){
   }
   panels.forEach(p=>drawPanel(p,0));
 })();
+
+
+/* ══ SIDE LED COLUMNS (blinking dots on both flanks) ══ */
+{
+  const P=[],S=[],C=[];
+  const edgeS=1.5*(MW+GX)+MW/2+GX*0.8;
+  const cols=isMob?[]:[edgeS,edgeS+0.16,edgeS+GX*1.6+2.05+0.22,edgeS+GX*1.6+2.05+0.36];
+  [-1,1].forEach(side=>cols.forEach((sArc,ci)=>{
+    const th=side*sArc/ARC_R,R0=ARC_R-0.2;
+    for(let y=WALL_BOT-0.7;y<WALL_TOP+0.6;y+=0.085){
+      for(let j=0;j<2;j++){
+        if(Math.random()<.3)continue;
+        const r=R0-0.02*j;
+        P.push(Math.sin(th)*r+side*Math.cos(th)*0.035*j,y,ARC_Z-Math.cos(th)*r+Math.sin(Math.abs(th))*0.035*j);
+        S.push(Math.random());C.push(Math.random()<.14?1:0);
+      }
+    }
+  }));
+  if(P.length){
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(S,1));g.setAttribute('aC',new THREE.Float32BufferAttribute(C,1));
+    scene.add(new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:U,
+      vertexShader:`uniform float uT,uPR;attribute float aS,aC;varying float vA,vC;void main(){vC=aC;
+        float r=floor(uT*(1.5+aS*10.)+aS*50.);vA=.25+.75*step(.4,fract(sin(r*12.9+aS*78.)*4375.));
+        vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=3.2*uPR*(9./-mv.z);}`,
+      fragmentShader:`varying float vA,vC;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
+        vec3 c=mix(vec3(.2,1.,.45),vec3(1.,.75,.23),vC);gl_FragColor=vec4(c,vA*(1.-d*1.6));}`})));
+  }
+}
 
 /* ══ CCTV CAMERA (tracks you) ══ */
 const cctv=new THREE.Group();
