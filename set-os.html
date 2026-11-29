@@ -667,10 +667,10 @@ void main(){
   }
   float l=dot(c,vec3(.299,.587,.114));
   if(uType>1.5){l=h(floor(uv*vec2(400.,250.))+floor(uT*30.))*.8;}
-  l=smoothstep(.02,1.,l);
+  l=smoothstep(.03,1.,l);l=pow(l,1.15);
   float n=h(uv*vec2(800.,500.)+fract(uT*13.))-.5;
   l+=n*(.06+uHack*.5);
-  vec3 col=mix(vec3(l),vec3(l)*vec3(.62,1.,.74),.55)*1.05;
+  vec3 col=vec3(.06,1.,.30)*l*1.15+vec3(.0,.03,.012);
   float roll=fract(uv.y*.9-uT*.07);col*=.93+.07*smoothstep(.0,.05,roll)*smoothstep(.18,.05,roll)+.02;
   float il=mod(floor(gl_FragCoord.y),2.);col*=.93+.07*il;
   col*=smoothstep(.8,.25,length(cc)*1.15);
