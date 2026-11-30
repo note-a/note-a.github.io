@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SET.OS — CCTV INTRUSION</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script type="importmap">
 {"imports":{
   "three":"https://unpkg.com/three@0.170.0/build/three.module.js",
@@ -61,8 +61,8 @@ body.aim{cursor:none;}
 #tgt-s{margin-top:6px;}
 #hc{left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);text-align:center;opacity:0;transition:opacity .18s,transform .18s;}
 #hc.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
-#hc-t{font-family:'JetBrains Mono',monospace;font-weight:300;font-size:18px;letter-spacing:2px;text-transform:lowercase;color:#d8ffe4;line-height:1;text-shadow:0 0 8px #000,0 0 3px #000,0 0 14px rgba(0,218,64,.45);}
-#hc-s{margin-top:8px;font-family:'JetBrains Mono',monospace;font-weight:300;font-size:11px;letter-spacing:1px;text-transform:lowercase;color:rgba(200,255,215,.75);text-shadow:0 0 6px #000,0 0 2px #000;}
+#hc-t{font-family:'Space Mono',monospace;font-weight:400;font-size:18px;letter-spacing:2px;text-transform:lowercase;color:#d8ffe4;line-height:1;text-shadow:0 0 8px #000,0 0 3px #000,0 0 14px rgba(0,218,64,.45);}
+#hc-s{margin-top:8px;font-family:'Space Mono',monospace;font-weight:400;font-size:11px;letter-spacing:1px;text-transform:lowercase;color:rgba(200,255,215,.75);text-shadow:0 0 6px #000,0 0 2px #000;}
 #h-help{left:50%;top:26px;transform:translateX(-50%);opacity:.7;}
 #h-l,#h-r{display:none;}
 #h-l{left:22px;transform:translateY(-50%);}
@@ -395,14 +395,14 @@ const FEEDS=[
     }`});
   const f=new THREE.Mesh(new THREE.PlaneGeometry(160,160),m);f.rotation.x=-Math.PI/2;f.position.y=-2.2;f.renderOrder=2;scene.add(f);
   if(!isMob){
-    const refl=new Reflector(new THREE.PlaneGeometry(40,30),{clipBias:0.003,textureWidth:innerWidth*0.5,textureHeight:innerHeight*0.5,color:0x4a5a4e});
+    const refl=new Reflector(new THREE.PlaneGeometry(40,30),{clipBias:0.003,textureWidth:innerWidth*0.5,textureHeight:innerHeight*0.5,color:0x0c100d});
     refl.material.depthWrite=false;refl.rotation.x=-Math.PI/2;refl.position.set(0,-2.21,-2);scene.add(refl);scene.userData.refl=refl;
     // fade/darken reflection toward edges + subtle wet streaks
     const dim=new THREE.Mesh(new THREE.PlaneGeometry(40,30),new THREE.ShaderMaterial({transparent:true,depthWrite:false,
       vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader:`varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
         void main(){vec2 p=(vUv-vec2(.5,.62))*vec2(1.,1.6);float d=length(p);float n=h(floor(vUv*vec2(300.,40.)));
-        float a=smoothstep(.12,.55,d)*.9+.25+n*.12;gl_FragColor=vec4(0.,0.,0.,clamp(a,0.,1.));}`}));
+        float a=smoothstep(.12,.55,d)*.9+.62+n*.08;gl_FragColor=vec4(0.,0.,0.,clamp(a,0.,1.));}`}));
     dim.rotation.x=-Math.PI/2;dim.position.set(0,-2.205,-2);dim.renderOrder=1;scene.add(dim);
   }else{
     // mobile: fake light pools under the wall
@@ -1121,14 +1121,15 @@ function drawPanel(p,t){
   if(!isMob){
     ['L','R'].forEach(side=>{
       const sgn=side==='L'?-1:1;
-      const s=sgn*(1.5*(MW+GX)+MW/2+GX*1.6+PW/2);
-      const th=s/ARC_R,Rr=ARC_R-0.25;
-      const defs=PANEL_DEFS[side],total=defs.reduce((a,d)=>a+d[1],0)+(defs.length-1)*0.12;
-      let y=WALL_TOP+0.1;
+      const SC=0.78;
+      const s=sgn*(1.5*(MW+GX)+MW/2+GX*0.7+PW*SC/2);
+      const th=s/ARC_R,Rr=ARC_R-0.1;
+      const defs=PANEL_DEFS[side],total=defs.reduce((a,d)=>a+d[1],0)*SC+(defs.length-1)*0.1;
+      let y=(WALL_TOP+WALL_BOT)/2+total/2;
       defs.forEach(([kind,h,opt])=>{
-        const p=makePanel(kind,PW,h,opt);
-        p.grp.position.set(Math.sin(th)*Rr,y-h/2,ARC_Z-Math.cos(th)*Rr);p.grp.rotation.y=-th;
-        scene.add(p.grp);y-=h+0.12;
+        const p=makePanel(kind,PW,h,opt);p.grp.scale.setScalar(SC);
+        p.grp.position.set(Math.sin(th)*Rr,y-h*SC/2,ARC_Z-Math.cos(th)*Rr);p.grp.rotation.y=-th;
+        scene.add(p.grp);y-=h*SC+0.1;
       });
     });
   }else{
@@ -1379,7 +1380,7 @@ addEventListener('resize',()=>{
   renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);
   baseZ=computeBaseZ();buildEdgeLEDs();});
 function computeBaseZ(){
-  const wallW=COLS*(MW+GX)+(isMob?0.4:7.2);
+  const wallW=COLS*(MW+GX)+(isMob?0.4:2.4);
   const wallZ=ARC_Z-ARC_R;
   const hFov=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect);
   const dW=(wallW/2)/Math.tan(hFov/2);
@@ -1395,10 +1396,10 @@ function buildEdgeLEDs(){
   const d=40,th=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),hw=th*camera.aspect*d,hh=th*d,sp=0.036*d/3;
   const P=[],S=[];
   // far left / far right edges
-  [-1,1].forEach(sd=>{for(let c=0;c<8;c++){const x=sd*(hw*0.955-c*sp);
-    for(let y=-hh*0.95;y<hh*0.6;y+=sp){if(Math.random()<.35)continue;P.push(x,y,-d);S.push(Math.random());}}});
+
   // bottom
-  for(let r=0;r<12;r++){const y=-hh*0.95+r*sp;for(let x=-hw*0.955+8*sp;x<hw*0.955-8*sp;x+=sp){if(Math.random()<.35)continue;P.push(x,y,-d);S.push(Math.random());}}
+
+  if(!P.length)return;
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(S,1));
   const pts=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:true,blending:THREE.AdditiveBlending,uniforms:U,fog:false,
@@ -1409,9 +1410,29 @@ function buildEdgeLEDs(){
   pts.frustumCulled=false;pts.renderOrder=999;edgeLED.add(pts);
 }
 buildEdgeLEDs();
+if(!isMob){
+  const P=[],S=[],B=[],sp=0.06,wallE=1.5*(MW+GX)+MW/2+GX*0.7+2.05*0.78;
+  const put=(s0,y,b)=>{if(Math.random()<.3)return;const th=s0/ARC_R,R0=ARC_R-0.05;P.push(Math.sin(th)*R0,y,ARC_Z-Math.cos(th)*R0);S.push(Math.random());B.push(b);};
+  [-1,1].forEach(sd=>{for(let s0=wallE+0.1;s0<wallE+1.8;s0+=sp)for(let y=-2.15;y<WALL_TOP+0.3;y+=sp)put(sd*s0,y,1+(s0-wallE-0.1)/1.7);});
+  for(let s0=-(wallE+0.1);s0<wallE+0.1;s0+=sp)for(let y=-2.15;y<WALL_BOT-0.35;y+=sp)put(s0,y,0);
+
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(S,1));g.setAttribute('aB',new THREE.Float32BufferAttribute(B,1));
+  scene.add(new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:U,fog:false,
+    vertexShader:`uniform float uT,uPR;attribute float aS,aB;varying float vA;void main(){
+      float r=floor(uT*(1.5+aS*8.)+aS*50.);vA=(.45+.55*step(.45,fract(sin(r*12.9+aS*78.)*4375.)))*mix(1.,.08+.55*clamp(aB-1.,0.,1.),step(.5,aB));
+      vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=4.5*uPR*(10./-mv.z);}`,
+    fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(.3,1.,.5,vA*(1.-d*1.3)*1.3);}`})));
+  // soft bleed halo (like the floor reflection)
+  scene.add(new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:U,fog:false,
+    vertexShader:`uniform float uT,uPR;attribute float aS,aB;varying float vA;void main(){
+      float r=floor(uT*(1.5+aS*8.)+aS*50.);vA=(.4+.6*step(.45,fract(sin(r*12.9+aS*78.)*4375.)))*mix(1.,.4+2.2*clamp(aB-1.,0.,1.),step(.5,aB));
+      vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=mix(18.,26.,step(.5,aB))*uPR*(10./-mv.z);}`,
+    fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(.2,1.,.45,vA*.05*pow(1.-d*2.,2.));}`})));
+}
 
 const look=new THREE.Vector3(0,1.6,ARC_Z-ARC_R);
-camera.position.set(0,5.2,baseZ+9);let introT=-1;
+camera.position.set(0,3.4,baseZ+3);let introT=-1;
 
 /* ══ ambient log ══ */
 const AMB=[
@@ -1457,8 +1478,8 @@ function loop(){
     const ik=introT<0?0:Math.min(1,(t-introT)/3.2),ie=1-Math.pow(1-ik,3);
     const orb=Math.sin(t*0.07)*(isMob?0.5:1.3);
     const tx=isMob?orb+Math.sin(t*.15)*.3:orb+mS.x*2.0;
-    const ty=1.6+panY+(isMob?Math.sin(t*.11)*.15:mS.y*1.1+Math.sin(t*0.11)*0.2)+(1-ie)*3.6;
-    const tz=baseZ-dolly+(1-ie)*9-(isMob?0:Math.abs(mS.x)*0.4);
+    const ty=1.6+panY+(isMob?Math.sin(t*.11)*.15:mS.y*1.1+Math.sin(t*0.11)*0.2)+(1-ie)*1.6;
+    const tz=baseZ-dolly+(1-ie)*3-(isMob?0:Math.abs(mS.x)*0.4);
     const k=introT<0?0.02:(ik<1?0.12:0.05);
     camera.position.x+=(tx-camera.position.x)*k;
     camera.position.y+=(ty-camera.position.y)*k;
