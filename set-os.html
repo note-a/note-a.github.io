@@ -90,6 +90,20 @@ body.aim #ret{display:block;}
 #boot .skip{position:fixed;right:8vw;bottom:8vh;font-size:12px;color:rgba(120,230,155,.5);}
 
 /* case file */
+#pop{position:fixed;inset:0;z-index:820;display:flex;align-items:center;justify-content:center;background:rgba(0,6,2,.78);opacity:0;pointer-events:none;transition:opacity .25s;}
+#pop.show{opacity:1;pointer-events:auto;}
+#pop .win{width:min(980px,92vw);border:1px solid rgba(0,218,64,.7);background:#000a03;box-shadow:0 0 50px rgba(0,218,64,.18),0 0 0 1px #000;transform:scale(.96);transition:transform .25s;}
+#pop.show .win{transform:scale(1);}
+#pop .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(0,218,64,.14);border-bottom:1px solid rgba(0,218,64,.45);font:700 13px var(--mono);color:var(--g);letter-spacing:1px;}
+#pop .bar span:last-child{cursor:pointer;padding:4px 6px;}
+#pop .bar span:last-child:hover{color:#e8fff0;}
+#pop canvas{display:block;width:100%;height:auto;}
+#pop .info{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:12px 14px;border-top:1px solid rgba(0,218,64,.35);font:400 13px/1.6 var(--mono);color:rgba(210,255,222,.85);}
+#pop .info p{margin:0;max-width:62ch;}
+#pop .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+#pop .acts button{background:var(--g);color:#001a08;border:0;font:700 12px var(--mono);padding:9px 14px;cursor:pointer;letter-spacing:.5px;white-space:nowrap;}
+#pop .acts button:hover{background:#7dffad;}
+@media(max-width:767px){#pop .info{flex-direction:column;align-items:flex-start;}}
 #case{position:fixed;inset:0;z-index:800;display:flex;align-items:center;justify-content:center;background:rgba(0,6,2,.82);
   opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px);}
 #case.show{opacity:1;pointer-events:auto;}
@@ -207,6 +221,7 @@ body.nogl #nogl{display:block;}
 
 <div id="ret"><div class="c"></div><div class="k" id="ret-k">TRK 0000 0000</div></div>
 
+<div id="pop"><div class="win"><div class="bar"><span id="pop-t">—</span><span onclick="closePop()">[ X ]</span></div><canvas id="pop-c"></canvas><div class="info"><p id="pop-d"></p><div class="acts" id="pop-a"></div></div></div></div>
 <div id="case"><div class="box">
   <div class="hd"><span>CASE FILE · SET / SET:INCLUSION</span><span>CLASSIFIED</span></div>
   <div class="x" onclick="closeCase()">[ X ]</div>
@@ -1306,7 +1321,7 @@ addEventListener('pointermove',e=>{
   mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));
   if(!isTouch)ndc.copy(mouse);
   ret.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
-  retK.textContent=`TRK ${pad(e.clientX,4)} ${pad(e.clientY,4)}`;
+  retK.textContent=`TRK ${pad(Math.round(e.clientX),4)} ${pad(Math.round(e.clientY),4)}`;
   if(dragY!==null){const dy=e.clientY-dragY;dragMoved+=Math.abs(dy);dragY=e.clientY;
     if(isMob)panYT=THREE.MathUtils.clamp(panYT+dy*0.012,PAN_MIN,PAN_MAX);else dollyT=THREE.MathUtils.clamp(dollyT-dy*0.01,-1.5,4);}
 });
@@ -1363,15 +1378,58 @@ function setPHover(p,u){
   pHover=p;
   if(p&&p!==prev){
     const lk=p.opt.links;
-    ret.classList.toggle('lock',!!lk);
+    ret.classList.toggle('lock',true);
     if(lk){tgt.textContent=p.opt.name;tgt.classList.add('on');tgtS.textContent=lk.length>1?'G.01 GROUND AND NEEDLE / G.02 AUTO MASS':'UNATTRIBUTABLE IMAGE LAB';
       log(`mount ${p.opt.name.toLowerCase().replace(/ /g,'_')} … ok`,'ok');}
     else{tgt.textContent=({inter:'F.01 · INTERSECTION',contour:'F.02 · CONTOUR FIELD',data:'F.03 · DATA',radar:'F.04 · SVA RADAR',analysis:'F.04 · ANALYSIS'})[p.kind]||'';tgt.classList.add('on');tgtS.textContent='READ-ONLY TELEMETRY';}
   }
   if(!p&&prev&&!hover){ret.classList.remove('lock');tgt.textContent='NO TARGET';tgt.classList.remove('on');tgtS.textContent=isTouch?'TAP A FEED TO HIJACK':'HOVER A FEED TO HIJACK';}
 }
+const PDESC={
+  inter:['F.01 · INTERSECTION','SET ∩ SET:INCLUSION — instructions drawn from others\' photographs meet those drawn from my own. The overlap, |A∩B| = 32, is what this work tracks.'],
+  contour:['F.02 · CONTOUR FIELD','Density of matched frames across the archive. Peaks mark where the grammar holds most often; the section A–A′ cuts through the highest point.'],
+  data:['F.03 · DATA','Raw measurements of the intersection: cardinality, perimeter, elevation bands and gradient.'],
+  gallery:['G. · GALLERY','Two bodies of work. G.01 ground and needle — 438 selected photographs. G.02 auto mass — a spatial WebGL archive in three scenes.'],
+  radar:['F.04 · SVA RADAR','Four-axis morphology of the current specimen: DS · SD · SA · KV. The faint shape is the archive average.'],
+  analysis:['F.04 · ANALYSIS','Per-specimen verdict derived from the four axes — support, hold or drop. Specimens cycle in real time.'],
+  pilot:['PILOT CHANNEL','Unattributable image lab — the empty-set channel. Images that satisfy no instruction are logged here.']
+};
+let popP=null,popRAF=0;
+const popC=document.getElementById('pop-c'),popX=popC.getContext('2d');
+function popLoop(){
+  if(!popP)return;
+  const W=popC.width,H=popC.height,t=U.uT.value;
+  popX.fillStyle='#000a03';popX.fillRect(0,0,W,H);
+  popX.save();DRAW[popP.kind](popX,W,H,t,null);popX.restore();
+  popX.fillStyle='rgba(0,0,0,.12)';for(let y=0;y<H;y+=3)popX.fillRect(0,y,W,1);
+  popRAF=requestAnimationFrame(popLoop);
+}
+function openPop(p){
+  popP=p;const [tt,dd]=PDESC[p.kind]||[p.kind,''];
+  document.getElementById('pop-t').textContent=tt;document.getElementById('pop-d').textContent=dd;
+  const ratio=p.c.height/p.c.width;popC.width=1400;popC.height=Math.round(1400*Math.min(ratio,0.62));
+  const acts=document.getElementById('pop-a');acts.innerHTML='';
+  const lk=p.opt.links||[];
+  const names=p.kind==='gallery'?['OPEN G.01 ▶','OPEN G.02 ▶']:['OPEN PILOT.EXP ▶'];
+  lk.forEach((u,k)=>{const b=document.createElement('button');b.textContent=names[k]||'OPEN ▶';b.onclick=()=>{closePop();goPanel(p,u);};acts.appendChild(b);});
+  document.getElementById('pop').classList.add('show');
+  log(`open ${tt.toLowerCase()}`,'ok');
+  cancelAnimationFrame(popRAF);popLoop();
+}
+function closePop(){popP=null;cancelAnimationFrame(popRAF);document.getElementById('pop').classList.remove('show');}
+window.closePop=closePop;
+document.getElementById('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop();});
+addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
+function goPanel(p,url){
+  leaving=true;log(`OPEN ${url}`,'ok');
+  const sp=new THREE.Vector3();p.mesh.getWorldPosition(sp);
+  const nrm=new THREE.Vector3(0,0,1).applyQuaternion(p.mesh.getWorldQuaternion(new THREE.Quaternion()));
+  fly={t0:performance.now(),from:camera.position.clone(),to:sp.clone().add(nrm.multiplyScalar(2.2)),look0:look.clone(),look1:sp.clone()};
+  setTimeout(()=>leave(url),1050);
+}
 function panelActivate(p,u){
-  const lk=p.opt.links;if(!lk){log('telemetry is read-only','wr');return;}
+  openPop(p);return;
+  const lk=p.opt.links;
   const url=lk.length>1?lk[u<.5?0:1]:lk[0];
   leaving=true;log(`OPEN ${url}`,'ok');
   const sp=new THREE.Vector3();p.mesh.getWorldPosition(sp);
