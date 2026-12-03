@@ -481,12 +481,12 @@ buildRacks();
 
 /* ══ MONITOR WALL ══ */
 const COLS=isMob?2:4,ROWS=Math.ceil(FEEDS.length/COLS);
-const MW=isMob?2.3:2.45,MH=MW*0.62,GX=isMob?0.22:0.26,GY=isMob?0.3:0.34;
-const ARC_R=isMob?30:7.2,ARC_Z=isMob?24:0.2;
+const MW=isMob?2.3:2.45,MH=MW*0.62,GX=isMob?0.22:0.5,GY=isMob?0.3:0.34;
+const ARC_R=isMob?30:6.3,ARC_Z=isMob?24:0.2;
 const wall=new THREE.Group();scene.add(wall);
 const monitors=[];
 const loader=new THREE.TextureLoader();
-const bezelMat=[0x0b1a10,0x0b1a10,0x15301e,0x050a06,0x040805,0x020402].map(c=>new THREE.MeshBasicMaterial({color:c}));
+const bezelMat=[0x1a3d24,0x1a3d24,0x2f6e40,0x020402,0x040805,0x020402].map(c=>new THREE.MeshBasicMaterial({color:c}));
 const edgeMat=new THREE.LineBasicMaterial({color:GREEN,transparent:true,opacity:.28});
 const rowY=r=>(ROWS-1)/2*(MH+GY)-r*(MH+GY)+1.6;
 const WALL_TOP=rowY(0)+MH/2,WALL_BOT=rowY(ROWS-1)-MH/2;
@@ -769,15 +769,32 @@ FEEDS.forEach((f,i)=>{
   const grp=new THREE.Group();
   const th=((c-(COLS-1)/2)*(MW+GX))/ARC_R;
   const rr=r-(ROWS-1)/2;
-  const bulge=isMob?rr*rr*0.09:Math.abs(rr)*0.45;
-  grp.position.set(Math.sin(th)*(ARC_R-bulge),rowY(r)+(isMob?0:-rr*0.05),ARC_Z-Math.cos(th)*(ARC_R-bulge)+(isMob?0.35:0));
+  const bulge=isMob?rr*rr*0.09:Math.abs(rr)*0.85;
+  const jz=isMob?0:((c+r)%2?0.08:-0.02),jy=isMob?0:(((i*53)%5)/4-.5)*0.08;
+  grp.position.set(Math.sin(th)*(ARC_R-bulge-jz),rowY(r)+(isMob?0:-rr*0.08)+jy,ARC_Z-Math.cos(th)*(ARC_R-bulge-jz)+(isMob?0.35:0));
   grp.rotation.order='YXZ';
   grp.rotation.y=isMob?(c===0?0.28:-0.28):-th;
-  grp.rotation.x=isMob?-rr*0.07:-rr*0.2;
+  grp.rotation.x=isMob?-rr*0.07:-rr*0.4;
+  if(!isMob){grp.rotation.y+=(((i*29)%5)/4-.5)*0.05;grp.rotation.z=(((i*41)%5)/4-.5)*0.025;}
   const CH=0.09;
   // bezel w/ chin
-  const BD=isMob?0.22:0.4;
+  const BD=isMob?0.3:1.1;
   const bz=new THREE.Mesh(new THREE.BoxGeometry(MW+0.1,MH+0.1+CH,BD),bezelMat);bz.position.set(0,-CH/2,-BD/2-0.005);grp.add(bz);
+  // sun hood: protruding frame around the screen (lit inner faces)
+  {const HD=isMob?0.1:0.32,T=0.035,W2=MW+0.1,H2=MH+0.1;
+   const hm=[0x0a170e,0x0a170e,0x123020,0x2a6a3e,0x081209,0x081209];
+   const hmR=[0x0a170e,0x0a170e,0x081209,0x081209,0x081209,0x081209];
+   const top=new THREE.Mesh(new THREE.BoxGeometry(W2+T*2,T,HD),[0x081209,0x081209,0x0a170e,0x24603a,0x0a170e,0x081209].map(c=>new THREE.MeshBasicMaterial({color:c})));top.position.set(0,H2/2+T/2,HD/2);grp.add(top);
+   const bot=new THREE.Mesh(new THREE.BoxGeometry(W2+T*2,T,HD),[0x081209,0x081209,0x163a24,0x050a06,0x0a170e,0x081209].map(c=>new THREE.MeshBasicMaterial({color:c})));bot.position.set(0,-H2/2-T/2-CH,HD/2);grp.add(bot);
+   [-1,1].forEach(sd=>{const sdm=new THREE.Mesh(new THREE.BoxGeometry(T,H2+CH,HD),(sd<0?[0x123020,0x081209,0x081209,0x081209,0x0a170e,0x081209]:[0x081209,0x123020,0x081209,0x081209,0x0a170e,0x081209]).map(c=>new THREE.MeshBasicMaterial({color:c})));
+     sdm.position.set(sd*(W2/2+T/2),-CH/2,HD/2);grp.add(sdm);});
+   const fr=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W2+T*2,H2+CH+T*2,HD)),new THREE.LineBasicMaterial({color:GREEN,transparent:true,opacity:.35}));fr.position.set(0,-CH/2,HD/2);grp.add(fr);
+  }
+  // contact shadow on the wall behind/below
+  {const sh=new THREE.Mesh(new THREE.PlaneGeometry(MW*1.3,MH*1.35),new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+    vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 vUv;void main(){vec2 p=abs(vUv-.5)*2.;float a=(1.-smoothstep(.55,1.,max(p.x,p.y)))*.85;gl_FragColor=vec4(0.,0.,0.,a);}`}));
+   sh.position.set(0.06,-0.14,-BD-0.08);grp.add(sh);}
   // backlight bleed (halo between monitor and wall)
   const halo=new THREE.Mesh(new THREE.PlaneGeometry(MW*1.9,MH*2.0),haloMat(i));halo.position.z=-BD-0.25;grp.add(halo);
   // volumetric light shaft out of the screen
@@ -1134,6 +1151,7 @@ function drawPanel(p,t){
     });
   }else{
     // mobile: two columns of panels below the monitor wall
+    if(true)return;
     const all=[...PANEL_DEFS.L,...PANEL_DEFS.R];
     const colY=[WALL_BOT-3.0,WALL_BOT-3.0];
     all.forEach(([kind,h,opt],k)=>{
@@ -1413,7 +1431,7 @@ buildEdgeLEDs();
 if(!isMob){
   const P=[],S=[],B=[],sp=0.06,wallE=1.5*(MW+GX)+MW/2+GX*0.7+2.05*0.78;
   const put=(s0,y,b)=>{if(Math.random()<.3)return;const th=s0/ARC_R,R0=ARC_R-0.05;P.push(Math.sin(th)*R0,y,ARC_Z-Math.cos(th)*R0);S.push(Math.random());B.push(b);};
-  [-1,1].forEach(sd=>{for(let s0=wallE+0.1;s0<wallE+1.8;s0+=sp)for(let y=-2.15;y<WALL_TOP+0.3;y+=sp)put(sd*s0,y,1+(s0-wallE-0.1)/1.7);});
+  [-1,1].forEach(sd=>{for(let s0=wallE+0.1;s0<wallE+0.85;s0+=sp)for(let y=-2.15;y<WALL_TOP+0.3;y+=sp)put(sd*s0,y,1+(s0-wallE-0.1)/0.75);});
   for(let s0=-(wallE+0.1);s0<wallE+0.1;s0+=sp)for(let y=-2.15;y<WALL_BOT-0.35;y+=sp)put(s0,y,0);
 
   const g=new THREE.BufferGeometry();
@@ -1476,7 +1494,7 @@ function loop(){
   }else{
     if(started&&introT<0)introT=t;
     const ik=introT<0?0:Math.min(1,(t-introT)/3.2),ie=1-Math.pow(1-ik,3);
-    const orb=Math.sin(t*0.07)*(isMob?0.5:1.3);
+    const orb=Math.sin(t*0.09)*(isMob?0.5:2.6);
     const tx=isMob?orb+Math.sin(t*.15)*.3:orb+mS.x*2.0;
     const ty=1.6+panY+(isMob?Math.sin(t*.11)*.15:mS.y*1.1+Math.sin(t*0.11)*0.2)+(1-ie)*1.6;
     const tz=baseZ-dolly+(1-ie)*3-(isMob?0:Math.abs(mS.x)*0.4);
@@ -1518,7 +1536,7 @@ function loop(){
     m.hack=Math.max(0,m.hack-dt*5);u.uHack.value=m.hack*m.hack;
     u.uHover.value+=((m===hover?1:0)-u.uHover.value)*0.15;
     u.uDim.value+=(((hover&&m!==hover)?1:0)-u.uDim.value)*0.1;
-    m.edge.material.opacity=0.14+u.uHover.value*0.6;
+    m.edge.material.opacity=0.38+u.uHover.value*0.5;
     m.edge.material.color.setHex(m===hover?0xc8ffd9:GREEN);
     m.led.visible=m.f.lost?(Math.sin(t*9+m.i)>0):(Math.sin(t*1.3+m.i*2.1)>-.8);
     m.led2.visible=Math.random()<(m===hover?.5:.04);
