@@ -4,568 +4,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SET.OS — OBSERVATION DECK</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --g:#e6e6e6; --g2:rgba(255,255,255,0.72); --g3:rgba(255,255,255,0.42); --g4:rgba(255,255,255,0.16); --g5:rgba(255,255,255,0.06);
-  --gl:#ffffff; --acc:#ffffff; --teal:#c8c8c8; --bd:#ffffff;
-  --ac-red:#ff453a; --ac-yel:#ffcf33; --ac-grn:#3fe07a;
-  --mono:'IBM Plex Mono',monospace; --term:'VT323',monospace; --px:'Press Start 2P',monospace;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html,body{width:100%;height:100%;background:#000;font-family:var(--mono);color:var(--g);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-body{transition:filter .5s ease;}
-body.flood{filter:sepia(1) saturate(3.6) hue-rotate(78deg) brightness(1.06) contrast(1.02);}
-#bg{position:fixed;inset:-200px;z-index:0;background:radial-gradient(ellipse 170% 200% at 50% 20%, rgba(58,58,58,.34) 0%, rgba(24,24,24,.18) 48%, rgba(0,0,0,.08) 100%);}
-#bgrid{position:fixed;inset:-40px;z-index:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:54px 54px;animation:drift 18s linear infinite;}
-@keyframes drift{to{transform:translate(54px,54px);}}
-#vig{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 74% 74% at 50% 48%,transparent 26%,rgba(0,0,0,.62) 74%,rgba(0,0,0,.96) 100%);}
-.crt{position:fixed;inset:0;z-index:360;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0,transparent 3px,rgba(0,0,0,0.05) 3px,rgba(0,0,0,0.05) 4px);}
-/* letterbox */
-.lbox{position:fixed;left:0;right:0;z-index:350;background:#000;height:52px;pointer-events:none;}
-.lbox-t{top:0;}.lbox-b{bottom:0;}
-/* tape line artifact */
-#tape-line{position:fixed;left:0;right:0;z-index:349;pointer-events:none;opacity:0;transition:opacity 60ms;}
-/* transition overlay */
-#trans-ov{position:fixed;inset:0;z-index:8000;pointer-events:none;}
-#trans-cv{position:absolute;inset:0;width:100%;height:100%;}
-/* chroma overlay */
-#chroma{position:fixed;inset:0;z-index:301;pointer-events:none;opacity:0;
-  background:linear-gradient(135deg,rgba(255,0,60,.04),rgba(0,60,255,.04));
-  mix-blend-mode:screen;}
-
-#wrap{position:relative;z-index:1;width:100%;max-width:100%;height:100vh;max-height:100vh;
-  background:#000000;border:none;box-shadow:none;
-  display:flex;flex-direction:column;padding:0;overflow:hidden;}
-
-/* ── header ── */
-.head{display:flex;align-items:center;gap:14px;padding:9px 16px;border-bottom:1px solid #fff;background:rgba(255,255,255,.05);flex-shrink:0;}
-.head .brand{font-family:var(--px);font-size:13px;letter-spacing:1px;color:#fff;}
-.head .brand .os{color:var(--acc);}
-.head .div{width:1px;height:16px;background:var(--g3);}
-.head .meta{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:#dcdcdc;}
-.head .meta b{color:var(--gl);}
-.head .led{display:flex;gap:5px;}
-.head .led b{width:7px;height:7px;background:var(--g4);box-shadow:inset 0 0 0 1px var(--g3);}
-.head .led b.on{background:var(--acc);box-shadow:0 0 5px var(--acc);}
-.head .sp{flex:1;}
-.head .rec{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--acc);}
-.head .clk{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--gl);}
-
-/* ── hero: dominant, takes all remaining space ── */
-.hero{position:relative;flex:1;min-height:360px;border-bottom:none;overflow:hidden;
-  background:radial-gradient(ellipse 90% 120% at 50% 48%,rgba(255,255,255,.06),transparent 72%);}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;}
-#net-cv{position:absolute;inset:0;z-index:0;pointer-events:none;}
-#rain-cv{position:absolute;inset:0;z-index:1;pointer-events:none;}
-.hero .herofx{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 68% 88% at 50% 50%,rgba(0,0,0,.42),rgba(0,0,0,.08) 72%,transparent 100%);}
-.hlab{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--g2);z-index:4;}
-.hlab.tl{left:16px;top:12px;} .hlab.tr{right:16px;top:12px;color:var(--acc);}
-.hlab.bl{left:16px;bottom:12px;} .hlab.br{right:16px;bottom:12px;}
-/* mid-side labels */
-.hlab.ml{left:16px;top:50%;transform:translateY(-50%);writing-mode:vertical-lr;letter-spacing:2px;opacity:.45;}
-.hlab.mr{right:16px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-lr;letter-spacing:2px;opacity:.45;}
-
-/* banner — DOMINANT */
-.hero .banner{position:absolute;left:50%;top:50%;
-  transform:translate(-50%,-50%) scale(0.92) scaleX(1.1) scaleY(1.4) skewX(-11deg);top:32%;
-  margin:0;z-index:2;
-  font-family:var(--mono);font-size:13.5px;line-height:13px;letter-spacing:0;white-space:pre;
-  color:#cfcfcf;
-  text-shadow:
-    0 2px 0 #8c8c8c,
-    1px 4px 0 #828282,
-    1px 5px 0 #787878,
-    2px 6px 0 #6e6e6e,
-    2px 7px 0 #646464,
-    3px 10px 10px rgba(0,0,0,.6);
-  filter:drop-shadow(0 0 16px var(--g2)) drop-shadow(0 0 36px var(--g3));
-  pointer-events:none;
-  animation:bflick 5s steps(1) infinite, gpulse 2.8s ease-in-out infinite;}
-
-@keyframes bflick{0%,97%,100%{opacity:1}98%{opacity:.58}99%{opacity:1}}
-@keyframes gpulse{
-  0%,100%{filter:drop-shadow(0 0 16px var(--g2)) drop-shadow(0 0 36px var(--g3));}
-  50%{filter:drop-shadow(0 0 30px var(--acc)) drop-shadow(0 0 70px var(--g2)) drop-shadow(0 0 8px #fffd);}}
-@keyframes gpulse-org{
-  0%,100%{filter:drop-shadow(0 0 20px rgba(0,218,64,.7)) drop-shadow(0 0 60px rgba(0,180,60,.35));}
-  50%{filter:drop-shadow(0 0 38px rgba(0,236,111,.9)) drop-shadow(0 0 90px rgba(0,160,50,.5)) drop-shadow(0 0 10px #00da40cc);}}
-
-/* 초록 호버 상태 (SET OS 색상에 맞춤) */
-.hero.ohov .banner{
-  color:#00da40;
-  text-shadow:0 2px 0 #005c1a,1px 4px 0 #004d16,2px 6px 0 #003d12,3px 10px 10px rgba(0,0,0,.7);
-  animation:bflick 5s steps(1) infinite, gpulse-org 2.2s ease-in-out infinite;
-  transition:color .3s;}
-.hero.ohov .htxt p{color:rgba(0,218,64,.52)!important;transition:color .3s;}
-.hero.ohov .htxt .hi{color:rgba(0,218,64,.78)!important;transition:color .3s;}
-.hero.ohov .enter{color:#00da40!important;border-color:rgba(0,218,64,.6)!important;transition:.2s;}
-
-/* ── text + enter: all inside hero ── */
-.htxt{position:absolute;left:50%;top:62%;transform:translateX(-50%);
-  z-index:5;width:680px;max-width:86%;text-align:center;pointer-events:none;
-  font-family:var(--mono);font-size:11px;line-height:1.75;color:rgba(255,255,255,.38);}
-.htxt p{margin-bottom:4px;}
-.htxt p:last-child{margin-bottom:0;}
-.htxt .hi{color:rgba(255,255,255,.62);}
-.henter{position:absolute;top:78%;left:50%;transform:translateX(-50%);z-index:5;}
-.enter{
-  position:relative;overflow:hidden;display:inline-block;cursor:pointer;
-  font-family:var(--mono);font-size:12px;letter-spacing:3px;
-  padding:12px 44px;
-  color:rgba(255,255,255,.68);
-  background:transparent;
-  border:1px solid rgba(255,255,255,.22);
-  clip-path:polygon(10px 0%,calc(100% - 10px) 0%,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0% calc(100% - 10px),0% 10px);
-  transition:color .25s,border-color .25s,background .25s;}
-.enter:hover{
-  color:#fff;
-  background:rgba(255,255,255,.04);
-  border-color:rgba(255,255,255,.5);}
-.enter .ar{display:inline-block;animation:nudge 1.6s ease-in-out infinite;}
-@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
-.enter::after{content:'';position:absolute;top:0;left:-60%;width:28%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:sweep 3.2s linear infinite;}
-@keyframes sweep{to{left:140%}}
-
-/* ── coming soon overlay ── */
-#cs-overlay{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;
-  width:100vw!important;height:100vh!important;z-index:9999;background:#000;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  opacity:0;pointer-events:none;transition:opacity .3s;}
-#cs-overlay.show{opacity:1;pointer-events:auto;}
-#cs-overlay pre{font-family:'IBM Plex Mono',monospace;font-size:clamp(7px,1.1vw,12px);line-height:1.45;
-  color:rgba(255,74,22,.75);white-space:pre!important;text-align:left;margin:0;
-  max-width:92vw;overflow-x:auto;word-break:normal!important;}
-#cs-label{font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:5px;color:var(--acc,#fff);margin-top:24px;}
-#cs-sub{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.3);margin-top:10px;}
-
-/* ── mobile ── */
-@media(max-width:767px){
-  /* 풀스크린 고정, 스크롤 없음 */
-  html,body{overflow:hidden;height:100%;height:100svh;}
-  #wrap{height:100svh;max-height:100svh;}
-  .hero{min-height:0;}
-
-  /* 레터박스 좁게 */
-  .lbox{height:36px;}
-
-  /* 배너: 모바일 너비에 맞게 축소 */
-  .hero .banner{
-    transform:translate(-50%,-50%) scale(0.40) scaleX(1.2) scaleY(2.8) skewX(-11deg);
-    top:40%;}
-
-  /* 텍스트: 두 번째 단락 숨김, 위치 조정 */
-  .htxt{top:auto;bottom:140px;font-size:10px;width:90%;line-height:1.65;}
-  .htxt p:last-child{display:none;}
-  .htxt .hi{font-size:10px;}
-
-  /* ENTER 버튼 */
-  .henter{top:auto;bottom:92px;}
-  .enter{font-size:10px;padding:10px 28px;letter-spacing:2px;
-    clip-path:polygon(8px 0%,calc(100% - 8px) 0%,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0% calc(100% - 8px),0% 8px);}
-
-  /* 코너 레이블 숨김 */
-  .hlab{display:none;}
-
-  /* 기타 */
-  pre:not(#cs-overlay pre):not(.banner){white-space:pre-wrap;word-break:break-all;}
-}
+:root{--g:#00da40;--g2:rgba(0,218,64,.72);--g3:rgba(0,218,64,.42);--g4:rgba(0,218,64,.16);--g5:rgba(0,218,64,.06);--lt:rgba(150,255,185,.82);
+  --red:#ff3b30;--yel:#ffbf3a;--amb:#ffbf3a;--mono:'JetBrains Mono',monospace;--term:'JetBrains Mono',monospace;--px:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;color:var(--lt);font-family:var(--mono);overflow:hidden}
+body{transition:filter .6s}body.flood{filter:hue-rotate(-95deg) saturate(1.6)}
+#bg{position:fixed;inset:-200px;background:radial-gradient(170% 200% at 50% 20%,rgba(0,60,18,.34) 0%,rgba(0,24,8,.18) 48%,rgba(0,0,0,.08) 100%)}
+#bgrid{position:fixed;inset:-40px;background-image:linear-gradient(rgba(0,218,64,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,218,64,.06) 1px,transparent 1px);background-size:54px 54px;animation:drift 18s linear infinite}
+@keyframes drift{100%{transform:translate(54px,54px)}}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+#vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(74% 74% at 50% 48%,transparent 26%,rgba(0,0,0,.62) 74%,rgba(0,0,0,.96) 100%)}
+.crt{position:fixed;inset:0;z-index:360;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0,transparent 3px,rgba(0,0,0,.05) 3px,rgba(0,0,0,.05) 4px)}
+.lbox{position:fixed;left:0;right:0;height:52px;background:#000;z-index:350;display:flex;align-items:center;padding:0 16px;gap:14px;font-size:11px;letter-spacing:1px;color:var(--lt)}
+.lbox-t{top:0;border-bottom:1px solid var(--g4)}.lbox-b{bottom:0;border-top:1px solid var(--g4)}
+.brand{font-weight:800;font-size:13px;color:var(--g);letter-spacing:2px}.sp{flex:1}.rec{color:var(--red);font-weight:800}.rec i{display:inline-block;width:7px;height:7px;background:var(--red);margin-right:6px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.txt{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:5;text-align:center;width:min(640px,90vw)}
+.txt p{font-size:12px;line-height:1.75;color:var(--lt);margin-bottom:14px;text-shadow:0 0 6px #000,0 0 12px #000}
+.enter{background:none;border:1px solid var(--g);color:var(--g);font-family:var(--mono);font-size:12px;letter-spacing:2px;padding:8px 18px;cursor:pointer;box-shadow:0 0 12px var(--g4)}
+.enter:hover{background:var(--g);color:#000}
+.ov{position:fixed;inset:0;z-index:9000;background:#000e;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;cursor:pointer}
+.ov b{font-size:18px;letter-spacing:3px;color:var(--g);font-weight:800}.ov span{font-size:11px;color:var(--g3);letter-spacing:2px}
 </style>
-</head>
 <body>
-<div id="bg"></div><div id="bgrid"></div><div id="vig"></div><div class="crt"></div>
-<div class="lbox lbox-t"></div><div class="lbox lbox-b"></div>
-<div id="tape-line"></div><div id="chroma"></div>
-<div id="trans-ov"><canvas id="trans-cv"></canvas></div>
-<div id="wrap">
-  <div class="hero">
-    <canvas id="net-cv"></canvas>
-    <canvas id="rain-cv"></canvas>
-    <pre class="banner" id="pixbanner"></pre>
-    <canvas id="scope"></canvas>
-    <div class="herofx"></div>
-    <div class="htxt">
-      <p class="hi">Let me start again. You're walking somewhere — it doesn't matter where, it never matters where — and something catches. Not the thing itself. Something about the arrangement. The way it sits in relation to something else. The way the light happens to be falling at that particular moment on that particular surface in that particular place that you happen to be passing through, which you will never pass through again at exactly that time, which means the thing you're seeing is already disappearing even as you see it, which means the only question is whether you're going to do something about it or not.</p>
-      <p>As if existence is a matter of convenience. Anyway. This matters even if you don't know why yet. Each name is a recognition. A shape the eye has learned. Once the eye learns a shape it cannot unlearn it, which is both useful and — well. It depends on the day.</p>
-    </div>
-    <div class="henter">
-      <button class="enter" onclick="go('set-os.html')" onmouseenter="document.body.classList.add('flood')" onmouseleave="document.body.classList.remove('flood')">[ <span class="ar">-&gt;</span> ENTER ]</button>
-    </div>
-  </div>
-</div>
-
+<div id="bg"></div><div id="bgrid"></div>
+<pre id="n" class="fld"></pre><pre id="w" class="fld"></pre>
+<div id="vig"></div><div class="crt"></div>
+<div class="lbox lbox-t"><span class="brand">SET.OS</span><span>OBSERVATION DECK</span><span class="sp"></span><span id="hud"></span><span class="rec"><i></i>REC</span></div>
+<div class="lbox lbox-b"><span>MOVE THE EYE</span><span class="sp"></span><span id="clk"></span></div>
+<div class="txt"><p>Each name is a recognition.<br>Once the eye learns a shape it cannot unlearn it.</p><button class="enter" id="enter">[ -&gt; ENTER ]</button></div>
+<div class="ov" id="ov"><b>COMING SOON</b><span>TAP TO DISMISS</span></div>
+<style>
+.fld{position:fixed;inset:0;margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:13px;white-space:pre;user-select:none;z-index:1;cursor:crosshair}
+#n{color:rgba(0,218,64,.22)}
+.txt{background:rgba(0,0,0,.85);padding:14px 18px;border:1px solid rgba(0,218,64,.42);width:auto}
+#w{color:#00da40;text-shadow:0 0 6px rgba(0,218,64,.75),0 0 14px rgba(0,218,64,.35);pointer-events:none}
+</style>
 <script>
-
-// ── hero scope: accumulation dot field ──
-const cv=document.getElementById('scope'),cx=cv.getContext('2d');
-let t=0,swp=0,dots=[];
-const isMob=window.innerWidth<768;
-function initDots(){dots=[];const N=isMob?80:160;for(let i=0;i<N;i++){dots.push({
-  x:Math.random(),y:Math.random(),r:Math.random()*1.6+0.5,
-  ph:Math.random()*Math.PI*2,sp:0.3+Math.random()*1.1,
-  vx:0.018+Math.random()*0.065,teal:Math.random()<0.10});}}
-initDots();
-function draw(){
-  cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio;
-  const w=cv.width,h=cv.height,dpr=devicePixelRatio;
-  cx.clearRect(0,0,w,h);
-  // grid
-  cx.strokeStyle='rgba(255,255,255,0.06)';cx.lineWidth=1;
-  for(let x=0;x<w;x+=w/24){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,h);cx.stroke();}
-  for(let y=0;y<h;y+=h/7){cx.beginPath();cx.moveTo(0,y);cx.lineTo(w,y);cx.stroke();}
-  // sweep
-  const sx=(swp%1)*w;
-  let lit=0;
-  for(const d of dots){
-    d.x+=d.vx*0.003;if(d.x>1.03){d.x=-0.03;d.y=Math.random();}
-    const px=d.x*w,py=d.y*h;
-    const tw=0.4+0.6*(0.5+0.5*Math.sin(t*d.sp+d.ph));
-    const near=Math.max(0,1-Math.abs(px-sx)/(72*dpr));
-    const a=Math.min(1,tw*0.6+near*0.95);if(near>0.3)lit++;
-    cx.beginPath();
-    cx.fillStyle=d.teal?`rgba(200,200,200,${(a*0.8).toFixed(3)})`:`rgba(255,255,255,${a.toFixed(3)})`;
-    cx.shadowBlur=near>0.5?9*dpr:0;cx.shadowColor='#ffffff';
-    cx.arc(px,py,(d.r+near*1.5)*dpr,0,Math.PI*2);cx.fill();
-  }
-  cx.shadowBlur=0;
-  swp+=0.0017;
-  t+=0.04;requestAnimationFrame(draw);
-}
-draw();
-
-
-// particle network
-const netCv=document.getElementById('net-cv'),netCtx=netCv.getContext('2d');
-let pts=[];
-function initNet(){
-  netCv.width=netCv.clientWidth;netCv.height=netCv.clientHeight;
-  const n=isMob?24:55;
-  pts=Array.from({length:n},()=>({
-    x:Math.random()*netCv.width,y:Math.random()*netCv.height,
-    vx:(Math.random()-.5)*0.18,vy:(Math.random()-.5)*0.18}));}
-function drawNet(){
-  netCv.width=netCv.clientWidth;netCv.height=netCv.clientHeight;
-  const w=netCv.width,h=netCv.height;
-  netCtx.clearRect(0,0,w,h);
-  for(const p of pts){
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0)p.x=w;if(p.x>w)p.x=0;
-    if(p.y<0)p.y=h;if(p.y>h)p.y=0;}
-  const DIST=isMob?100:160;
-  for(let i=0;i<pts.length;i++){
-    for(let j=i+1;j<pts.length;j++){
-      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<DIST){
-        const a=(1-d/DIST)*0.12;
-        netCtx.strokeStyle=`rgba(255,255,255,${a})`;
-        netCtx.lineWidth=.7;
-        netCtx.beginPath();
-        netCtx.moveTo(pts[i].x,pts[i].y);netCtx.lineTo(pts[j].x,pts[j].y);
-        netCtx.stroke();}}}
-  for(const p of pts){
-    netCtx.fillStyle='rgba(255,255,255,0.22)';
-    netCtx.beginPath();netCtx.arc(p.x,p.y,1.2,0,Math.PI*2);netCtx.fill();}
-  requestAnimationFrame(drawNet);}
-initNet();drawNet();
-
-// character rain
-const rainCv=document.getElementById('rain-cv'),rainCtx=rainCv.getContext('2d');
-const rainChars='|/\\-_=+*#01SETPROJECT'.split('');
-let cols=[];
-function initRain(){
-  rainCv.width=rainCv.clientWidth;rainCv.clientHeight&&(rainCv.height=rainCv.clientHeight);
-  const n=Math.floor(rainCv.clientWidth/18);
-  cols=Array.from({length:n},(_,i)=>({x:i*18,y:Math.random()*-(rainCv.height||600),
-    sp:0.25+Math.random()*0.5,ch:rainChars[Math.floor(Math.random()*rainChars.length)],
-    op:0.015+Math.random()*0.035}));}
-function drawRain(){
-  rainCv.width=rainCv.clientWidth;rainCv.height=rainCv.clientHeight;
-  rainCtx.fillStyle='rgba(0,0,0,0.06)';
-  rainCtx.fillRect(0,0,rainCv.width,rainCv.height);
-  rainCtx.font="11px 'IBM Plex Mono',monospace";
-  for(const c of cols){
-    c.y+=c.sp;
-    if(c.y>rainCv.height+20){c.y=-20;c.ch=rainChars[Math.floor(Math.random()*rainChars.length)];}
-    if(Math.random()<0.06)c.ch=rainChars[Math.floor(Math.random()*rainChars.length)];
-    rainCtx.fillStyle=`rgba(255,255,255,${c.op})`;
-    rainCtx.fillText(c.ch,c.x,c.y);}
-  requestAnimationFrame(drawRain);}
-initRain();drawRain();
-
-// ── ASCII banner: PROJECT SET ──
-(function(){
-  var L={
-    P:[" _________  ",
-       "|    ___   \\",
-       "|   |   \\   |",
-       "|   |___/   /",
-       "|   |  ___ / ",
-       "|___| /      "],
-    R:[" _________  ",
-       "|    ___   \\",
-       "|   |   \\   |",
-       "|   |___/   /",
-       "|   |  \\   \\ ",
-       "|___|   \\___\\"],
-    O:["   _________ ",
-       "  /   _____  \\",
-       " |   /     \\  |",
-       " |   \\_____/  |",
-       "  \\_________/ ",
-       "        \\/    "],
-    J:["       ______",
-       "       \\___  \\",
-       "          |   |",
-       " __       |   |",
-       "|  \\______/   /",
-       " \\__________/ "],
-    E:[" __________ ",
-       "\\_    _____/",
-       " |    __)_  ",
-       " |        \\ ",
-       "/________  /",
-       "        \\/  "],
-    C:["   _________",
-       "  /   _____/",
-       " |   /      ",
-       " |   \\____  ",
-       "  \\_______/ ",
-       "       \\/   "],
-    T:[" __________ ",
-       "\\__     ___/",
-       "   |    |   ",
-       "   |    |   ",
-       "   |    |   ",
-       "   |____|   "],
-    S:["   _________",
-       "  /   _____/",
-       "  \\_____   \\",
-       "  /        \\",
-       " /_______  /",
-       "        \\/  "]
-  };
-  function W(g){return Math.max.apply(null,g.map(function(r){return r.length;}));}
-  var words=['PROJECT','SET'],N=6;
-  var rows=[];for(var k=0;k<N;k++)rows.push('');
-  words.forEach(function(w,wi){
-    if(wi)for(var i=0;i<N;i++)rows[i]+='  ';
-    [].forEach.call(w,function(c){
-      var g=L[c],wd=W(g);
-      for(var r=0;r<N;r++)rows[r]+=(g[r]||'').padEnd(wd,' ');
-    });
-  });
-  var width=rows[0].length;
-  function conn(){
-    var a=Math.floor(width*0.18),b=Math.floor(width*0.5),c=Math.floor(width*0.82),s='';
-    for(var i=0;i<width;i++){
-      if(i===0||i===width-1)s+='*';
-      else if(i===a||i===c)s+='+';
-      else if(i===b)s+='·';
-      else if(i>1&&i<width-2)s+='—';
-      else s+=' ';
-    }
-    return s;
-  }
-  rows=[conn()].concat(rows).concat([conn()]);
-  var pre=document.getElementById('pixbanner');
-  if(pre)pre.textContent=rows.join('\n');
-
-  // 배너의 실제 렌더 높이를 측정해 밑에 텍스트가 절대 겹치지 않도록 위치를 재계산 (데스크톱 전용, 모바일은 별도 CSS 고정값 사용)
-  function fitHeroText(){
-    if(window.innerWidth<768) return; // 모바일은 미디어쿼리의 고정 bottom 값을 그대로 사용
-    var banner=document.querySelector('.hero .banner');
-    var htxt=document.querySelector('.htxt');
-    var henter=document.querySelector('.henter');
-    var hero=document.querySelector('.hero');
-    if(!banner||!htxt||!henter||!hero) return;
-    var heroRect=hero.getBoundingClientRect();
-    var bRect=banner.getBoundingClientRect();
-    var gap=30;
-    htxt.style.top=Math.round(bRect.bottom-heroRect.top+gap)+'px';
-    var tRect=htxt.getBoundingClientRect();
-    henter.style.top=Math.round(tRect.bottom-heroRect.top+gap)+'px';
-  }
-  fitHeroText();
-  window.addEventListener('resize',fitHeroText);
-  setTimeout(fitHeroText,60);
-  setTimeout(fitHeroText,400); // 웹폰트 로딩 완료 후 재보정
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitHeroText);
-})();
-
-// ── glitch effect ──
-(function(){
-  var pre=document.getElementById('pixbanner');
-  if(!pre)return;
-  var orig=pre.textContent;
-  var gc='|/\\-_=+*#@!?<>[]{}~^';
-  setInterval(function(){
-    if(Math.random()<0.20){
-      var arr=orig.split('');
-      var n=Math.floor(Math.random()*5)+1;
-      for(var i=0;i<n;i++){
-        var pos=Math.floor(Math.random()*arr.length);
-        if(arr[pos]!=='\n'&&arr[pos]!==' ')
-          arr[pos]=gc[Math.floor(Math.random()*gc.length)];
-      }
-      pre.textContent=arr.join('');
-      setTimeout(function(){pre.textContent=orig;},30+Math.random()*80);
-    }
-  },300);
-})();
-
-function go(u){
-  if(parent!==window)return;
-  const ov=document.getElementById('trans-ov');
-  const cv=document.getElementById('trans-cv');
-  const ctx=cv.getContext('2d');
-  const w=cv.width=window.innerWidth;
-  const h=cv.height=window.innerHeight;
-  ov.style.pointerEvents='auto';
-
-  // small grain canvas for fast noise
-  const gc=document.createElement('canvas');
-  const GW=420,GH=300;gc.width=GW;gc.height=GH;
-  const gx=gc.getContext('2d');
-  function grain(){
-    const id=gx.createImageData(GW,GH),d=id.data;
-    for(let i=0;i<d.length;i+=4){
-      const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.random()*255|0;}
-    gx.putImageData(id,0,0);}
-
-  let frame=0;const TOTAL=20;
-  function tick(){
-    const p=frame/TOTAL;
-    ctx.clearRect(0,0,w,h);
-
-    // darken progressively
-    ctx.fillStyle=`rgba(0,0,0,${Math.min(1,p*1.8)})`;
-    ctx.fillRect(0,0,w,h);
-
-    // subtle grain
-    grain();
-    ctx.globalAlpha=0.25+Math.random()*0.2;
-    ctx.drawImage(gc,0,0,w,h);
-    ctx.globalAlpha=1;
-
-    // minimal RGB strips — only mid-animation
-    if(p>0.15&&p<0.75){
-      const n=(2+Math.random()*3)|0;
-      for(let i=0;i<n;i++){
-        const sy=Math.random()*h;
-        const sh=1+Math.random()*(8+p*16);
-        const dx=(Math.random()-.5)*(20+p*40);
-        ctx.fillStyle=`rgba(255,20,20,${0.12+Math.random()*0.18})`;
-        ctx.fillRect(dx-3,sy,w,sh);
-        ctx.fillStyle=`rgba(20,20,255,${0.12+Math.random()*0.18})`;
-        ctx.fillRect(dx+3,sy,w,sh);}}
-
-    frame++;
-    if(frame<TOTAL){requestAnimationFrame(tick);}
-    else{
-      ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
-      setTimeout(()=>{location.href=u;},60);}
-  }
-  tick();
-}
-
-// ── orange hover / touch ──
-(function(){
-  const hero=document.querySelector('.hero');
-  let leaveTimer,touchTimer;
-  function on(){clearTimeout(leaveTimer);hero.classList.add('ohov');}
-  function off(){leaveTimer=setTimeout(()=>hero.classList.remove('ohov'),40);}
-  ['.banner','.htxt','.henter'].forEach(s=>{
-    const el=document.querySelector(s);
-    if(!el)return;
-    el.style.pointerEvents='auto';
-    el.addEventListener('mouseenter',on);
-    el.addEventListener('mouseleave',off);
-    el.addEventListener('touchstart',()=>{clearTimeout(touchTimer);on();},{passive:true});
-    el.addEventListener('touchend',()=>{touchTimer=setTimeout(off,900);},{passive:true});
-  });
-})();
-
-// ── film grain ──
-(function(){
-  const gc=document.createElement('canvas');
-  gc.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:360;pointer-events:none;opacity:0.055;';
-  document.body.appendChild(gc);
-  const gx=gc.getContext('2d');
-  const GW=480,GH=300;gc.width=GW;gc.height=GH;
-  function grain(){
-    const id=gx.createImageData(GW,GH),d=id.data;
-    for(let i=0;i<d.length;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}
-    gx.putImageData(id,0,0);}
-  grain();setInterval(grain,50);
-})();
-
-// ── tape line artifacts ──
-(function(){
-  const el=document.getElementById('tape-line');
-  function pop(){
-    const y=10+Math.random()*80;
-    const h=1+Math.random()*3|0;
-    const bright=Math.random()>.4;
-    el.style.cssText=`position:fixed;left:0;right:0;z-index:349;pointer-events:none;
-      top:${y}vh;height:${h}px;opacity:${0.2+Math.random()*.5};
-      background:${bright?'rgba(255,255,255,.55)':'rgba(120,180,255,.35)'};`;
-    setTimeout(()=>el.style.opacity='0', 40+Math.random()*90);
-    setTimeout(pop, 600+Math.random()*3800);}
-  setTimeout(pop, 800);
-})();
-
-// ── chromatic flicker ──
-(function(){
-  const ch=document.getElementById('chroma');
-  function flash(){
-    ch.style.opacity=String(0.6+Math.random()*.4);
-    ch.style.background=`linear-gradient(${Math.random()*360}deg,rgba(255,0,60,.06),rgba(0,60,255,.06))`;
-    setTimeout(()=>ch.style.opacity='0', 30+Math.random()*60);
-    setTimeout(flash, 2500+Math.random()*7000);}
-  setTimeout(flash, 1200);
-})();
-
-// ── frame-drop flicker ──
-(function(){
-  function flick(){
-    document.getElementById('wrap').style.opacity=String(0.7+Math.random()*.2);
-    setTimeout(()=>document.getElementById('wrap').style.opacity='1', 40);
-    setTimeout(flick, 5000+Math.random()*15000);}
-  setTimeout(flick, 3000);
-})();
-function showComingSoon(){
-  var o=document.getElementById('cs-overlay');
-  if(!o)return;
-  o.classList.add('show');
-  setTimeout(function(){o.classList.remove('show');},3500);
-}
+// 화면 전체가 흔들리는 글자다. 시선(마우스)이 지나간 자리는 이름이 되고, 한 번 이름이 된 자리는 돌아가지 않는다.
+// 마우스가 없으면 기계 시선이 스스로 떠돈다.
+const nEl=document.getElementById('n'),wEl=document.getElementById('w');
+const NOISE=' .·:;-~=+*';
+// 사물 이름 대신, 사진 속 '배치'를 부르는 말 (SET의 시각 문법 쪽 단어)
+const NAMES=['edge','threshold','corner','horizon','diagonal','repetition','gap','glare','reflection','back','half-face','doorway',
+  'frame','crop','center','margin','overlap','distance','gaze','arrangement','surface','angle','pause','interval','figure','ground',
+  'stand at the edge','facing away','light falling','in between','already disappearing','again'];
+const BANNER=[
+'  #####  ######  ######     ####   #####  ',
+' ##      ##        ##      ##  ## ##      ',
+'  ####   #####     ##      ##  ##  ####   ',
+'     ##  ##        ##      ##  ##     ##  ',
+' #####   ######    ##   #   ####  #####   '];
+let cols,rows,grid,named,mx=-1,my=-1,idle=0,t=0,count=0;
+function size(){const cw=7.22,ch=13;cols=Math.ceil(innerWidth/cw);rows=Math.ceil(innerHeight/ch);
+  grid=[];named=[];for(let r=0;r<rows;r++){grid.push(new Array(cols).fill(' '));named.push(new Array(cols).fill(0))};count=0}
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*cols|0;my=e.clientY/innerHeight*rows|0;idle=performance.now()});
+addEventListener('touchmove',e=>{const p=e.touches[0];mx=p.clientX/innerWidth*cols|0;my=p.clientY/innerHeight*rows|0;idle=performance.now()},{passive:true});
+function stamp(r,c){ // 단어 하나가 통째로 들어갈 빈자리(앞뒤 한 칸 여백 포함)가 있을 때만 새긴다
+  const w=NAMES[Math.random()*NAMES.length|0];
+  if(c<1||c+w.length+1>=cols)return;
+  for(let k=-1;k<=w.length;k++)if(named[r][c+k])return;
+  for(let k=0;k<w.length;k++){grid[r][c+k]=w[k];named[r][c+k]=1;count++}}
+function tick(){
+  t++;
+  const auto=performance.now()-idle>3000||mx<0;
+  const ex=auto?(cols/2+Math.cos(t*.013)*cols*.35+Math.sin(t*.031)*cols*.1)|0:mx;
+  const ey=auto?(rows/2+Math.sin(t*.017)*rows*.33)|0:my;
+  for(let k=0;k<3;k++){const r=ey+((Math.random()-.5)*8|0),c=ex+((Math.random()-.5)*24|0);if(r>=4&&r<rows-4&&c>=0&&c<cols&&!named[r][c])stamp(r,c)}
+  let a='',b='';
+  for(let r=0;r<rows;r++){let la='',lb='';for(let c=0;c<cols;c++){
+    if(named[r][c]){la+=' ';lb+=grid[r][c]}
+    else{lb+=' ';const d=Math.hypot((c-ex)*.5,r-ey);la+=d<5?' ':NOISE[(Math.sin(c*.31+t*.05)+Math.cos(r*.47-t*.04)+2)/4*NOISE.length|0]}}
+    a+=la+'\n';b+=lb+'\n'}
+  nEl.textContent=a;wEl.textContent=b;
+  document.getElementById('hud').textContent=`NAMED ${String(count).padStart(5,'0')} / ${rows*cols}`;
+  document.getElementById('clk').textContent=new Date().toTimeString().slice(0,8);
+  if(count>rows*cols*.35&&Math.random()<.01){size();t=0}
+  setTimeout(()=>requestAnimationFrame(tick),40)}
+tick();
+const ov=document.getElementById('ov');document.getElementById('enter').onclick=()=>ov.style.display='flex';ov.onclick=()=>ov.style.display='none';
 </script>
-
-<div id="cs-overlay" onclick="this.classList.remove('show')">
-  <pre>
-##############################################################
-##                                                          ##
-##    _______________________________                       ##
-##   /   _____/\_   _____/\__    ___/                      ##
-##   \_____  \  |    __)_   |    |                          ##
-##   /        \ |        \  |    |                          ##
-##  /_______  //_______  /  |____|                          ##
-##          \/         \/                                   ##
-##                                                          ##
-##  .___              .__               .__                 ##
-##  |   | ____   ____ |  |  __ __  _____|__| ____   ____   ##
-##  |   |/    \_/ ___\|  | |  |  \/  ___/  |/  _ \ /    \  ##
-##  |   |   |  \  \___|  |_|  |  /\___ \|  (  &lt;_&gt; )   |  \##
-##  |___|___|  /\___  &gt;____/____//____  &gt;__|\____/|___|  / ##
-##           \/     \/                \/               \/  ##
-##                                                          ##
-##############################################################
-  </pre>
-  <div id="cs-label">COMING SOON</div>
-  <div id="cs-sub">TAP TO DISMISS</div>
-</div>
 </body>
 </html>
