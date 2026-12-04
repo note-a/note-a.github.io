@@ -339,8 +339,8 @@ addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('l
     ['p','  bypass auth .... ',0],
     ['o','<span class="dim">  feeds acquired . </span>11/12 <span class="er">(cam-11: no carrier)</span>',420],
     ['o','',40],
-    ['b','Right now, you are watching.',520],
-    ['b','And you are being watched. <span class="cur"></span>',700]
+       ['b','There is no place outside the frame.',520],
+    ['b','You stepped in a second ago. <span class="cur"></span>',700]
   ];
   let i=0,done=false;
   function end(){if(done)return;done=true;sessionStorage.setItem('setos-booted','1');boot.classList.add('off');window.__booted=true;window.dispatchEvent(new Event('booted'));}
