@@ -18,7 +18,7 @@
   --mono:'JetBrains Mono',monospace; --term:'JetBrains Mono',monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-html,body{width:100%;height:100%;background:#000;color:var(--g);font-family:var(--mono);overflow:hidden;
+html,body{overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;width:100%;height:100%;background:#000;color:var(--g);font-family:var(--mono);overflow:hidden;
   -webkit-tap-highlight-color:transparent;user-select:none;}
 body.aim{cursor:none;}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:none;}
@@ -148,6 +148,7 @@ body.nogl #nogl{display:block;}
 #h-bl #log{height:calc(1.6em * 3);}
 #tag{margin-top:10px;}
 @media(max-width:767px){
+  #chat input{font-size:16px;}
   #chat{width:calc(100vw - 32px);} #chat-body{height:58px;} #h-bl #log{display:none;} #tag{display:none;}
   #h-bl{bottom:56px;}
 }
@@ -1335,13 +1336,14 @@ let dolly=0,dollyT=0,panY=PAN_MAX,panYT=PAN_MAX,dragY=null,dragMoved=0;
 const ret=document.getElementById('ret'),retK=document.getElementById('ret-k');
 addEventListener('pointermove',e=>{
   mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));
+  if(isMob&&touching){const dx=e.clientX-swX,dy=e.clientY-swY;mDragT=(Math.abs(dx)>=Math.abs(dy)?dx:dy)/innerWidth;lastSw=performance.now();}
   if(!isTouch)ndc.copy(mouse);
   ret.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
   retK.textContent=`TRK ${pad(Math.round(e.clientX),4)} ${pad(Math.round(e.clientY),4)}`;
   if(dragY!==null){const dy=e.clientY-dragY;dragMoved+=Math.abs(dy);dragY=e.clientY;
     if(isMob){}else dollyT=THREE.MathUtils.clamp(dollyT-dy*0.01,-1.5,4);}
 });
-let swX=0,swY=0,fi=0,lastSw=0;
+let swX=0,swY=0,fi=0,lastSw=0,mDrag=0,mDragT=0,touching=false,swT=0;
 function mobFocus(n){fi=(n+monitors.length)%monitors.length;lastSw=performance.now();
   const m=monitors[fi],f=m.f;setHover(m);
   document.getElementById('ch-n').innerHTML=pad(fi+1)+'<small>/'+monitors.length+'</small>';
@@ -1349,13 +1351,17 @@ function mobFocus(n){fi=(n+monitors.length)%monitors.length;lastSw=performance.n
   document.querySelectorAll('#ch-dots i').forEach((d,k)=>d.classList.toggle('on',k===fi));
   fin.uniforms.uShock.value=0.8;}
 if(isMob){document.getElementById('ch-dots').innerHTML=FEEDS.map(()=>'<i></i>').join('');}
-addEventListener('pointerdown',e=>{if(e.target===cvs){dragY=e.clientY;dragMoved=0;swX=e.clientX;swY=e.clientY;}});
+addEventListener('pointerdown',e=>{if(e.target===cvs){dragY=e.clientY;dragMoved=0;swX=e.clientX;swY=e.clientY;swT=performance.now();touching=true;}});
+addEventListener('pointercancel',()=>{touching=false;mDragT=0;dragY=null;});
 addEventListener('pointerup',e=>{
   const wasDrag=dragMoved>8;dragY=null;
-  if(isMob&&e.target===cvs&&!leaving){
-    const dx=e.clientX-swX,dy=e.clientY-swY;
-    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){mobFocus(fi+(dx<0?1:-1));return;}
-    if(Math.abs(dy)>40){mobFocus(fi+(dy<0?COLS:-COLS));return;}
+  if(isMob&&touching&&!leaving){
+    touching=false;
+    const dx=e.clientX-swX,dy=e.clientY-swY,dt=Math.max(1,performance.now()-swT);
+    const d=Math.abs(dx)>=Math.abs(dy)?dx:dy,v=Math.abs(d)/dt;
+    mDragT=0;
+    if(Math.abs(d)>innerWidth*0.18||(Math.abs(d)>24&&v>0.35)){mDrag=0;mobFocus(fi+(d<0?1:-1));return;}
+    if(Math.abs(d)>10)return;
     const p=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));ray.setFromCamera(p,camera);
     const hit=ray.intersectObjects(monitors.map(m=>m.scr),false)[0];
     if(hit){const m=hit.object.userData.m;if(m.i===fi)activate(m);else mobFocus(m.i);}
@@ -1597,10 +1603,11 @@ function loop(){
       const hf=Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect);
       const dist=(MW*0.62)/Math.tan(hf)*(1+(1-ie)*1.2);
       const side=new THREE.Vector3(1,0,0).applyQuaternion(nq);
-      const tgt=wp.clone().addScaledVector(nrm,dist).addScaledVector(side,Math.sin(t*.35)*0.35).add(new THREE.Vector3(0,-0.25+Math.sin(t*.27)*0.12,0));
-      camera.position.lerp(tgt,0.07);
-      look.lerp(wp.clone().add(new THREE.Vector3(0,-0.25,0)),0.09);
-      if(performance.now()-lastSw>7000&&!leaving&&!document.getElementById('pop').classList.contains('show'))mobFocus(fi+1);
+      mDrag+=(mDragT-mDrag)*(touching?0.5:0.18);
+      const tgt=wp.clone().addScaledVector(nrm,dist).addScaledVector(side,Math.sin(t*.35)*0.25-mDrag*MW*1.4).add(new THREE.Vector3(0,-0.25+Math.sin(t*.27)*0.12,0));
+      camera.position.lerp(tgt,touching?0.35:0.09);
+      look.lerp(wp.clone().add(new THREE.Vector3(0,-0.25,0)).addScaledVector(side,-mDrag*MW*1.4),touching?0.35:0.09);
+      if(!touching&&performance.now()-lastSw>7000&&!leaving&&!document.getElementById('pop').classList.contains('show'))mobFocus(fi+1);
     }else{
     camera.position.x+=(tx-camera.position.x)*k;
     camera.position.y+=(ty-camera.position.y)*k;

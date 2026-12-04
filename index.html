@@ -10,7 +10,7 @@
 :root{--g:#00da40;--g2:rgba(0,218,64,.72);--g3:rgba(0,218,64,.42);--g4:rgba(0,218,64,.16);--g5:rgba(0,218,64,.06);--lt:rgba(150,255,185,.82);
   --red:#ff3b30;--yel:#ffbf3a;--amb:#ffbf3a;--mono:'JetBrains Mono',monospace;--term:'JetBrains Mono',monospace;--px:'JetBrains Mono',monospace}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;background:#000;color:var(--lt);font-family:var(--mono);overflow:hidden}
+html,body{width:100%;height:100%;background:#000;color:var(--lt);font-family:var(--mono);overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 body{transition:filter .6s}body.flood{filter:hue-rotate(-95deg) saturate(1.6)}
 #bg{position:fixed;inset:-200px;background:radial-gradient(170% 200% at 50% 20%,rgba(0,60,18,.34) 0%,rgba(0,24,8,.18) 48%,rgba(0,0,0,.08) 100%)}
 #bgrid{position:fixed;inset:-40px;background-image:linear-gradient(rgba(0,218,64,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,218,64,.06) 1px,transparent 1px);background-size:54px 54px;animation:drift 18s linear infinite}
@@ -25,7 +25,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;z-index:1}
 .txt{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:5;text-align:center;width:min(640px,90vw)}
 .txt p{font-size:12px;line-height:1.75;color:var(--lt);margin-bottom:14px;text-shadow:0 0 6px #000,0 0 12px #000}
 .enter{background:none;border:1px solid var(--g);color:var(--g);font-family:var(--mono);font-size:12px;letter-spacing:2px;padding:8px 18px;cursor:pointer;box-shadow:0 0 12px var(--g4)}
-.enter:hover{background:var(--g);color:#000}
+@media(hover:hover){.enter:hover{background:var(--g);color:#000}}
+.enter{touch-action:manipulation}.enter:active{background:var(--g);color:#000}
 .ov{position:fixed;inset:0;z-index:9000;background:#000e;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;cursor:pointer}
 .ov b{font-size:18px;letter-spacing:3px;color:var(--g);font-weight:800}.ov span{font-size:11px;color:var(--g3);letter-spacing:2px}
 </style>
@@ -61,8 +62,8 @@ let cols,rows,grid,named,mx=-1,my=-1,idle=0,t=0,count=0,frames=0,leaving=false,e
 function size(){const cw=7.22,ch=13;cols=Math.ceil(innerWidth/cw);rows=Math.ceil(innerHeight/ch);
   grid=[];named=[];for(let r=0;r<rows;r++){grid.push(new Array(cols).fill(' '));named.push(new Array(cols).fill(0))};count=0}
 size();addEventListener('resize',size);
-addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*cols|0;my=e.clientY/innerHeight*rows|0;idle=performance.now()});
-addEventListener('touchmove',e=>{const p=e.touches[0];mx=p.clientX/innerWidth*cols|0;my=p.clientY/innerHeight*rows|0;idle=performance.now()},{passive:true});
+function eye(e){mx=e.clientX/innerWidth*cols|0;my=e.clientY/innerHeight*rows|0;idle=performance.now()}
+addEventListener('pointermove',eye);addEventListener('pointerdown',eye);
 function stamp(r,c){const w=NAMES[Math.random()*NAMES.length|0];
   if(c<1||c+w.length+1>=cols)return;
   for(let k=-1;k<=w.length;k++)if(named[r][c+k])return;
