@@ -152,6 +152,21 @@ body.nogl #nogl{display:block;}
   #h-bl{bottom:56px;}
 }
 
+/* mobile channel bar */
+#chbar{display:none;}
+@media(max-width:767px){
+  #hc{display:none!important;}
+  #chbar{display:block;position:fixed;left:16px;right:16px;bottom:178px;z-index:315;pointer-events:none;font-family:var(--mono);text-shadow:0 0 8px #000,0 0 3px #000;}
+  #chbar .row{display:flex;justify-content:space-between;align-items:flex-end;}
+  #ch-n{font:700 34px/1 var(--mono);color:#d8ffe4;letter-spacing:1px;}
+  #ch-n small{font-size:14px;color:rgba(200,255,215,.55);margin-left:4px;}
+  #ch-name{font:700 13px var(--mono);color:var(--g);text-align:right;}
+  #ch-sub{font:400 11px var(--mono);color:rgba(200,255,215,.6);text-align:right;margin-top:3px;}
+  #ch-dots{display:flex;gap:4px;margin-top:10px;}
+  #ch-dots i{flex:1;height:3px;background:rgba(0,218,64,.22);}
+  #ch-dots i.on{background:var(--g);box-shadow:0 0 6px var(--g);}
+  #ch-help{margin-top:8px;font:400 10px var(--mono);color:rgba(200,255,215,.5);letter-spacing:1px;text-align:center;}
+}
 /* rulers */
 .rul{position:fixed;z-index:302;pointer-events:none;opacity:.5;}
 .rul.t,.rul.b{left:120px;right:120px;height:7px;background:repeating-linear-gradient(90deg,var(--g3) 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,var(--g) 0 1px,transparent 1px 50px);background-size:100% 4px,100% 7px;background-repeat:no-repeat;}
@@ -221,6 +236,7 @@ body.nogl #nogl{display:block;}
 
 <div id="ret"><div class="c"></div><div class="k" id="ret-k">TRK 0000 0000</div></div>
 
+<div id="chbar"><div class="row"><div id="ch-n">01<small>/12</small></div><div><div id="ch-name">CAM-01 · SET</div><div id="ch-sub">GALLERY · OTHERS</div></div></div><div id="ch-dots"></div><div id="ch-help">◀ SWIPE ▶ · TAP TO BREACH</div></div>
 <div id="pop"><div class="win"><div class="bar"><span id="pop-t">—</span><span onclick="closePop()">[ X ]</span></div><canvas id="pop-c"></canvas><div class="info"><p id="pop-d"></p><div class="acts" id="pop-a"></div></div></div></div>
 <div id="case"><div class="box">
   <div class="hd"><span>CASE FILE · SET / SET:INCLUSION</span><span>CLASSIFIED</span></div>
@@ -495,7 +511,7 @@ buildRacks();
 }
 
 /* ══ MONITOR WALL ══ */
-const COLS=isMob?2:4,ROWS=Math.ceil(FEEDS.length/COLS);
+const COLS=isMob?3:4,ROWS=Math.ceil(FEEDS.length/COLS);
 const MW=isMob?2.3:2.45,MH=MW*0.62,GX=isMob?0.22:0.5,GY=isMob?0.3:0.34;
 const ARC_R=isMob?30:6.3,ARC_Z=isMob?24:0.2;
 const wall=new THREE.Group();scene.add(wall);
@@ -505,7 +521,7 @@ const bezelMat=[0x1a3d24,0x1a3d24,0x2f6e40,0x020402,0x040805,0x020402].map(c=>ne
 const edgeMat=new THREE.LineBasicMaterial({color:GREEN,transparent:true,opacity:.28});
 const rowY=r=>(ROWS-1)/2*(MH+GY)-r*(MH+GY)+1.6;
 const WALL_TOP=rowY(0)+MH/2,WALL_BOT=rowY(ROWS-1)-MH/2;
-const PAN_MAX=isMob?rowY(1)-1.6-2.1:0;let PAN_MIN=isMob?Math.min(PAN_MAX,rowY(ROWS-1)-0.4):0;
+const PAN_MAX=isMob?(WALL_TOP+WALL_BOT)/2-1.6-0.75:0;let PAN_MIN=isMob?PAN_MAX-1.2:0;
 
 function edgeOf(mesh,mat,th){const e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,th||1),mat);e.position.copy(mesh.position);e.rotation.copy(mesh.rotation);return e;}
 const LOCS=['N.GATE','B2 PARKING','LOBBY E','STAIR 04','ROOF','—','DOCK 2','HALL 3F','ARCHIVE R','CORRIDOR B','VAULT','UNKNOWN'];
@@ -525,7 +541,7 @@ function brk(ctx,x,y,w,h,k){
   ctx.moveTo(x+k,y+h);ctx.lineTo(x,y+h);ctx.lineTo(x,y+h-k);ctx.stroke();
 }
 function drawOverlay(m,t,blink){
-  const {ctx}=m.ov,f=m.f,W=OW,H=OH,hv=m===hover,sd=m.i*7.31;
+  const {ctx}=m.ov,f=m.f,W=OW,H=OH,hv=m===hover&&!isMob,sd=m.i*7.31;
   const G='rgba(190,255,210,', A='rgba(255,191,58,', Rd='rgba(255,70,60,';
   ctx.clearRect(0,0,W,H);
   // dark readability bands behind text
@@ -784,19 +800,19 @@ FEEDS.forEach((f,i)=>{
   const grp=new THREE.Group();
   const th=((c-(COLS-1)/2)*(MW+GX))/ARC_R;
   const rr=r-(ROWS-1)/2;
-  const bulge=isMob?rr*rr*0.09:Math.abs(rr)*0.85;
+  const bulge=isMob?0:Math.abs(rr)*0.85;
   const jz=isMob?0:((c+r)%2?0.08:-0.02),jy=isMob?0:(((i*53)%5)/4-.5)*0.08;
   grp.position.set(Math.sin(th)*(ARC_R-bulge-jz),rowY(r)+(isMob?0:-rr*0.08)+jy,ARC_Z-Math.cos(th)*(ARC_R-bulge-jz)+(isMob?0.35:0));
   grp.rotation.order='YXZ';
-  grp.rotation.y=isMob?(c===0?0.28:-0.28):-th;
-  grp.rotation.x=isMob?-rr*0.07:-rr*0.4;
+  grp.rotation.y=isMob?-(c-1)*0.32:-th;
+  grp.rotation.x=isMob?0:-rr*0.4;
   if(!isMob){grp.rotation.y+=(((i*29)%5)/4-.5)*0.05;grp.rotation.z=(((i*41)%5)/4-.5)*0.025;}
   const CH=0.09;
   // bezel w/ chin
-  const BD=isMob?0.3:1.1;
+  const BD=isMob?0.8:1.1;
   const bz=new THREE.Mesh(new THREE.BoxGeometry(MW+0.1,MH+0.1+CH,BD),bezelMat);bz.position.set(0,-CH/2,-BD/2-0.005);grp.add(bz);
   // sun hood: protruding frame around the screen (lit inner faces)
-  {const HD=isMob?0.1:0.32,T=0.035,W2=MW+0.1,H2=MH+0.1;
+  {const HD=isMob?0.24:0.32,T=0.035,W2=MW+0.1,H2=MH+0.1;
    const hm=[0x0a170e,0x0a170e,0x123020,0x2a6a3e,0x081209,0x081209];
    const hmR=[0x0a170e,0x0a170e,0x081209,0x081209,0x081209,0x081209];
    const top=new THREE.Mesh(new THREE.BoxGeometry(W2+T*2,T,HD),[0x081209,0x081209,0x0a170e,0x24603a,0x0a170e,0x081209].map(c=>new THREE.MeshBasicMaterial({color:c})));top.position.set(0,H2/2+T/2,HD/2);grp.add(top);
@@ -1323,11 +1339,27 @@ addEventListener('pointermove',e=>{
   ret.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
   retK.textContent=`TRK ${pad(Math.round(e.clientX),4)} ${pad(Math.round(e.clientY),4)}`;
   if(dragY!==null){const dy=e.clientY-dragY;dragMoved+=Math.abs(dy);dragY=e.clientY;
-    if(isMob)panYT=THREE.MathUtils.clamp(panYT+dy*0.012,PAN_MIN,PAN_MAX);else dollyT=THREE.MathUtils.clamp(dollyT-dy*0.01,-1.5,4);}
+    if(isMob){}else dollyT=THREE.MathUtils.clamp(dollyT-dy*0.01,-1.5,4);}
 });
-addEventListener('pointerdown',e=>{if(e.target===cvs){dragY=e.clientY;dragMoved=0;}});
+let swX=0,swY=0,fi=0,lastSw=0;
+function mobFocus(n){fi=(n+monitors.length)%monitors.length;lastSw=performance.now();
+  const m=monitors[fi],f=m.f;setHover(m);
+  document.getElementById('ch-n').innerHTML=pad(fi+1)+'<small>/'+monitors.length+'</small>';
+  document.getElementById('ch-name').textContent=f.id+' · '+f.name;document.getElementById('ch-sub').textContent=f.sub;
+  document.querySelectorAll('#ch-dots i').forEach((d,k)=>d.classList.toggle('on',k===fi));
+  fin.uniforms.uShock.value=0.8;}
+if(isMob){document.getElementById('ch-dots').innerHTML=FEEDS.map(()=>'<i></i>').join('');}
+addEventListener('pointerdown',e=>{if(e.target===cvs){dragY=e.clientY;dragMoved=0;swX=e.clientX;swY=e.clientY;}});
 addEventListener('pointerup',e=>{
   const wasDrag=dragMoved>8;dragY=null;
+  if(isMob&&e.target===cvs&&!leaving){
+    const dx=e.clientX-swX,dy=e.clientY-swY;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){mobFocus(fi+(dx<0?1:-1));return;}
+    if(Math.abs(dy)>40){mobFocus(fi+(dy<0?COLS:-COLS));return;}
+    const p=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));ray.setFromCamera(p,camera);
+    const hit=ray.intersectObjects(monitors.map(m=>m.scr),false)[0];
+    if(hit){const m=hit.object.userData.m;if(m.i===fi)activate(m);else mobFocus(m.i);}
+    return;}
   if(e.target!==cvs||wasDrag||leaving)return;
   const p=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));
   ray.setFromCamera(p,camera);
@@ -1341,7 +1373,7 @@ addEventListener('pointerup',e=>{
   activate(m);
 });
 addEventListener('wheel',e=>{
-  if(isMob)panYT=THREE.MathUtils.clamp(panYT-e.deltaY*0.004,PAN_MIN,PAN_MAX);
+  if(isMob){if(performance.now()-lastSw>450)mobFocus(fi+(e.deltaY>0?1:-1));}
   else dollyT=THREE.MathUtils.clamp(dollyT+e.deltaY*-0.004,-1.5,4);
 },{passive:true});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCase();});
@@ -1461,7 +1493,7 @@ function computeBaseZ(){
   const hFov=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect);
   const dW=(wallW/2)/Math.tan(hFov/2);
   const dH=((isMob?MH*3+GY*2:WALL_TOP-WALL_BOT)/2+2.5)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-  return wallZ+Math.max(dW*(isMob?1.12:0.98),isMob?0:dH*0.97);
+  return wallZ+Math.max(dW*(isMob?1.02:0.98),isMob?0:dH*0.97);
 }
 let baseZ=computeBaseZ();
 /* ══ EDGE LEDS: blinking dots pinned to the far left/right of the view ══ */
@@ -1486,11 +1518,12 @@ function buildEdgeLEDs(){
   pts.frustumCulled=false;pts.renderOrder=999;edgeLED.add(pts);
 }
 buildEdgeLEDs();
-if(!isMob){
-  const P=[],S=[],B=[],sp=0.06,wallE=1.5*(MW+GX)+MW/2+GX*0.7+2.05*0.78;
+{
+  const P=[],S=[],B=[],sp=isMob?0.07:0.06,wallE=isMob?(MW+GX)+MW/2+0.15:1.5*(MW+GX)+MW/2+GX*0.7+2.05*0.78;
+  const Y0=isMob?WALL_BOT-1.8:-2.15,BW=isMob?0.6:0.75;
   const put=(s0,y,b)=>{if(Math.random()<.3)return;const th=s0/ARC_R,R0=ARC_R-0.05;P.push(Math.sin(th)*R0,y,ARC_Z-Math.cos(th)*R0);S.push(Math.random());B.push(b);};
-  [-1,1].forEach(sd=>{for(let s0=wallE+0.1;s0<wallE+0.85;s0+=sp)for(let y=-2.15;y<WALL_TOP+0.3;y+=sp)put(sd*s0,y,1+(s0-wallE-0.1)/0.75);});
-  for(let s0=-(wallE+0.1);s0<wallE+0.1;s0+=sp)for(let y=-2.15;y<WALL_BOT-0.35;y+=sp)put(s0,y,0);
+  [-1,1].forEach(sd=>{for(let s0=wallE+0.1;s0<wallE+0.1+BW;s0+=sp)for(let y=Y0;y<WALL_TOP+0.3;y+=sp)put(sd*s0,y,1+(s0-wallE-0.1)/BW);});
+  for(let s0=-(wallE+0.1);s0<wallE+0.1;s0+=sp)for(let y=Y0;y<WALL_BOT-0.35;y+=sp)put(s0,y,isMob?1.25+.5*(y-Y0)/(WALL_BOT-0.35-Y0):0);
 
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(S,1));g.setAttribute('aB',new THREE.Float32BufferAttribute(B,1));
@@ -1518,6 +1551,7 @@ const AMB=[
 ];
 function ambient(){if(!leaving){const a=AMB[Math.random()*AMB.length|0];log(a[0],a[1]);}setTimeout(ambient,1600+Math.random()*2600);}
 function start(){
+  if(isMob)setTimeout(()=>mobFocus(0),600);
   log('session opened · observer #3485','ok');
   setTimeout(ambient,1500);
   monitors.forEach((m,k)=>{m.powerAt=performance.now()+250+k*110+Math.random()*120;});
@@ -1552,15 +1586,27 @@ function loop(){
   }else{
     if(started&&introT<0)introT=t;
     const ik=introT<0?0:Math.min(1,(t-introT)/3.2),ie=1-Math.pow(1-ik,3);
-    const orb=Math.sin(t*0.09)*(isMob?0.5:2.6);
+    const orb=Math.sin(t*0.09)*(isMob?1.1:2.6);
     const tx=isMob?orb+Math.sin(t*.15)*.3:orb+mS.x*2.0;
     const ty=1.6+panY+(isMob?Math.sin(t*.11)*.15:mS.y*1.1+Math.sin(t*0.11)*0.2)+(1-ie)*1.6;
     const tz=baseZ-dolly+(1-ie)*3-(isMob?0:Math.abs(mS.x)*0.4);
     const k=introT<0?0.02:(ik<1?0.12:0.05);
+    if(isMob&&started){
+      const m=monitors[fi],wp=new THREE.Vector3();m.scr.getWorldPosition(wp);
+      const nq=m.scr.getWorldQuaternion(new THREE.Quaternion()),nrm=new THREE.Vector3(0,0,1).applyQuaternion(nq);
+      const hf=Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect);
+      const dist=(MW*0.62)/Math.tan(hf)*(1+(1-ie)*1.2);
+      const side=new THREE.Vector3(1,0,0).applyQuaternion(nq);
+      const tgt=wp.clone().addScaledVector(nrm,dist).addScaledVector(side,Math.sin(t*.35)*0.35).add(new THREE.Vector3(0,-0.25+Math.sin(t*.27)*0.12,0));
+      camera.position.lerp(tgt,0.07);
+      look.lerp(wp.clone().add(new THREE.Vector3(0,-0.25,0)),0.09);
+      if(performance.now()-lastSw>7000&&!leaving&&!document.getElementById('pop').classList.contains('show'))mobFocus(fi+1);
+    }else{
     camera.position.x+=(tx-camera.position.x)*k;
     camera.position.y+=(ty-camera.position.y)*k;
     camera.position.z+=(tz-camera.position.z)*k;
     look.set(isMob?orb*0.3:mS.x*0.8-orb*0.2,1.5+panY+(isMob?0:mS.y*0.35),ARC_Z-ARC_R);
+    }
   }
   camera.lookAt(look);
   if(!fly)camera.rotation.z+=(isMob?0:-mS.x*0.025)+Math.sin(t*.09)*.004;
