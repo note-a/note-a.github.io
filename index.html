@@ -97,12 +97,12 @@ function frame(){step();const now=performance.now();
   document.getElementById('st').textContent=`${rack>.1?'AF ▸ NAME':breath>.3?'AF …':'AF ●'}   f/${f}   ISO ${iso+(expoHit*2400|0)}   1/50`;
   if(!leaving)setTimeout(()=>requestAnimationFrame(frame),40)}
 frame();
-function go(){if(leaving)return;leaving=true;document.documentElement.classList.add('offbg');
+function go(){if(leaving)return;leaving=true;try{sessionStorage.removeItem('setos-booted')}catch(e){}document.documentElement.classList.add('offbg');
   nEl.style.filter='blur(6px)';wEl.style.filter='blur(3px)';
   document.getElementById('iris').classList.add('shut');setTimeout(()=>location.href='set-os.html',620)}
 
 document.getElementById('enter').onclick=go;
-addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat)go()});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 </script>
 </body>
