@@ -31,62 +31,79 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;z-index:1}
 </style>
 <body>
 <div id="bg"></div><div id="bgrid"></div>
-<pre id="n" class="fld"></pre><pre id="w" class="fld"></pre>
-<div id="vig"></div><div class="crt"></div>
+<div id="cam"><pre id="n" class="fld"></pre><pre id="w" class="fld"></pre></div>
+<div id="vig"></div><div class="crt"></div><div id="iris"></div>
 <div class="lbox lbox-t"><span class="brand">SET.OS</span><span>OBSERVATION DECK</span><span class="sp"></span><span id="hud"></span><span class="rec"><i></i>REC</span></div>
-<div class="lbox lbox-b"><span>MOVE THE EYE</span><span class="sp"></span><span id="clk"></span></div>
+<div class="lbox lbox-b"><span>MOVE THE EYE</span><span class="sp"></span><span id="st"></span><span id="clk"></span></div>
 <div class="txt"><p>Each name is a recognition.<br>Once the eye learns a shape it cannot unlearn it.</p><button class="enter" id="enter">[ -&gt; ENTER ]</button></div>
-<div class="ov" id="ov"><b>COMING SOON</b><span>TAP TO DISMISS</span></div>
 <style>
 .fld{position:fixed;inset:0;margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:13px;white-space:pre;user-select:none;z-index:1;cursor:crosshair}
+#cam{position:fixed;inset:0;z-index:1}
 #n{color:rgba(0,218,64,.22)}
 .txt{background:rgba(0,0,0,.85);padding:14px 18px;border:1px solid rgba(0,218,64,.42);width:auto}
 #w{color:#00da40;text-shadow:0 0 6px rgba(0,218,64,.75),0 0 14px rgba(0,218,64,.35);pointer-events:none}
+#st{margin-right:18px;color:var(--g)}
+html.offbg{background:#000}
+
+#cam{transform-origin:50% 50%;will-change:transform}
+#n{transition:none}
+#iris{position:fixed;left:50%;top:50%;width:300vmax;height:300vmax;transform:translate(-50%,-50%);border-radius:50%;z-index:400;pointer-events:none;box-shadow:0 0 0 300vmax #000}
+#iris.shut{transition:width .55s cubic-bezier(.6,0,.4,1),height .55s cubic-bezier(.6,0,.4,1);width:0;height:0}
+
 </style>
 <script>
-// 화면 전체가 흔들리는 글자다. 시선(마우스)이 지나간 자리는 이름이 되고, 한 번 이름이 된 자리는 돌아가지 않는다.
-// 마우스가 없으면 기계 시선이 스스로 떠돈다.
 const nEl=document.getElementById('n'),wEl=document.getElementById('w');
 const NOISE=' .·:;-~=+*';
-// 사물 이름 대신, 사진 속 '배치'를 부르는 말 (SET의 시각 문법 쪽 단어)
 const NAMES=['edge','threshold','corner','horizon','diagonal','repetition','gap','glare','reflection','back','half-face','doorway',
   'frame','crop','center','margin','overlap','distance','gaze','arrangement','surface','angle','pause','interval','figure','ground',
   'stand at the edge','facing away','light falling','in between','already disappearing','again'];
-const BANNER=[
-'  #####  ######  ######     ####   #####  ',
-' ##      ##        ##      ##  ## ##      ',
-'  ####   #####     ##      ##  ##  ####   ',
-'     ##  ##        ##      ##  ##     ##  ',
-' #####   ######    ##   #   ####  #####   '];
-let cols,rows,grid,named,mx=-1,my=-1,idle=0,t=0,count=0;
+let cols,rows,grid,named,mx=-1,my=-1,idle=0,t=0,count=0,frames=0,leaving=false,ex=0,ey=0;
 function size(){const cw=7.22,ch=13;cols=Math.ceil(innerWidth/cw);rows=Math.ceil(innerHeight/ch);
   grid=[];named=[];for(let r=0;r<rows;r++){grid.push(new Array(cols).fill(' '));named.push(new Array(cols).fill(0))};count=0}
 size();addEventListener('resize',size);
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*cols|0;my=e.clientY/innerHeight*rows|0;idle=performance.now()});
 addEventListener('touchmove',e=>{const p=e.touches[0];mx=p.clientX/innerWidth*cols|0;my=p.clientY/innerHeight*rows|0;idle=performance.now()},{passive:true});
-function stamp(r,c){ // 단어 하나가 통째로 들어갈 빈자리(앞뒤 한 칸 여백 포함)가 있을 때만 새긴다
-  const w=NAMES[Math.random()*NAMES.length|0];
+function stamp(r,c){const w=NAMES[Math.random()*NAMES.length|0];
   if(c<1||c+w.length+1>=cols)return;
   for(let k=-1;k<=w.length;k++)if(named[r][c+k])return;
   for(let k=0;k<w.length;k++){grid[r][c+k]=w[k];named[r][c+k]=1;count++}}
-function tick(){
-  t++;
-  const auto=performance.now()-idle>3000||mx<0;
-  const ex=auto?(cols/2+Math.cos(t*.013)*cols*.35+Math.sin(t*.031)*cols*.1)|0:mx;
-  const ey=auto?(rows/2+Math.sin(t*.017)*rows*.33)|0:my;
+function step(){t++;frames++;const now=performance.now();const auto=now-idle>3000||mx<0;
+  ex=auto?(cols/2+Math.cos(t*.013)*cols*.35+Math.sin(t*.031)*cols*.1)|0:mx;
+  ey=auto?(rows/2+Math.sin(t*.017)*rows*.33)|0:my;
   for(let k=0;k<3;k++){const r=ey+((Math.random()-.5)*8|0),c=ex+((Math.random()-.5)*24|0);if(r>=4&&r<rows-4&&c>=0&&c<cols&&!named[r][c])stamp(r,c)}
-  let a='',b='';
-  for(let r=0;r<rows;r++){let la='',lb='';for(let c=0;c<cols;c++){
-    if(named[r][c]){la+=' ';lb+=grid[r][c]}
-    else{lb+=' ';const d=Math.hypot((c-ex)*.5,r-ey);la+=d<5?' ':NOISE[(Math.sin(c*.31+t*.05)+Math.cos(r*.47-t*.04)+2)/4*NOISE.length|0]}}
-    a+=la+'\n';b+=lb+'\n'}
-  nEl.textContent=a;wEl.textContent=b;
-  document.getElementById('hud').textContent=`NAMED ${String(count).padStart(5,'0')} / ${rows*cols}`;
-  document.getElementById('clk').textContent=new Date().toTimeString().slice(0,8);
-  if(count>rows*cols*.35&&Math.random()<.01){size();t=0}
-  setTimeout(()=>requestAnimationFrame(tick),40)}
-tick();
-const ov=document.getElementById('ov');document.getElementById('enter').onclick=()=>ov.style.display='flex';ov.onclick=()=>ov.style.display='none';
+  if(count>rows*cols*.35&&Math.random()<.01){size();t=0}}
+function rowN(r){let s='';for(let c=0;c<cols;c++){if(named[r][c])s+=' ';else{const d=Math.hypot((c-ex)*.5,r-ey);s+=d<5?' ':NOISE[(Math.sin(c*.31+t*.05)+Math.cos(r*.47-t*.04)+2)/4*NOISE.length|0]}}return s}
+function rowW(r){let s='';for(let c=0;c<cols;c++)s+=named[r][c]?grid[r][c]:' ';return s}
+function hud(){document.getElementById('hud').textContent=`NAMED ${String(count).padStart(5,'0')} / ${rows*cols}`;
+  document.getElementById('clk').textContent=new Date().toTimeString().slice(0,8)}
+
+// 카메라 렌즈처럼: 초점이 숨을 쉬듯 흐려졌다 맞고, 가끔 초점이 이름(단어) 쪽으로 넘어가며(랙포커스) 배경 글자가 녹는다.
+// 노출이 자동으로 따라잡느라 밝기가 출렁이고, 화면은 아주 느리게 밀고 당긴다.
+let rack=0,rackT=0,nextRack=performance.now()+4000,expo=1,expoHit=0,iso=800;
+const F=['1.4','2','2.8','4','5.6'];
+function frame(){step();const now=performance.now();
+  if(now>nextRack){rackT=now;nextRack=now+5000+Math.random()*7000}
+  const rp=(now-rackT)/2600; rack=rp<1?Math.sin(rp*Math.PI):0;           // 0→1→0
+  const breath=Math.pow((Math.sin(t*.021)+1)/2,6);                        // 가끔 숨
+  const bN=.2+breath*1.6+rack*3.2, bW=rack>.1?0:breath*1.4;
+  nEl.style.filter=`blur(${bN.toFixed(2)}px)`;wEl.style.filter=`blur(${bW.toFixed(2)}px)`;
+  if(Math.random()<.004)expoHit=1; expoHit*=.93;
+  expo=1+Math.sin(t*.009)*.08+expoHit*.9;
+  document.getElementById('cam').style.filter=`brightness(${expo.toFixed(3)}) contrast(${(1+expoHit*.4).toFixed(2)})`;
+  const z=1.03+Math.sin(t*.0045)*.03+rack*.015;
+  document.getElementById('cam').style.transform=`scale(${z.toFixed(4)}) translate(${(Math.sin(t*.003)*6).toFixed(1)}px,${(Math.cos(t*.004)*4).toFixed(1)}px)`;
+  let a='',b='';for(let r=0;r<rows;r++){a+=rowN(r)+'\n';b+=rowW(r)+'\n'}nEl.textContent=a;wEl.textContent=b;hud();
+  const f=F[Math.min(4,(bN/1.1)|0)];
+  document.getElementById('st').textContent=`${rack>.1?'AF ▸ NAME':breath>.3?'AF …':'AF ●'}   f/${f}   ISO ${iso+(expoHit*2400|0)}   1/50`;
+  if(!leaving)setTimeout(()=>requestAnimationFrame(frame),40)}
+frame();
+function go(){if(leaving)return;leaving=true;document.documentElement.classList.add('offbg');
+  nEl.style.filter='blur(6px)';wEl.style.filter='blur(3px)';
+  document.getElementById('iris').classList.add('shut');setTimeout(()=>location.href='set-os.html',620)}
+
+document.getElementById('enter').onclick=go;
+addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 </script>
 </body>
 </html>
