@@ -910,8 +910,8 @@ dialog::backdrop{background:rgba(255,255,255,.35)}
    Supabase 프로젝트 주소와 anon 키 (Project Settings > API) 를 넣으면 실제로 같이 쓰는 사이트가 된다.
    비워두면 미리보기 — 이 브라우저 안에만 저장된다. */
 const CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: ''
+  SUPABASE_URL: 'https://pebjiuctncctcqceomdm.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_COccPm3r7RzvevlJVbqTbA_06nWG230'
 };
 
 /* ───────── 도구 ───────── */
@@ -1008,7 +1008,7 @@ if (LIVE) {
   const anon = async () => { if (!(await sb.auth.getSession()).data.session) ck(await sb.auth.signInAnonymously()); };
   Object.assign(API, {
     whoami: async () => (await sb.auth.getSession()).data.session ? (ck(await sb.rpc('whoami')) || [])[0] || null : null,
-    hasTeacher: async () => ck(await sb.rpc('has_teacher')),
+    hasTeacher: async () => { await anon(); return ck(await sb.rpc('has_teacher')); },
     setupTeacher: async (nm, pw) => { await anon(); ck(await sb.rpc('setup_teacher', { nm, pw })); },
     login: async (nm, pw) => { await anon(); return (ck(await sb.rpc('login', { nm, pw })) || [])[0]; },
     signup: async (nm, cls, pw) => { await anon(); return (ck(await sb.rpc('signup', { nm, cls, pw })) || [])[0]; },
@@ -1098,7 +1098,7 @@ async function landing(mode = 'in') {
   let cls = 'ipsi';
   document.body.dataset.c = cls;
   $('#root').innerHTML = `<div class="land"><div class="box auth">
-    <div class="brand">PHOTOGRAPHY · 1:1</div><h1 class="h-en">Visual Studies</h1><p class="tag">찍고, 고르고, 엮는 1:1 사진 레슨</p>
+    <div class="brand">PRIVATE PHOTOGRAPHY LESSONS</div><h1 class="h-en">Visual Studies</h1><p class="tag">보는 법부터, 작품이 되기까지</p>
     <div class="seg"><button type="button" data-m="in" class="${mode === 'in' ? 'on' : ''}">로그인</button><button type="button" data-m="up" class="${mode === 'up' ? 'on' : ''}">시작하기</button></div>
     ${mode === 'in'
       ? `<form data-login><input name="nm" required maxlength="20" placeholder="이름" aria-label="이름" autocomplete="username"><input name="pw" type="password" required placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password"><p class="err" data-err></p><button class="btn">로그인</button></form>`
