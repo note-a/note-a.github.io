@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>MEASURE.DB — 검색 채팅방</title>
 <link href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" rel="stylesheet">
 <style>
@@ -20,6 +20,7 @@ body{background:#008080;font:13px/1.5 var(--f);color:#000;-webkit-font-smoothing
 .mb{display:flex;gap:2px;padding:2px 2px 3px;flex:none;overflow:hidden;white-space:nowrap}
 .mb span{padding:1px 7px}.mb span:hover{background:var(--nv);color:#fff}
 .mb span.on{color:#800080}
+.mb{align-items:center}.homeb{min-height:22px;padding:1px 10px;font-size:12px;margin-right:6px;flex:none}
 .topic{margin:0 2px 4px;height:24px;flex:none;overflow:hidden;white-space:nowrap;background:#000;color:#ff0;display:flex;align-items:center}
 .topic span{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
@@ -90,6 +91,8 @@ legend{position:absolute;top:-8px;left:8px;background:var(--face);padding:0 4px;
 .ani i:nth-child(2){animation-delay:.2s}.ani i:nth-child(3){animation-delay:.4s}
 @keyframes pg{50%{transform:translateX(6px)}}
 .gal{width:min(620px,94vw);height:min(470px,78vh)}
+.note{width:min(560px,94vw)}
+.notepad{margin:2px;background:#fff;padding:10px 12px;font:13px/1.7 var(--f);white-space:pre-wrap;max-height:min(520px,70vh);overflow:auto;user-select:text}
 .gal .gb{flex:1;overflow:auto;background:#fff;margin:2px;padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;align-content:start}
 .gal .gh{font-size:12px;padding:2px 4px}
 .th{cursor:pointer;font-size:11px;text-align:center;padding:2px}
@@ -110,6 +113,16 @@ legend{position:absolute;top:-8px;left:8px;background:var(--face);padding:0 4px;
  .dlg{width:88vw}.mb span:nth-child(n+6){display:none}
  #taskbar .t{display:none}
 }
+/* mobile: 주소창/툴바에 안 잘리게 실제 보이는 높이 사용 */
+html,body{height:100%;height:100dvh!important;overscroll-behavior:none}
+#taskbar{padding-bottom:max(2px,env(safe-area-inset-bottom));height:calc(32px + env(safe-area-inset-bottom))}
+@media(max-width:760px){
+ .bot2 input{font-size:16px}
+ #main{height:calc(100dvh - 32px - env(safe-area-inset-bottom))}
+ #lobby{height:calc(100dvh - 32px - env(safe-area-inset-bottom));max-height:none}
+ .view canvas{width:86vw}.gal{width:96vw;left:2vw!important}
+ .win.dlg,.win.view,.win.gal{max-width:96vw}
+}
 :root{--nv:#00897b;--nv2:#6fe3cf}
 .lob-row:hover,.lob-row.sel,.th:hover,.mb span:hover{background:#00897b}
 .tt{text-shadow:1px 1px 0 rgba(0,0,0,.35)}
@@ -123,47 +136,47 @@ legend{position:absolute;top:-8px;left:8px;background:var(--face);padding:0 4px;
   <div class="lob-top"><span>MEASURE.DB &nbsp;CHATTING</span><span>대화실 [ 분류 ]</span><span>SET ARCHIVE</span></div>
   <div class="lob-grid">
     <fieldset><legend>수다 대화실</legend>
-      <div class="lob-row"><span class="num">01</span>그냥 잡담</div>
-      <div class="lob-row"><span class="num">02</span>심심한 사람 다 모여</div>
-      <div class="lob-row"><span class="num">03</span>안 자고 계속 보는 사람</div>
-      <div class="lob-row"><span class="num">04</span>어제도 왔던 사람</div>
+      <div data-r="r01" class="lob-row"><span class="num">01</span>그냥 잡담</div>
+      <div data-r="r02" class="lob-row"><span class="num">02</span>심심한 사람 다 모여</div>
+      <div data-r="r03" class="lob-row"><span class="num">03</span>안 자고 계속 보는 사람</div>
+      <div data-r="r04" class="lob-row"><span class="num">04</span>어제도 왔던 사람</div>
     </fieldset>
     <fieldset><legend>관심사 모임</legend>
-      <div class="lob-row"><span class="num">21</span>음악 좋아하는 사람</div>
-      <div class="lob-row"><span class="num">22</span>영화 본 얘기</div>
-      <div class="lob-row"><span class="num">23</span>책 읽는 방</div>
-      <div class="lob-row"><span class="num">24</span>게임 한판</div>
-      <div class="lob-row"><span class="num">25</span>야구 좋아해</div>
-      <div class="lob-row"><span class="num">26</span>그림 그리는 사람</div>
+      <div data-r="r21" class="lob-row"><span class="num">21</span>음악 좋아하는 사람</div>
+      <div data-r="r22" class="lob-row"><span class="num">22</span>영화 본 얘기</div>
+      <div data-r="r23" class="lob-row"><span class="num">23</span>책 읽는 방</div>
+      <div data-r="r24" class="lob-row"><span class="num">24</span>게임 한판</div>
+      <div data-r="r25" class="lob-row"><span class="num">25</span>야구 좋아해</div>
+      <div data-r="r26" class="lob-row"><span class="num">26</span>그림 그리는 사람</div>
     </fieldset>
     <fieldset><legend>나이별 대화실</legend>
-      <div class="lob-row"><span class="num">41</span>10대 모여라</div>
-      <div class="lob-row"><span class="num">42</span>20대 대화실</div>
-      <div class="lob-row"><span class="num">43</span>30대 라운지</div>
-      <div class="lob-row"><span class="num">44</span>동갑내기끼리</div>
-      <div class="lob-row"><span class="num">45</span>직장인의 푸념</div>
-      <div class="lob-row"><span class="num">46</span>새내기 환영</div>
+      <div data-r="r41" class="lob-row"><span class="num">41</span>10대 모여라</div>
+      <div data-r="r42" class="lob-row"><span class="num">42</span>20대 대화실</div>
+      <div data-r="r43" class="lob-row"><span class="num">43</span>30대 라운지</div>
+      <div data-r="r44" class="lob-row"><span class="num">44</span>동갑내기끼리</div>
+      <div data-r="r45" class="lob-row"><span class="num">45</span>직장인의 푸념</div>
+      <div data-r="r46" class="lob-row"><span class="num">46</span>새내기 환영</div>
     </fieldset>
     <fieldset><legend>마음 한구석</legend>
-      <div class="lob-row"><span class="num">11</span>연애 상담</div>
-      <div class="lob-row"><span class="num">12</span>짝사랑 중</div>
-      <div class="lob-row"><span class="num">13</span>헤어진 사람</div>
-      <div class="lob-row"><span class="num">14</span>외로운 밤</div>
-      <div class="lob-row"><span class="num">15</span>비밀 얘기</div>
-      <div class="lob-row"><span class="num">16</span>계속 듣고만 있는 사람</div>
+      <div data-r="r11" class="lob-row"><span class="num">11</span>연애 상담</div>
+      <div data-r="r12" class="lob-row"><span class="num">12</span>짝사랑 중</div>
+      <div data-r="r13" class="lob-row"><span class="num">13</span>헤어진 사람</div>
+      <div data-r="r14" class="lob-row"><span class="num">14</span>외로운 밤</div>
+      <div data-r="r15" class="lob-row"><span class="num">15</span>비밀 얘기</div>
+      <div data-r="r16" class="lob-row"><span class="num">16</span>계속 듣고만 있는 사람</div>
     </fieldset>
     <fieldset><legend>지금 핫한 방</legend>
-      <div class="lob-row hot" id="hotRoom"><span class="num">31</span>실시간 검색 대화실 ★</div>
-      <div class="lob-row"><span class="num">32</span>참여자 0명 · 대화중</div>
-      <div class="lob-row"><span class="num">77</span>노래방</div>
-      <div class="lob-row"><span class="num">88</span>나간 사람이 안 나가는 방</div>
-      <div class="lob-row" style="color:#c06000"><span class="blink">새로운 만남이 있는 곳...</span></div>
+      <div data-r="r31" class="lob-row hot" id="hotRoom"><span class="num">31</span>실시간 검색 대화실 ★</div>
+      <div data-r="r32" class="lob-row"><span class="num">32</span>참여자 0명 · 대화중</div>
+      <div data-r="r77" class="lob-row"><span class="num">77</span>노래방</div>
+      <div data-r="r88a" class="lob-row"><span class="num">88</span>나간 사람이 안 나가는 방</div>
+      <div data-r="rand" class="lob-row" style="color:#c06000"><span class="blink">새로운 만남이 있는 곳...</span></div>
     </fieldset>
     <fieldset><legend>안내</legend>
-      <div class="lob-row"><span class="num">51</span>대화실 이용법</div>
-      <div class="lob-row"><span class="num">52</span>채팅 예절</div>
-      <div class="lob-row"><span class="num">88</span>신고센터</div>
-      <div class="lob-row"><span class="num">99</span>나가기</div>
+      <div data-r="r51" class="lob-row"><span class="num">51</span>대화실 이용법</div>
+      <div data-r="r52" class="lob-row"><span class="num">52</span>채팅 예절</div>
+      <div data-r="r88b" class="lob-row"><span class="num">88</span>신고센터</div>
+      <div data-r="r99" class="lob-row"><span class="num">99</span>나가기</div>
     </fieldset>
   </div>
   <div class="lob-cmd in">이동(<b>GO</b>,인덱스) &nbsp;상위메뉴(<b>P</b>) &nbsp;초기화면(<b>T</b>) &nbsp;다음메뉴(<b>N</b>) &nbsp;앞메뉴(<b>A</b>) &nbsp;프로필(<b>PF</b>) &nbsp;기타(<b>ETC</b>) &nbsp;도움말(<b>H</b>) &nbsp;&gt;&gt; <span class="blink">_</span></div>
@@ -171,9 +184,9 @@ legend{position:absolute;top:-8px;left:8px;background:var(--face);padding:0 4px;
 
 <!-- 검색 대화실 -->
 <div class="win out" id="main">
-  <div class="tt"><span>💬 MEASURE.DB — 검색 대화실</span><span class="sp"></span><button>_</button><button>□</button><button>×</button></div>
-  <div class="mb"><span>색상</span><span>음악소</span><span>홈</span><span class="on">PC통신</span><span>통신</span><span>게임</span><span>검색</span><span>커뮤니티</span></div>
-  <div class="topic"><span>◆ 단말기 ── 외부망 접속중 &nbsp;·&nbsp; 무엇이든, 기입하라. &nbsp;·&nbsp; 기록은 네가 찾기 시작하기 전에 시작됐어 &nbsp;·&nbsp; /h 도움말 &nbsp;/s 설정 &nbsp;/q 나가기</span></div>
+  <div class="tt"><span id="mainTitle">💬 MEASURE.DB — 실시간 검색 대화실</span><span class="sp"></span><button>_</button><button>□</button><button>×</button></div>
+  <div class="mb"><button type="button" class="btn out homeb" id="homeBtn">◀ 대화실 목록</button><span>색상</span><span>음악소</span><span id="mbHome" style="cursor:pointer">홈</span><span class="on">PC통신</span><span>통신</span><span>게임</span><span>검색</span><span>커뮤니티</span></div>
+  <div class="topic"><span id="topicTxt">◆ 단말기 ── 외부망 접속중 &nbsp;·&nbsp; 무엇이든, 기입하라. &nbsp;·&nbsp; 기록은 네가 찾기 시작하기 전에 시작됐어 &nbsp;·&nbsp; /h 도움말 &nbsp;/s 설정 &nbsp;/q 나가기</span></div>
   <div class="grid">
     <div class="col side">
       <div><div class="lbl"><span>단말 정보</span><span style="color:#c00000">●기록중</span></div>
@@ -191,7 +204,7 @@ legend{position:absolute;top:-8px;left:8px;background:var(--face);padding:0 4px;
         <div class="box in"><div class="tags" id="tags"></div></div></div>
     </div>
     <div class="col">
-      <div class="lbl"><span>검색 대화실</span><span>접속 <span id="uc">5</span></span></div>
+      <div class="lbl"><span id="roomLbl">실시간 검색 대화실</span><span>접속 <span id="uc">5</span></span></div>
       <div class="box in" id="log" style="flex:1"></div>
     </div>
     <div class="col side">
@@ -208,7 +221,7 @@ legend{position:absolute;top:-8px;left:8px;background:var(--face);padding:0 4px;
         <div class="box in" id="nullLog"><div class="logrow"><span>(empty)</span><span class="n">—</span></div></div></div>
     </div>
   </div>
-  <div class="krbar in"><span class="kt">번역</span><span id="kr">무엇이든, 기입하라.</span></div>
+  <div class="krbar in"><span class="kt" id="krLbl">번역</span><span id="kr">무엇이든, 기입하라.</span></div>
   <form class="bot2" id="f" autocomplete="off"><input class="in" id="searchInput" maxlength="40" placeholder="무엇을 찾으십니까?  (예: crash, shadow, grid)" aria-label="검색"><button class="btn out" id="searchBtn">찾기</button></form>
   <div class="sb"><div class="in">상태 : <span id="state">대기중</span> <span class="blink">_</span></div><div class="in">무엇이든, 기입하라.</div><div class="in" id="clock">--:--:--</div></div>
 </div>
@@ -238,6 +251,79 @@ window.develop=function(cv,src,mode,onp,ondone){
         if(y>=H){clearInterval(iv);x.drawImage(img,0,0,W,H);tint();ondone&&ondone()}},30+Math.random()*30)}
   };
 };
+
+// 세 가지 시작 화면 (canvas, ms 동안 재생)
+window.SAVERS={
+// 1. 3D 파이프: 파이프가 격자 위로 자라며 화면을 채움
+pipes(x,W,H,t,st){if(!st.init){st.init=1;st.cell=Math.max(26,Math.min(W,H)/18|0);st.cols=W/st.cell|0;st.rows=H/st.cell|0;st.p=[];st.cl=['#6fe3cf','#ff6ad5','#ffd23f','#7aa7ff','#e8e8e8'];x.fillStyle='#000';x.fillRect(0,0,W,H)}
+  const D=[[1,0],[-1,0],[0,1],[0,-1]];
+  if(st.p.length<4&&Math.random()<.04)st.p.push({c:Math.random()*st.cols|0,r:Math.random()*st.rows|0,d:D[Math.random()*4|0],col:st.cl[st.p.length%5],n:0});
+  for(const p of st.p){for(let k=0;k<2;k++){if(Math.random()<.18)p.d=D[Math.random()*4|0];
+      const nc=p.c+p.d[0],nr=p.r+p.d[1];if(nc<0||nr<0||nc>=st.cols||nr>=st.rows){p.d=D[Math.random()*4|0];continue}
+      const s=st.cell,x0=p.c*s+s/2,y0=p.r*s+s/2,x1=nc*s+s/2,y1=nr*s+s/2,w=s*.42;
+      const g=p.d[0]?x.createLinearGradient(0,y0-w/2,0,y0+w/2):x.createLinearGradient(x0-w/2,0,x0+w/2,0);
+      g.addColorStop(0,'#000');g.addColorStop(.35,p.col);g.addColorStop(.5,'#fff');g.addColorStop(.65,p.col);g.addColorStop(1,'#000');
+      x.fillStyle=g;if(p.d[0])x.fillRect(Math.min(x0,x1),y0-w/2,s,w);else x.fillRect(x0-w/2,Math.min(y0,y1),w,s);
+      if(Math.random()<.15){const r=x.createRadialGradient(x0-w*.2,y0-w*.2,1,x0,y0,w*.7);r.addColorStop(0,'#fff');r.addColorStop(.4,p.col);r.addColorStop(1,'#000');x.fillStyle=r;x.beginPath();x.arc(x0,y0,w*.62,0,7);x.fill()}
+      p.c=nc;p.r=nr}}},
+// 2. 별 우주: 별이 쏟아지다 마지막에 워프
+stars(x,W,H,t,st,k){if(!st.s){st.s=[...Array(500)].map(()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()}))}
+  x.fillStyle=k>.7?'rgba(0,0,0,.25)':'#000';x.fillRect(0,0,W,H);const sp=.004+Math.pow(k,3)*.06;
+  for(const s of st.s){const pz=s.z;s.z-=sp;if(s.z<=.01){s.z=1;s.x=Math.random()*2-1;s.y=Math.random()*2-1;continue}
+    const X=W/2+s.x/s.z*W*.5,Y=H/2+s.y/s.z*H*.5,PX=W/2+s.x/pz*W*.5,PY=H/2+s.y/pz*H*.5;
+    const b=Math.min(1,(1-s.z)*1.4);x.strokeStyle=`rgba(${200+55*b|0},${230+25*b|0},255,${b})`;x.lineWidth=Math.max(1,(1-s.z)*3);x.beginPath();x.moveTo(PX,PY);x.lineTo(X,Y);x.stroke()}},
+// 3. 브라운관 켜짐: 지지직 노이즈 → 가로선 → 화면이 열림
+crt(x,W,H,t,st,k){if(!st.n){st.n=document.createElement('canvas');st.n.width=W/3|0;st.n.height=H/3|0;st.nx=st.n.getContext('2d');st.id=st.nx.createImageData(st.n.width,st.n.height)}
+  const a=st.id.data;for(let i=0;i<a.length;i+=4){const v=Math.random()*255|0;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}st.nx.putImageData(st.id,0,0);
+  x.fillStyle='#000';x.fillRect(0,0,W,H);
+  if(k<.55){x.globalAlpha=.85;x.imageSmoothingEnabled=false;x.drawImage(st.n,0,0,W,H);x.globalAlpha=1;
+    const by=(t*.4)%(H+120)-60;x.fillStyle='rgba(255,255,255,.12)';x.fillRect(0,by,W,40);
+    x.fillStyle='rgba(0,0,0,.6)';x.fillRect(W/2-120,H/2-22,240,44);x.fillStyle='#6fe3cf';x.font='bold 20px monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(k<.3?'CH 03':'NO SIGNAL',W/2,H/2)}
+  else if(k<.75){const q=(k-.55)/.2,hh=Math.max(2,H*(1-q)*.04);x.fillStyle='#fff';x.shadowColor='#6fe3cf';x.shadowBlur=30;x.fillRect(W*(.5-.5*Math.min(1,q*3)),H/2-hh/2,W*Math.min(1,q*3),hh);x.shadowBlur=0}
+  else{const q=(k-.75)/.25,hh=H*q;x.fillStyle='#008080';x.fillRect(0,H/2-hh/2,W,hh);x.fillStyle='#fff';x.globalAlpha=1-q;x.fillRect(0,H/2-2,W,4);x.globalAlpha=1}}
+};
+window.runSaver=async function(name,ms,layer){const c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;background:#000';layer.appendChild(c);
+  const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const st={},t0=performance.now(),f=SAVERS[name];
+  await new Promise(r=>{(function loop(t){const k=Math.min(1,(t-t0)/ms);f(x,c.width,c.height,t,st,k);k<1?requestAnimationFrame(loop):r()})(t0)});
+  await c.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).finished;c.remove()};
+Object.assign(window.SAVERS,{
+// 4. 3D 큐브: 빛 받는 정육면체가 회전하며 다가옴 (Flowerbox 계열)
+cube(x,W,H,t,st,k){x.fillStyle='#000';x.fillRect(0,0,W,H);const s=Math.min(W,H)*(.18+k*.22),a=t*.0012,b=t*.0009;
+  const V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([X,Y,Z])=>{let y=Y*Math.cos(a)-Z*Math.sin(a),z=Y*Math.sin(a)+Z*Math.cos(a);let x2=X*Math.cos(b)+z*Math.sin(b);z=-X*Math.sin(b)+z*Math.cos(b);const p=3.2/(4.2-z);return[W/2+x2*s*p,H/2+y*s*p,z]});
+  const F=[[0,1,2,3,'#6fe3cf'],[4,5,6,7,'#ff6ad5'],[0,1,5,4,'#ffd23f'],[2,3,7,6,'#7aa7ff'],[1,2,6,5,'#e8e8e8'],[0,3,7,4,'#ff8a3d']];
+  F.map(f=>({f,z:(V[f[0]][2]+V[f[1]][2]+V[f[2]][2]+V[f[3]][2])/4})).sort((p,q)=>p.z-q.z).forEach(({f,z})=>{
+    const [p,q,r]=[V[f[0]],V[f[1]],V[f[2]]];const nz=(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+    x.globalAlpha=.55+.45*Math.max(0,(z+1)/2);x.fillStyle=f[4];x.beginPath();for(let i=0;i<4;i++){const v=V[f[i]];i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1])}x.closePath();x.fill();
+    x.globalAlpha=1;x.strokeStyle='#000';x.lineWidth=2;x.stroke()});
+  x.globalAlpha=1},
+// 5. 미로: 벽이 깎여 나가며 길이 생김
+maze(x,W,H,t,st,k){if(!st.g){const c=Math.max(22,Math.min(W,H)/20|0);st.c=c;st.C=W/c|0;st.R=H/c|0;st.v=new Set();st.stack=[[st.C>>1,st.R>>1]];st.v.add((st.C>>1)+','+(st.R>>1));
+    x.fillStyle='#003a3a';x.fillRect(0,0,W,H);st.g=1}
+  const c=st.c,D=[[1,0],[-1,0],[0,1],[0,-1]];
+  for(let n=0;n<6&&st.stack.length;n++){const [cx,cy]=st.stack[st.stack.length-1];const nb=D.map(([dx,dy])=>[cx+dx,cy+dy]).filter(([a,b])=>a>=0&&b>=0&&a<st.C&&b<st.R&&!st.v.has(a+','+b));
+    if(!nb.length){st.stack.pop();continue}const [nx,ny]=nb[Math.random()*nb.length|0];st.v.add(nx+','+ny);st.stack.push([nx,ny]);
+    const x0=Math.min(cx,nx)*c+3,y0=Math.min(cy,ny)*c+3,w=(Math.abs(nx-cx)+1)*c-6,h=(Math.abs(ny-cy)+1)*c-6;
+    const g=x.createLinearGradient(x0,y0,x0+w,y0+h);g.addColorStop(0,'#c8fff4');g.addColorStop(1,'#6fe3cf');x.fillStyle=g;x.fillRect(x0,y0,w,h)}
+  if(st.stack.length){const [cx,cy]=st.stack[st.stack.length-1];x.fillStyle='#ff6ad5';x.beginPath();x.arc(cx*c+c/2,cy*c+c/2,c*.3,0,7);x.fill()}},
+// 6. VHS 재생: 파란 화면 → PLAY ▶ → 트래킹 줄이 지나가며 화면이 잡힘
+vhs(x,W,H,t,st,k){x.fillStyle=k<.45?'#1030c8':'#008080';x.fillRect(0,0,W,H);
+  x.font=`bold ${Math.max(22,W/30|0)}px monospace`;x.fillStyle='#fff';x.textBaseline='top';x.textAlign='left';
+  const s=(k*4)|0,f=((k*4*30)|0)%30;x.fillText(k<.25?'':'PLAY ▶',W*.06,H*.08);x.textAlign='right';x.fillText(`SP  0:00:${String(s).padStart(2,'0')}:${String(f).padStart(2,'0')}`,W*.94,H*.08);
+  if(k<.25&&(t/400|0)%2){x.textAlign='left';x.fillText('▶ PLAY',W*.06,H*.08)}
+  if(k>.3){for(let i=0;i<3;i++){const y=((t*.35+i*H/3)%(H+80))-40,hh=10+Math.random()*30;
+      x.drawImage(x.canvas,0,y,W,hh,(Math.random()-.5)*40,y,W,hh);x.fillStyle=`rgba(255,255,255,${.08+Math.random()*.15})`;for(let j=0;j<60;j++)x.fillRect(Math.random()*W,y+Math.random()*hh,Math.random()*30,1)}}
+  if(k>.45){x.globalAlpha=.18;x.fillStyle='#000';for(let y=0;y<H;y+=4)x.fillRect(0,y,W,1);x.globalAlpha=1}},
+// 7. 채널 돌리기: 노이즈 → 컬러바 → 노이즈 → 화면
+bars(x,W,H,t,st,k){const ph=k<.2?0:k<.5?1:k<.62?0:k<.85?2:3;
+  if(ph===0){if(!st.n){st.n=document.createElement('canvas');st.n.width=W/3|0;st.n.height=H/3|0;st.nx=st.n.getContext('2d');st.id=st.nx.createImageData(st.n.width,st.n.height)}
+    const a=st.id.data;for(let i=0;i<a.length;i+=4){const v=Math.random()*255|0;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}st.nx.putImageData(st.id,0,0);x.imageSmoothingEnabled=false;x.drawImage(st.n,0,0,W,H)}
+  else if(ph===1){const C=['#c0c0c0','#c0c000','#00c0c0','#00c000','#c000c0','#c00000','#0000c0'];C.forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/7,0,W/7+1,H*.72)});
+    ['#0000c0','#111','#c000c0','#111','#00c0c0','#111','#c0c0c0'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/7,H*.72,W/7+1,H*.08)});x.fillStyle='#101030';x.fillRect(0,H*.8,W,H*.2);x.fillStyle='#fff';x.fillRect(W*.2,H*.8,W*.15,H*.2)}
+  else if(ph===2){x.fillStyle='#008080';x.fillRect(0,0,W,H);const o=Math.sin(t*.05)*20*(1-(k-.62)/.23);x.globalCompositeOperation='lighter';x.fillStyle='rgba(255,0,0,.15)';x.fillRect(o,0,W,H);x.fillStyle='rgba(0,0,255,.15)';x.fillRect(-o,0,W,H);x.globalCompositeOperation='source-over'}
+  else{x.fillStyle='#008080';x.fillRect(0,0,W,H)}
+  x.font=`bold ${Math.max(24,W/24|0)}px monospace`;x.textAlign='right';x.textBaseline='top';x.fillStyle='#6fe3cf';x.shadowColor='#000';x.shadowBlur=6;
+  x.fillText(ph===0?(k<.2?'CH 02':'CH 05'):ph===1?'CH 03':'CH 31',W*.94,H*.07);x.shadowBlur=0},
+});
 
 window.esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 </script>
@@ -418,7 +504,7 @@ let gen=0;var CINE;
 addEventListener('DOMContentLoaded',()=>{const bb=document.getElementById('backBtn');if(bb){bb.style.zIndex=2147483005;H.appendChild(bb)}});
 CINE=window.CINE={on:false,
   check(g){if(g!==gen)throw new Abort()},
-  wait(ms){const g=gen;return new Promise((res,rej)=>setTimeout(()=>g===gen?res():rej(new Abort()),ms))},
+  wait(ms){const g=CINE._g;return new Promise((res,rej)=>setTimeout(()=>g===gen?res():rej(new Abort()),ms))},
   async until(fn,ms=8000,step=120){const t=Date.now();while(!fn()&&Date.now()-t<ms)await CINE.wait(step)},
   cam(){},
   async follow(get,ms,zoom=1.6,speed=.05,ox=.5,oy=.5){const t=Date.now();while(Date.now()-t<ms){const e=typeof get=='function'?get():get;if(e)CINE.cam(e,zoom,speed,ox,oy);await CINE.wait(220)}},
@@ -429,7 +515,7 @@ CINE=window.CINE={on:false,
   glitch(){B.classList.remove('cine-glitch');void B.offsetWidth;B.classList.add('cine-glitch')},
   pos:{x:innerWidth*.5,y:innerHeight*.9},
   async to(e,ms=900,ox=.5,oy=.5){cur.classList.add('on');const r=e.nodeType?rectOf(e):e;const tx=r.x+(r.w||0)*ox,ty=r.y+(r.h||0)*oy;
-    const sx=CINE.pos.x,sy=CINE.pos.y,t0=performance.now(),g=gen;const bend=(Math.random()-.5)*120;
+    const sx=CINE.pos.x,sy=CINE.pos.y,t0=performance.now(),g=CINE._g;const bend=(Math.random()-.5)*120;
     await new Promise((res,rej)=>{(function f(t){if(g!==gen)return rej(new Abort());let k=Math.min(1,(t-t0)/ms);const e2=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
       const x=sx+(tx-sx)*e2+Math.sin(e2*Math.PI)*bend*.3,y=sy+(ty-sy)*e2+Math.sin(e2*Math.PI)*bend*.2;CINE.pos={x,y};cur.style.transform=`translate(${x-2}px,${y-1}px)`;
       k<1?requestAnimationFrame(f):res()})(t0)})},
@@ -439,7 +525,7 @@ CINE=window.CINE={on:false,
   hideCursor(){cur.classList.remove('on')},
   start(scene,{intro}={}){
     let n=0;
-    const run=async()=>{const g=++gen;CINE.on=true;H.classList.add('cine-on');CINE.cam(null);hint.textContent='▶ AUTO PLAY — touch to take over';
+    const run=async()=>{const g=++gen;CINE._g=g;CINE.on=true;H.classList.add('cine-on');CINE.cam(null);hint.textContent='▶ AUTO PLAY — touch to take over';
       try{if(intro)await intro(n);
         while(true){await scene(n++);CINE.check(g)}}
       catch(e){if(!(e instanceof Abort))console.error(e)}};
@@ -487,8 +573,71 @@ function loadHist(){try{return JSON.parse(localStorage.getItem(HIST_KEY)||'[]')}
 function saveHist(q,hits){const h=loadHist();const i=h.findIndex(x=>x.q===q);if(i>=0)h.splice(i,1);h.unshift({q,hits,ts:Date.now()});try{localStorage.setItem(HIST_KEY,JSON.stringify(h.slice(0,50)))}catch(e){}}
 
 /* ── 대화 상대 ── */
-const USERS=[['M','op'],['나'],['밤안개'],['자니..'],['거기누구세요'],['(퇴장함)','gone']];
-function users(){$('users').innerHTML=USERS.map(([n,f])=>`<div class="user ${f||''}"><i></i>${f==='op'?'@':''}${esc(n)}</div>`).join('');$('uc').textContent=USERS.filter(u=>u[1]!=='gone').length}
+/* ── 대화실별 내용 ── [닉, 말, 앞 대기(초)]  닉: '*' = 시스템 알림, 'SYS' = 초록 공지 */
+const ROOMS={
+r01:{name:'그냥 잡담',topic:'01번 그냥 잡담 · 아무 얘기나 · 욕설 금지',note:'아무 얘기나 하는 방이야.',users:['방장','콩떡','밤안개','zzz'],
+ s:[['콩떡','다들 뭐해~',1.5],['zzz','그냥 있어',2],['밤안개','사진 정리하다 왔어',2.5],['콩떡','무슨 사진?',1.8],['밤안개','몰라 찍은 건 많은데 뭘 찍은 건지 모르겠어 ㅋㅋ',3],['zzz','그거 31번방 가서 검색해봐',2.6],['콩떡','ㅇㅇ 단어 치면 사진이 날아온대',2.2],['밤안개','진짜? 아래 창에 쳐보면 되나',2.4],['방장','여기서도 돼요~ ^^',2.8],['*','zzz 님이 자리를 비웠습니다.',4]]},
+r02:{name:'심심한 사람 다 모여',topic:'02번 심심한 사람 다 모여 · 끝말잇기 진행중',note:'끝말잇기 중. 아래 창에 단어 치면 사진이 끼어들어.',users:['심심이','ㅎㅎ','노는중','방구석'],
+ s:[['심심이','심심해애애',1.2],['노는중','끝말잇기 할 사람',2],['ㅎㅎ','ㄱㄱ 사진',1.6],['방구석','진짜',1.8],['심심이','짜장면',1.6],['노는중','면도기',1.8],['ㅎㅎ','기록',2],['방구석','록...',3],['방구석','록 뭐 있냐',2.5],['심심이','록 없으면 진 거임 ㅋㅋㅋ',2],['노는중','록은 계속 남는 거라서 이을 수가 없어',3.5],['*','방구석 님이 퇴장하셨습니다.',3]]},
+r03:{name:'안 자고 계속 보는 사람',topic:'03번 안 자고 계속 보는 사람 · 새벽 3시 12분',note:'지금 새벽 3시 12분이래. 다들 화면 보고 있어.',users:['새벽3시','눈뜬채로','모니터','형광등'],
+ s:[['새벽3시','[03:12] 아직 안 잤어?',1.5],['눈뜬채로','응 화면 계속 보고 있어',2.4],['모니터','나도',3],['새벽3시','뭘 보는데',2],['눈뜬채로','그냥 켜져 있는 거',2.6],['형광등','보고 있으면 화면이 나를 보는 것 같지 않아?',3.4],['모니터','그래서 못 끄는 거야',2.8],['*','모니터 님이 자리를 비웠습니다.',4],['새벽3시','[03:31] 아직 다들 있어?',5],['눈뜬채로','응',3]]},
+r04:{name:'어제도 왔던 사람',topic:'04번 어제도 왔던 사람 · 단골 환영',note:'여기 사람들이 너를 기억하는 것 같아.',users:['단골','어제그사람','카운터'],dyn:'regular',
+ s:[]},
+r21:{name:'음악 좋아하는 사람',topic:'21번 음악 좋아하는 사람 · 신청곡은 77번방으로',note:'요즘 뭐 듣는지 얘기하는 방.',users:['카세트','B면','라디오키드','이어폰한쪽'],
+ s:[['카세트','요즘 뭐 들어?',1.5],['B면','015B 앨범 다시 듣는 중',2.4],['라디오키드','카세트로?',1.8],['B면','응 테이프가 늘어나서 소리가 울렁거려',2.8],['이어폰한쪽','그 울렁거림이 좋아',2.4],['라디오키드','라디오 녹음해둔 테이프에 내 목소리도 들어있어',3.4],['카세트','그건 지우지 마',2.4],['B면','지워도 자국이 남아',3],['이어폰한쪽','한쪽만 끼고 들으면 반만 기억나',3.4]]},
+r22:{name:'영화 본 얘기',topic:'22번 영화 본 얘기 · 스포 금지 ㅡㅡ',note:'비디오 빌려 본 얘기 중.',users:['비디오가게','되감기','연체료','팝콘'],
+ s:[['비디오가게','이번주 뭐 빌렸어?',1.5],['되감기','같은 거 또 빌렸어',2.2],['팝콘','또??',1.6],['되감기','장면 하나만 계속 돌려봐',2.6],['연체료','나 반납 늦어서 연체료 나옴 ㅠㅠ',2.6],['되감기','되감다가 테이프 씹혔어',3],['비디오가게','씹힌 데는 화면이 지글거리지',2.6],['되감기','응 거기만 계속 보게 돼',2.8],['팝콘','스포 금지 ㅡㅡ',2.4]]},
+r23:{name:'책 읽는 방',topic:'23번 책 읽는 방 · 조용히',note:'밑줄 그은 문장 얘기 중. 조용한 방이야.',users:['밑줄','책갈피','도서관'],
+ s:[['밑줄','밑줄 그은 문장만 다시 읽는 중',2],['책갈피','왜?',3],['밑줄','밑줄 친 데가 나보다 나를 더 잘 알아서',3.4],['도서관','연체된 책에 남이 그은 밑줄도 있어',4],['책갈피','그건 남의 기억이잖아',3],['도서관','읽다 보면 내 것 같아',3.4],['*','책갈피 님이 자리를 비웠습니다.',5]]},
+r24:{name:'게임 한판',topic:'24번 게임 한판 · 스타 4:4 구함',note:'게임 할 사람 구하는 방. 아무도 안 나와.',users:['저그','랜파티','PC방1시간','옵저버'],
+ s:[['저그','스타 한판?',1.2],['랜파티','ㄱㄱ 4:4',1.6],['PC방1시간','나 1시간 남음',2],['저그','방 팠다 들어와',2.2],['옵저버','난 옵저버로 볼게',2.6],['랜파티','또 보기만 하냐 ㅋㅋ',2.2],['옵저버','보는 게 제일 재밌어',2.8],['PC방1시간','시간 끝났다',4],['*','PC방1시간 님이 퇴장하셨습니다.',1.2]]},
+r25:{name:'야구 좋아해',topic:'25번 야구 좋아해 · 어제 경기 얘기',note:'어제 경기 얘기 중.',users:['9회말','외야석','전광판'],
+ s:[['9회말','어제 경기 봤어?',1.5],['외야석','직관 갔었어',2],['9회말','9회말에 다 뒤집었잖아',2.4],['전광판','점수판 사진 찍어놨어',2.6],['외야석','난 공 날아오는 것만 찍혀있어',3],['전광판','공은 안 찍히고 하늘만 찍히지 ㅋㅋ',2.8],['9회말','다음 경기 같이 가자',3]]},
+r26:{name:'그림 그리는 사람',topic:'26번 그림 그리는 사람 · 오늘 그린 거',note:'오늘 뭐 그렸는지 얘기 중.',users:['4B연필','지우개똥','창문','크로키'],
+ s:[['4B연필','오늘 뭐 그렸어?',1.5],['창문','창문 그리다가 창밖은 못 그렸어',2.8],['크로키','보이는 대로 그리면 이상하게 나와',2.6],['지우개똥','지운 자리가 더 진해',2.6],['4B연필','그게 제일 정직한 선이야',3],['창문','내일 다시 그릴래',2.6]]},
+r41:{name:'10대 모여라',topic:'41번 10대 모여라 · 야자 땡땡이 중',note:'야자 땡땡이 치고 들어온 방.',users:['야자땡','중2병','8282'],
+ s:[['야자땡','숙제 다 했냐',1.4],['중2병','아니',1.4],['8282','삐삐 왔다 ㅋㅋ',2],['야자땡','누구한테',1.6],['8282','8282 빨리빨리래',2],['중2병','엄마다 ㅋㅋㅋ',1.8],['*','8282 님이 퇴장하셨습니다.',2.4],['야자땡','스티커사진 찍으러 갈 사람',3]]},
+r42:{name:'20대 대화실',topic:'42번 20대 대화실 · 원서 몇 장 썼어',note:'취업 얘기 중.',users:['원서30장','알바끝','증명사진'],
+ s:[['알바끝','알바 끝났다',1.5],['원서30장','나 원서 30장째',2.2],['증명사진','증명사진 또 찍어야 돼',2.4],['알바끝','사진관 아저씨가 웃으래',2.4],['증명사진','웃으면 안 되는 사진인데 ㅋㅋ',2.6],['원서30장','사진 속 내가 나보다 더 취업할 것 같아',3.4]]},
+r43:{name:'30대 라운지',topic:'43번 30대 라운지 · 애 재우고 왔어요',note:'퇴근하고 들어온 사람들.',users:['퇴근','애재우고','앨범정리'],
+ s:[['퇴근','퇴근했다',1.5],['애재우고','애 재우고 왔어요',2.4],['앨범정리','옛날 사진 정리하는데 내가 없어',3],['퇴근','왜?',2],['앨범정리','내가 찍는 사람이었나봐',3],['애재우고','요즘은 애만 찍혀있어요 ^^',3]]},
+r44:{name:'동갑내기끼리',topic:'44번 동갑내기끼리 · 몇년생?',note:'나이 맞추는 중.',users:['80년생','나도80','빠른81'],
+ s:[['80년생','몇년생이야?',1.4],['나도80','80!',1.4],['빠른81','빠른 81',1.8],['80년생','그럼 반말해도 되지?',2],['빠른81','애매하네 ㅋㅋ',2],['나도80','너는 몇년생이야?',2.6],['80년생','들어왔으면 인사 좀 해 ^^',4]]},
+r45:{name:'직장인의 푸념',topic:'45번 직장인의 푸념 · 오늘도 야근',note:'야근 푸념 중.',users:['야근','엑셀셀','부장님아님','월급날'],
+ s:[['야근','오늘도 야근',1.5],['엑셀셀','하루종일 엑셀 셀만 채웠어',2.4],['월급날','숫자가 꿈에 나와',2.4],['부장님아님','숫자는 계속 올라가는데 나는 그대로야',3],['엑셀셀','셀 하나에 내 하루가 들어가',3],['월급날','월급날까지 3일',2.4],['야근','세지 마 더 길어져',2.6]]},
+r46:{name:'새내기 환영',topic:'46번 새내기 환영 · 처음 오셨나요?',note:'처음 온 사람 환영하는 방.',users:['방장','처음왔어요','안내도우미'],
+ s:[['처음왔어요','처음 왔어요',1.4],['방장','환영합니다~ ^^',1.6],['안내도우미','반가워요~',1.6],['처음왔어요','여기선 뭐 해요?',2.2],['안내도우미','아래 창에 단어 치면 그 단어 붙든 사진이 와요',2.8],['방장','안 나오면 허탕 기록에 남구요 ㅋㅋ',2.6],['처음왔어요','해볼게요!',2.2]]},
+r11:{name:'연애 상담',topic:'11번 연애 상담 · 고민 들어드려요',note:'고백할지 고민하는 사람이 있어.',users:['고백할까','상담원','경험자'],
+ s:[['고백할까','고백할까 말까',1.5],['상담원','사진 있어? 보여줘봐',2.2],['고백할까','같이 찍은 사진이 한 장도 없어',2.8],['경험자','그럼 아직 아무것도 아닌 거야',2.6],['고백할까','그래서 고백하려고',2.4],['상담원','화이팅 ^^',2]]},
+r12:{name:'짝사랑 중',topic:'12번 짝사랑 중 · 비밀 보장',note:'짝사랑하는 사람들끼리.',users:['뒷모습','먼발치','망원'],
+ s:[['뒷모습','그 사람 뒷모습만 찍혀있어',2],['먼발치','나도',2.4],['망원','멀리서 찍으면 흔들려',2.6],['뒷모습','흔들린 게 더 그 사람 같아',3],['먼발치','앞모습은 기억이 안 나',3.2]]},
+r13:{name:'헤어진 사람',topic:'13번 헤어진 사람 · 다 지웠어?',note:'헤어지고 사진 못 지운 사람들.',users:['못지움','휴지통','되돌리기'],
+ s:[['휴지통','사진 다 지웠어?',1.8],['못지움','못 지웠어',2.6],['되돌리기','지우면 없던 일 되나',3],['휴지통','휴지통에 그대로 있어',2.6],['못지움','비우기 버튼이 제일 무거워',3.4]]},
+r14:{name:'외로운 밤',topic:'14번 외로운 밤 · ...',note:'...',users:['밤안개'],slow:2.2,
+ s:[['밤안개','...',3],['밤안개','거기 누구 있어요?',4],['*','(응답 없음)',5],['밤안개','들어온 거 봤는데',4],['밤안개','말 안 해도 돼',5],['밤안개','그냥 있어줘',6]]},
+r15:{name:'비밀 얘기',topic:'15번 비밀 얘기 · 쉿',note:'쉿. 귓속말만 오가는 방.',users:['쉿','■■■','귓속말'],
+ s:[['쉿','■■■ 얘기 들었어?',1.8],['귓속말','쉿',1.8],['■■■','나 여기 있는데',2.4],['쉿','...',2.4],['*','귓속말 님이 귓속말을 보냈습니다: (내용 없음)',3],['■■■','다 보여',3]]},
+r16:{name:'계속 듣고만 있는 사람',topic:'16번 계속 듣고만 있는 사람 · 아무도 말하지 않음',note:'다들 듣기만 해. 아무도 말 안 해.',users:['듣는중','듣는중2','듣는중3','듣는중4','듣는중5'],dyn:'listen',
+ s:[]},
+r31:{name:'실시간 검색 대화실',topic:'◆ 단말기 ── 외부망 접속중 · 무엇이든, 기입하라. · 기록은 네가 찾기 시작하기 전에 시작됐어 · /h 도움말 /s 설정 /q 나가기',users:null,dyn:'measure'},
+r32:{name:'참여자 0명 · 대화중',topic:'32번 참여자 0명 · 대화중',note:'접속자 0명인데 대화가 올라와.',users:[],
+ s:[['(알 수 없음)','여기 누구 있어?',2],['(알 수 없음)','있잖아 지금',2.6],['(알 수 없음)','너 들어온 거 봤어',2.8],['(알 수 없음)','접속자 목록엔 아무도 없어',3],['(알 수 없음)','너도 없어',3.4],['*','접속자 0명',4]]},
+r77:{name:'노래방',topic:'77번 노래방 · 신청곡 받아요~',note:'신청곡 받는 중. 번호만 불러.',users:['마이크','탬버린','98점'],
+ s:[['마이크','신청곡 받습니다~',1.4],['탬버린','17번!',1.4],['98점','점수 98점 ㅋㅋ',2.4],['탬버린','짝짝짝',1.4],['마이크','다음 곡 번호 불러',2],['98점','점수가 노래를 기억해',3],['*','탬버린 님이 마이크를 넘겼습니다.',2.6]]},
+r88a:{name:'나간 사람이 안 나가는 방',topic:'88번 나간 사람이 안 나가는 방',note:'다 나갔는데 아무도 안 나갔어.',users:['그림자','잔상','(퇴장함)'],allGone:true,
+ s:[['*','그림자 님이 퇴장하셨습니다.',1.5],['그림자','나 나갔는데',2.4],['잔상','나도',2],['그림자','왜 아직 여기 있지',2.6],['*','잔상 님이 퇴장하셨습니다.',2.4],['잔상','또 나갔어',2.4],['그림자','나가는 것도 기록되니까',3]]},
+};
+
+let R='r31',ROOM=ROOMS.r31;
+try{localStorage.setItem('measure_visits',String(+(localStorage.getItem('measure_visits')||0)+1))}catch(e){}
+const COLS=['#0000c0','#a05000','#007070','#800080','#c00060','#406000','#804000'];
+const ncol=n=>COLS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%COLS.length];
+function users(){let U;
+  if(R==='r31')U=[['M','op'],['나'],['밤안개'],['자니..'],['거기누구세요'],['(퇴장함)','gone']];
+  else if(R==='r32')U=[];
+  else U=[...ROOM.users.map((n,i)=>[n,ROOM.allGone?'gone':(i===0&&/방장|안내|접수원/.test(n)?'op':'')]),['나']];
+  $('users').innerHTML=U.length?U.map(([n,f])=>`<div class="user ${f||''}"><i></i>${f==='op'?'@':''}${esc(n)}</div>`).join(''):'<div class="user gone">(아무도 없음)</div>';
+  $('uc').textContent=U.filter(u=>u[1]!=='gone').length}
 users();
 $('tags').innerHTML=['BLOOM','DISSOLVE','FLOAT','FOGDIS','GRID','ISOLATE','MIRROR','OXIDE','PEEL','SURFACE','VANISH','WRAP'].map(t=>`<button type="button" class="out">${t}</button>`).join('');
 $('tags').onclick=e=>{const b=e.target.closest('button');if(b){q.value=b.textContent;send(b.textContent)}};
@@ -515,11 +664,26 @@ const MSGS=[
  {en:'search for anything.',kr:'여기서 무엇이든 찾아봐.',sys:true,wait:68,typing:22},
 ];
 let runId=0;
-async function talk(){const id=++runId;const T=42;
+function script(){
+  if(ROOM.dyn==='regular'){const h=loadHist();const v=+(localStorage.getItem('measure_visits')||1);
+    const L=[['단골','어? 또 왔네',1.4],['카운터',`${v}번째 접속이야`,2.2]];
+    if(h.length){L.push(['어제그사람',`저번에 "${h[0].q}" 찾았잖아`,2.6],['단골',h[0].hits?`${h[0].hits}장 나왔었지`:'그때 허탕이었지 ㅋㅋ',2.4]);if(h[1])L.push(['어제그사람',`그 전엔 "${h[1].q}"`,2.6])}
+    else L.push(['어제그사람','근데 아직 아무것도 안 찾아봤지?',2.6]);
+    L.push(['단골','오늘은 뭐 찾으러 왔어',3],['카운터','어제랑 같은 거 찾아도 돼. 매번 세니까',3.2]);return L}
+  if(ROOM.dyn==='listen'){const L=[];ROOM.users.forEach(u=>L.push(['*',`${u} 님이 입력 중 ...`,2.6],['*',`${u} 님이 입력한 내용을 지웠습니다.`,2.8]));return L}
+  return ROOM.s}
+async function talk(){
+  if(ROOM.dyn==='measure')return talkM();
+  const id=++runId,sl=ROOM.slow||1;
+  for(const [n,t,w] of script()){await wait(w*1000*sl);if(id!==runId)return;
+    if(n==='*')line('*** '+esc(t),'s');else if(n==='SYS')line('SYS : '+esc(t),'sys');
+    else line(`<b style="color:${ncol(n)}">${esc(n)} &gt;</b> ${esc(t)}`)}
+  await wait(12000*sl);if(id===runId){line('──','s');talk()}}
+async function talkM(){const id=++runId;const T=42;
   for(const m of MSGS){await wait(m.wait*T);if(id!==runId)return;
     const t=line(`<b>M &gt;</b> <span class="typ">입력 중 ...</span>`,'m');await wait(m.typing*T);if(id!==runId){t.remove();return}
     t.className=m.sys?'sys':'m';t.innerHTML=m.sys?`SYS : ${esc(m.en)}`:`<b>M &gt;</b> ${esc(m.en)}`;log.scrollTop=log.scrollHeight;{const k=$('kr');k.textContent=m.kr;k.classList.remove('new');void k.offsetWidth;k.classList.add('new')}}
-  await wait(220*T);if(id===runId){line('── 기록이 처음으로 돌아갑니다 ──','s');talk()}}
+  await wait(220*T);if(id===runId){line('── 기록이 처음으로 돌아갑니다 ──','s');talkM()}}
 
 /* ── 창 ── */
 let Z=10,wn=0;
@@ -547,7 +711,9 @@ function gallery(list,query){const g=mk('gal',`🗂 검색 결과 — ${esc(quer
 
 /* ── 찾기 ── */
 let busy=false;
-async function send(t,{auto=false}={}){t=(t||'').trim();if(!t||busy)return;busy=true;q.value='';
+async function send(t,{auto=false}={}){t=(t||'').trim();if(!t||busy)return;
+  if(t==='/q'){q.value='';leave();return}
+  if(t==='/h'){q.value='';['단어를 입력하면 그 단어를 붙든 사진을 보내드립니다.','결과가 없으면 허탕 기록에 남습니다.','/q 나가기 (대화실 목록으로)'].forEach(x=>line('SYS : '+x,'sys'));return}busy=true;q.value='';
   line(`<b>나 &gt;</b> ${esc(t)}`,'me');$('state').textContent='찾는 중';
   if(!_photos.length){await wait(400);line('SYS : 데이터 로딩 중... 잠시 후 다시 시도해주세요.','sys');busy=false;$('state').textContent='대기중';return}
   runId++;const d=line('<span class="s">*** M 님이 기록을 뒤지는 중 </span>');for(let i=0;i<6;i++){await wait(120);d.firstChild.textContent+='.'}
@@ -563,18 +729,89 @@ $('f').onsubmit=e=>{e.preventDefault();send(q.value)};
 window.send=send;
 
 /* ── 로비 → 접속 → 대화실 ── */
+
+/* ── 안내 (채팅방 아님 · 안내문 창) ── */
+const GUIDES={
+r51:{t:'대화실 이용법',b:`■ 대화실 이용법
+
+1. 들어가기
+   대화실 분류에서 방 이름을 누르면 접속합니다.
+   키보드 숫자나 Enter 를 누르면 31번 실시간 검색 대화실로 바로 들어갑니다.
+
+2. 사진 찾기
+   어느 방에서든 아래 입력창에 단어를 적고 [찾기] 를 누르세요.
+   폴더명 · 키워드 · 파일명에서 그 단어를 찾습니다. (최대 60장)
+   처음 3장은 파일 받기 창으로 전송되고,
+   나머지는 검색 결과 창에 모아서 보여드립니다.
+   결과 창의 사진을 누르면 크게 볼 수 있습니다.
+
+3. 허탕
+   찾는 사진이 없으면 오른쪽 '허탕 기록' 에 남습니다.
+   '검색 현황' 에서 찾기 · 맞음 · 허탕 · 적중률을 볼 수 있습니다.
+
+4. 나가기
+   대화실 창 위쪽 [◀ 대화실 목록] 을 누르거나
+   창의 × , 또는 입력창에 /q 를 치면 대화실 분류로 돌아옵니다.
+
+5. 명령어
+   /h  도움말
+   /q  대화실 목록으로
+
+6. 기록
+   찾은 단어는 이 단말기(브라우저)에만 저장됩니다.`},
+r52:{t:'채팅 예절',b:`■ 채팅 예절
+
+1. 들어오면 인사합니다.
+2. 욕설 · 비방을 하지 않습니다.
+3. 같은 말을 반복해서 올리지 않습니다. (도배 금지)
+4. 남의 사진에 함부로 이름을 붙이지 않습니다.
+5. 한 번 붙인 이름은 지울 수 없음을 기억합니다.
+6. 듣기만 하는 사람도 대화 상대입니다.
+7. 나갈 때는 인사하고 나갑니다.`},
+r88b:{t:'신고센터',b:`■ 신고센터 안내
+
+· 신고 대상
+  욕설 · 도배 · 사칭 · 다른 사람의 사진을 허락 없이 올리는 행위
+
+· 신고 방법
+  문제가 된 대화실 번호와 시간, 대화명을 적어 운영자에게 알려주세요.
+
+· 처리
+  확인 후 해당 대화명의 접속이 제한될 수 있습니다.
+
+· 참고
+  관측자는 신고 대상이 아닙니다.
+  관측자는 화면 밖에 있습니다.`}
+};
+function guide(k){const g=GUIDES[k];const w=mk('note',`📄 ${g.t}.txt - 메모장`,`<div class="mb"><span>파일</span><span>편집</span><span>검색</span><span>도움말</span></div><pre class="in notepad">${esc(g.b)}</pre><div style="text-align:right;padding:4px 2px 2px"><button class="btn out x2">닫기</button></div>`,{x:Math.max(6,(innerWidth-Math.min(560,innerWidth*.94))/2),y:Math.max(6,innerHeight*.08)});
+  w.querySelector('.x2').onclick=()=>{w.remove();tb()};return w}
 let entered=false;
-async function enter(row){if(entered)return;entered=true;
+function setRoom(k){R=k;ROOM=ROOMS[k];
+  $('mainTitle').textContent='💬 MEASURE.DB — '+ROOM.name;$('roomLbl').textContent=ROOM.name;$('topicTxt').textContent=ROOM.topic;
+  $('krLbl').textContent=k==='r31'?'번역':'공지';$('kr').textContent=k==='r31'?'무엇이든, 기입하라.':ROOM.note;users()}
+async function enter(row){if(entered)return;let k=(row&&row.dataset.r)||'r31';
+  if(GUIDES[k]){guide(k);return}
+  if(k==='rand'){const ks=Object.keys(ROOMS);k=ks[Math.random()*ks.length|0]}
+  entered=true;
   document.querySelectorAll('.lob-row').forEach(r=>r.classList.remove('sel'));row&&row.classList.add('sel');await wait(200);
-  $('lobby').style.display='none';
+  if(k==='r99'){const d=mk('dlg','접속 종료',`<div class="bd"><div>접속을 종료합니다.</div><div class="st">ATH0</div><div class="prog in"><i style="width:100%"></i></div></div>`,{x:(innerWidth-330)/2,y:innerHeight*.35});
+    await wait(900);d.querySelector('.st').textContent='NO CARRIER';await wait(900);location.href='index.html';return}
+  $('lobby').style.display='none';setRoom(k);
+  const num=k==='r31'?'31':(row&&row.querySelector('.num')?row.querySelector('.num').textContent:'');
   const d=mk('dlg','접속 중…',`<div class="bd"><div class="row"><span>📞 0130-3485 거는 중</span><span class="ani"><i></i><i></i><i></i></span></div><div class="st">모뎀 초기화…</div><div class="prog in"><i></i></div></div>`,{x:(innerWidth-330)/2,y:innerHeight*.35});
-  const S=['ATDT 0130-3485','CONNECT 28800','사용자 확인 중…','31번 실시간 검색 대화실 입장'];
-  for(let i=0;i<S.length;i++){d.querySelector('.st').textContent=S[i];d.querySelector('.prog i').style.width=(i+1)/S.length*100+'%';await wait(520)}
-  await wait(300);d.remove();$('main').style.display='flex';front($('main'));$('tbMain').textContent='💬 검색 대화실';
-  line('*** 채팅방에 입장하셨습니다.','s');line('*** MEASURE.DB 검색 채팅방','s');
+  const S=['ATDT 0130-3485','CONNECT 28800','사용자 확인 중…',`${num?num+'번 ':''}${ROOM.name} 입장`];
+  for(let i=0;i<S.length;i++){d.querySelector('.st').textContent=S[i];d.querySelector('.prog i').style.width=(i+1)/S.length*100+'%';await wait(k==='r31'?520:380)}
+  await wait(300);d.remove();log.innerHTML='';$('main').style.display='flex';front($('main'));$('tbMain').textContent='💬 '+ROOM.name;
+  line('*** 채팅방에 입장하셨습니다.','s');line('*** '+(k==='r31'?'MEASURE.DB 검색 채팅방':ROOM.name),'s');
   setTimeout(()=>{if(innerWidth>760)q.focus({preventScroll:true})},300);talk()}
+function leave(){runId++;entered=false;log.innerHTML='';document.querySelectorAll('.win.dlg,.win.view,.win.gal').forEach(w=>w.remove());tb();
+  $('main').style.display='none';$('lobby').style.display='';front($('lobby'));$('tbMain').textContent='📞 대화실 분류';
+  document.querySelectorAll('.lob-row').forEach(r=>r.classList.remove('sel'))}
+document.querySelectorAll('#main .tt button').forEach(b=>b.addEventListener('click',leave));
+$('homeBtn').onclick=leave;$('mbHome').onclick=leave;$('tbMain').style.cursor='pointer';$('tbMain').onclick=()=>{if(entered)leave()};
+window.leaveRoom=leave;
 window.enterRoom=enter;
-document.querySelectorAll('.lob-row').forEach(r=>r.addEventListener('click',()=>enter(r)));
+document.querySelectorAll('.lob-row').forEach(r=>r.addEventListener('click',e=>{if(e.isTrusted)window.__manual=true;enter(r)}));
 document.addEventListener('keydown',e=>{if(!entered&&(/^[0-9]$/.test(e.key)||e.key==='Enter'))enter($('hotRoom'))});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const w=[...document.querySelectorAll('.win.view,.win.dlg,.win.gal')].pop();if(w){w.remove();tb()}}});
 
@@ -593,14 +830,7 @@ const start=()=>document.querySelector('#taskbar .start');
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(async w=>{if(w.nodeType!==1||!w.classList.contains('win'))return;
   w.style.visibility='hidden';await new Promise(r=>setTimeout(r,0));const b=w.getBoundingClientRect();await FX.zoomRect(start().getBoundingClientRect(),b,{steps:9,ms:240});w.style.visibility=''}))).observe(document.body,{childList:true});
 async function closeWin(w){if(!w)return;const t=document.querySelector('#tbx .t')||start();const a=w.getBoundingClientRect();await CINE.click(w.querySelector('.x'),600);await FX.zoomRect(a,t.getBoundingClientRect(),{steps:8,ms:220})}
-async function saver(ms){const c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;background:#000';FX.layer.appendChild(c);
-  const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=[...Array(40)].map(()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()}));const t0=performance.now();
-  await new Promise(r=>{(function f(t){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,c.width,c.height);
-    for(const p of P){p.z-=.008;if(p.z<=.02){p.z=1;p.x=Math.random()*2-1;p.y=Math.random()*2-1}
-      const s=1/p.z,X=c.width/2+p.x*c.width*.25*s,Y=c.height/2+p.y*c.height*.25*s,z=6*s;const wv=Math.sin(t*.008+p.x*9)*z*.25;
-      [['#f00',-1,-1],['#0c0',0,-1],['#00f',-1,0],['#ff0',0,0]].forEach(([col,i,j])=>{x.fillStyle=col;x.fillRect(X+i*z*1.05,Y+j*z*1.05+wv*(i+1),z,z)})}
-    t-t0<ms?requestAnimationFrame(f):r()})(t0)});
-  await c.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).finished;c.remove()}
+const saver=ms=>runSaver('vhs',Math.max(ms,3600),FX.layer);
 async function cascade(word){const els=[];
   for(let i=0;i<46;i++){const k=i/46,x=innerWidth*(.5+.36*Math.sin(k*Math.PI*2.2))-150,y=innerHeight*(.45+.32*Math.sin(k*Math.PI*3.1+1))-50;
     const d=document.createElement('div');d.className='win out';d.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:300px;z-index:${i}`;
@@ -609,6 +839,7 @@ async function cascade(word){const els=[];
   await W(700);await FX.wipe('pixels',()=>els.forEach(e=>e.remove()),{color:'#008080',ms:380})}
 const SETS=[['GRID','crash'],['FLOAT','shadow'],['MIRROR','rain'],['VANISH','home'],['STRATA','sleep']];
 CINE.start(async n=>{const [hit,miss]=SETS[n%SETS.length];const q=$('searchInput');
+  if(window.__manual){await W(36e5);return}
   if($('lobby').style.display!=='none'){await W(700);const h=$('hotRoom');await CINE.to(h,1000);await CINE.click(null);enterRoom(h);await W(4200)}
   await W(5000);
   await CINE.click(q,900);await CINE.type(q,hit,7);await W(250);await CINE.to($('searchBtn'),500);await CINE.click(null);send(q.value,{auto:true});
