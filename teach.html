@@ -1098,7 +1098,7 @@ async function landing(mode = 'in') {
   let cls = 'ipsi';
   document.body.dataset.c = cls;
   $('#root').innerHTML = `<div class="land"><div class="box auth">
-    <div class="brand">PRIVATE PHOTOGRAPHY LESSONS</div><h1 class="h-en">Visual Studies</h1><p class="tag">보는 법부터, 작품이 되기까지</p>
+    <div class="brand">PRIVATE PHOTOGRAPHY LESSONS</div><h1 class="h-en">Visual Studies</h1>
     <div class="seg"><button type="button" data-m="in" class="${mode === 'in' ? 'on' : ''}">로그인</button><button type="button" data-m="up" class="${mode === 'up' ? 'on' : ''}">시작하기</button></div>
     ${mode === 'in'
       ? `<form data-login><input name="nm" required maxlength="20" placeholder="이름" aria-label="이름" autocomplete="username"><input name="pw" type="password" required placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password"><p class="err" data-err></p><button class="btn">로그인</button></form>`
