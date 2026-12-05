@@ -254,10 +254,10 @@ body.nogl #nogl{display:block;}
 <div id="off"></div>
 <div id="nogl">
   WEBGL UNAVAILABLE — DIRECT LINKS<br>
-  <a href="gallery1.html">CAM-01 SET</a><br><a href="gallery2.html">CAM-02 SET:INCLUSION</a><br>
-  <a href="measure.html">CAM-03 MEASURE</a><br><a href="page-log.html">CAM-04 LOG</a><br>
-  <a href="reference.html">CAM-05 REFERENCE</a><br><a href="pilot.html">CAM-06 PILOT</a><br>
-  <a href="portfolio-3d.html">CAM-07 ARCHIVE.3D</a><br><a href="portfolio-3d2.html">CAM-08 ARCHIVE.3D/2</a>
+  <a href="gallery1.html" target="_blank" rel="noopener">CAM-01 SET</a><br><a href="gallery2.html" target="_blank" rel="noopener">CAM-02 SET:INCLUSION</a><br>
+  <a href="measure.html" target="_blank" rel="noopener">CAM-03 MEASURE</a><br><a href="page-log.html" target="_blank" rel="noopener">CAM-04 LOG</a><br>
+  <a href="reference.html" target="_blank" rel="noopener">CAM-05 REFERENCE</a><br><a href="pilot.html" target="_blank" rel="noopener">CAM-06 PILOT</a><br>
+  <a href="portfolio-3d.html" target="_blank" rel="noopener">CAM-07 ARCHIVE.3D</a><br><a href="portfolio-3d2.html" target="_blank" rel="noopener">CAM-08 ARCHIVE.3D/2</a>
 </div>
 
 <script>
@@ -304,7 +304,7 @@ setInterval(()=>{
   f.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();
     if(q){say(`<b>you</b> ${q.replace(/[<>&]/g,'')}`,'me');}
     say('[SYSTEM] connecting to MEASURE.DB…','sys');log(`join measure.db${q?' · query='+q:''}`,'ok');
-    setTimeout(()=>leave('measure.html'+(q?'?q='+encodeURIComponent(q):'')),500);});
+    leave('measure.html'+(q?'?q='+encodeURIComponent(q):''));inp.value='';});
   inp.addEventListener('keydown',e=>e.stopPropagation());
   // 모바일: 페이지 넘어올 때/부팅 스킵 탭이 입력창으로 새어 들어가 키패드가 뜨는 것 방지 — 입력창을 직접 탭했을 때만 연다
   if(matchMedia('(hover:none)').matches){
@@ -319,7 +319,10 @@ setInterval(()=>{
 function openCase(){document.getElementById('case').classList.add('show');log('case file decrypted: SUSPENDED_GAZE.txt','ok');}
 function closeCase(){document.getElementById('case').classList.remove('show');}
 document.getElementById('case').addEventListener('click',e=>{if(e.target.id==='case')closeCase();});
+// 다른 페이지는 새 창(탭)으로 연다. 팝업이 막히면 기존처럼 이 창에서 이동.
 function leave(u){
+  const w=window.open(u,'_blank');
+  if(w){try{w.opener=null}catch(e){}return}
   document.body.classList.add('leaving');
   setTimeout(()=>{location.href=u;},560);
 }
@@ -1467,11 +1470,8 @@ window.closePop=closePop;
 document.getElementById('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop();});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePop();});
 function goPanel(p,url){
-  leaving=true;log(`OPEN ${url}`,'ok');
-  const sp=new THREE.Vector3();p.mesh.getWorldPosition(sp);
-  const nrm=new THREE.Vector3(0,0,1).applyQuaternion(p.mesh.getWorldQuaternion(new THREE.Quaternion()));
-  fly={t0:performance.now(),from:camera.position.clone(),to:sp.clone().add(nrm.multiplyScalar(2.2)),look0:look.clone(),look1:sp.clone()};
-  setTimeout(()=>leave(url),1050);
+  log(`OPEN ${url}`,'ok');fin.uniforms.uShock.value=1;
+  leave(url);
 }
 function panelActivate(p,u){
   openPop(p);return;
@@ -1487,13 +1487,9 @@ function activate(m){
   const f=m.f;
   if(f.act==='case'){openCase();return;}
   if(!f.url){m.hack=1;fin.uniforms.uShock.value=1;log(f.self?'cannot breach yourself.':'feed is read-only.','wr');return;}
-  leaving=true;setHover(m);
+  setHover(m);m.hack=1;fin.uniforms.uShock.value=1;
   log(`BREACH ${f.id} → ${f.url}`,'ok');
-  const sp=new THREE.Vector3();m.scr.getWorldPosition(sp);
-  const nrm=new THREE.Vector3(0,0,1).applyQuaternion(m.scr.getWorldQuaternion(new THREE.Quaternion()));
-  const dist=(MH/2)/Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*0.98;
-  fly={t0:performance.now(),from:camera.position.clone(),to:sp.clone().add(nrm.multiplyScalar(dist)),look0:look.clone(),look1:sp.clone(),m};
-  setTimeout(()=>leave(f.url),1050);
+  leave(f.url);
 }
 
 /* ══ RESIZE ══ */
