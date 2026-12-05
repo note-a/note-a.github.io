@@ -249,11 +249,14 @@ create table if not exists public.portfolio (           -- 포트폴리오 순�
   member_id uuid primary key references public.members on delete cascade,
   items jsonb not null default '[]'::jsonb
 );
-create table if not exists public.projects (            -- 취미반 결과물
+create table if not exists public.projects (            -- 취미반 목표
   member_id uuid primary key references public.members on delete cascade,
   title text not null default '작은 사진책 한 권',
   stage int not null default 0
 );
+alter table public.projects add column if not exists goal text not null default 'book';
+alter table public.projects add column if not exists meta jsonb not null default '{}'::jsonb;
+alter table public.projects alter column title set default '';
 do $$
 declare t text;
 begin
@@ -290,6 +293,65 @@ end;
 $$;
 drop trigger if exists shoots_guard on public.shoots;
 create trigger shoots_guard before insert or update on public.shoots for each row execute function public.shoots_guard();
+
+-- ───────── 입시반 목표 대학 (학생마다 · 학교별 준비 항목 체크) ─────────
+create table if not exists public.targets (
+  id bigint generated always as identity primary key,
+  member_id uuid not null default public.me() references public.members on delete cascade,
+  school text not null,
+  rank int not null default 1,
+  track text,
+  done jsonb not null default '{}'::jsonb,
+  extra jsonb not null default '[]'::jsonb,
+  memo text,
+  created_at timestamptz not null default now(),
+  unique (member_id, school)
+);
+alter table public.targets enable row level security;
+drop policy if exists "targets own" on public.targets;
+create policy "targets own" on public.targets for all
+  using (member_id = public.me() or public.is_teacher()) with check (member_id = public.me() or public.is_teacher());
+
+-- ───────── 과제 (선생님이 냄 · 학생은 완료 체크와 답만) ─────────
+create table if not exists public.tasks (
+  id bigint generated always as identity primary key,
+  member_id uuid not null references public.members on delete cascade,
+  cat text not null,
+  title text not null,
+  body text,
+  due date,
+  done boolean not null default false,
+  answer text,
+  done_at timestamptz,
+  created_at timestamptz not null default now()
+);
+alter table public.tasks enable row level security;
+drop policy if exists "tasks read" on public.tasks;
+create policy "tasks read" on public.tasks for select using (member_id = public.me() or public.is_teacher());
+drop policy if exists "tasks teacher" on public.tasks;
+create policy "tasks teacher" on public.tasks for all using (public.is_teacher()) with check (public.is_teacher());
+drop policy if exists "tasks student update" on public.tasks;
+create policy "tasks student update" on public.tasks for update using (member_id = public.me()) with check (member_id = public.me());
+create or replace function public.tasks_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_teacher() then
+    new.member_id := old.member_id; new.cat := old.cat; new.title := old.title; new.body := old.body; new.due := old.due;
+    new.done_at := case when new.done and not old.done then now() when not new.done then null else old.done_at end;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists tasks_guard on public.tasks;
+create trigger tasks_guard before update on public.tasks for each row execute function public.tasks_guard();
+
+-- 학교별 준비 항목 (선생님이 고침 · 모두 읽음)
+create table if not exists public.kv (k text primary key, v jsonb not null default '{}'::jsonb);
+alter table public.kv enable row level security;
+drop policy if exists "kv read" on public.kv;
+create policy "kv read" on public.kv for select using (public.me() is not null);
+drop policy if exists "kv teacher" on public.kv;
+create policy "kv teacher" on public.kv for all using (public.is_teacher()) with check (public.is_teacher());
 
 -- ───────── 모두 보는 내용 (선생님이 고침) ─────────
 create table if not exists public.questions (id bigint generated always as identity primary key, cat text, body text not null);
