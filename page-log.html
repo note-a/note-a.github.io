@@ -1126,7 +1126,8 @@ html.cockpit .t3hud,html.cockpit .t3help{display:none}
 #ghud .btns button:hover{background:#ff3df0;color:#000}
 #ghud .btns button.ex{width:auto;padding:0 12px;font-size:11px;letter-spacing:2px;color:#ff8ff3}
 #ghud .btns button[data-t]:hover::after{content:attr(data-t);position:absolute;top:40px;right:0;white-space:nowrap;font-size:10px;letter-spacing:2px;color:#fff;background:rgba(9,3,20,.9);padding:3px 7px;border-radius:4px}
-#ghud .log{left:20px;top:92px;width:300px;max-height:calc(100vh - 200px);display:flex;flex-direction:column;overflow:hidden}
+#ghud .log{left:20px;top:92px;width:340px;max-height:calc(100vh - 200px);display:flex;flex-direction:column;overflow:hidden}
+#ghud .log.fold .tabs,#ghud .log.fold .list{display:none}#ghud .log .hd{cursor:pointer}#ghud .log .hd::after{content:'▾';margin-left:8px}#ghud .log.fold .hd::after{content:'▸'}
 #ghud .log .hd{padding:11px 14px 8px;font-size:11px;letter-spacing:3px;color:#ffd24a;display:flex;justify-content:space-between}
 #ghud .tabs{display:flex;gap:4px;padding:0 10px 8px;flex-wrap:wrap}
 #ghud .tabs button{border:1px solid currentColor;background:transparent;color:inherit;font:10px 'Share Tech Mono',monospace;letter-spacing:1px;padding:3px 8px;border-radius:20px;cursor:pointer;opacity:.55;transition:.15s}
@@ -1151,6 +1152,17 @@ html.cockpit .t3hud,html.cockpit .t3help{display:none}
 #ghud .fl{padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Galmuri11','Share Tech Mono',monospace;animation:gin .4s ease-out}
 #ghud .fl:nth-child(n+5){opacity:.35}
 @keyframes gin{from{opacity:0;transform:translateX(12px)}}
+@media (max-width:980px){
+  #ghud .ttl{left:10px;top:10px;padding:7px 10px;max-width:calc(100% - 222px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#ghud .ttl b{font-size:11px;letter-spacing:1px}#ghud .ttl span{font-size:9px}
+  #ghud .btns{right:10px;top:10px;padding:4px;gap:4px}#ghud .btns button{width:32px;height:30px;font-size:13px}#ghud .btns button.ex{padding:0 8px;font-size:10px}
+  #ghud .stat,#ghud .hint{display:none}
+  #ghud .feed{left:10px;right:10px;top:62px;bottom:auto;width:auto;padding:7px 10px;font-size:10px}#ghud .feed .fl:nth-child(n+3){display:none}
+  #ghud .log{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:38vh}
+  #ghud .log .hd{cursor:pointer}#ghud .log .hd::after{content:'▾';margin-left:8px}
+  #ghud .log.fold .tabs,#ghud .log.fold .list{display:none}#ghud .log.fold .hd::after{content:'▴'}
+  #ghud .it{padding:8px}
+}
+#ghud .ginfo{font-size:11px;padding:2px 4px}#ghud .ginfo .panelbox{margin:0 0 10px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);border-radius:6px;overflow:hidden}#ghud .ginfo table{width:100%}
 #ghud .hint{left:50%;bottom:20px;transform:translateX(-50%);padding:7px 14px;font-size:10px;letter-spacing:2px;opacity:.75;white-space:nowrap}
 html.cockpit .scanbar{display:none}
 </style>
@@ -1162,9 +1174,9 @@ html.cockpit .scanbar{display:none}
 import * as THREE from 'three';
 const svg=document.getElementById('sch'),wrap=svg.closest('.planwrap');
 wrap.classList.add('t3');
-const COCK=matchMedia('(min-width:981px)').matches;
+const COCK=true,MOB=!matchMedia('(min-width:981px)').matches;
 if(COCK){const H=document.documentElement;H.classList.add('cockpit');H.appendChild(wrap);
-  ['modal','infoModal'].forEach(id=>{const m=document.getElementById(id);m.style.zoom='.7';m.style.zIndex='99999';H.appendChild(m)});
+  ['modal','infoModal'].forEach(id=>{const m=document.getElementById(id);m.style.zoom=MOB?'1':'.7';m.style.zIndex='99999';H.appendChild(m)});
   matchMedia('(min-width:981px)').addEventListener('change',()=>location.reload())}
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 wrap.appendChild(renderer.domElement);
@@ -1173,9 +1185,9 @@ const tip=document.createElement('div');tip.className='t3tip';wrap.appendChild(t
 const help=document.createElement('div');help.className='t3help';help.textContent=matchMedia('(hover:none)').matches?'드래그 회전 · 역 탭 열람':'DRAG 회전 · WHEEL 확대 · 역 클릭 열람';wrap.appendChild(help);
 
 const CY='#36e0ff',GN='#ff3df0',YL='#ffd24a',RD='#ff5a7a';
-const COCK_FOG=()=>matchMedia('(min-width:981px)').matches;
+const COCK_FOG=()=>true;
 const P=(x,y,h=0)=>new THREE.Vector3((x-380)/10,h,(y-555)/10);   // 도면 좌표 → 월드
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x05010c,COCK_FOG()?170:90,COCK_FOG()?340:190);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x05010c,200,520);
 const camera=new THREE.PerspectiveCamera(38,1,.1,500);
 scene.add(new THREE.HemisphereLight(0x9a7cff,0x14031a,.9));
 const sun=new THREE.DirectionalLight(0xffe8ff,1.1);sun.position.set(-30,60,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
@@ -1332,7 +1344,7 @@ let hotSt=null,focus=null;
 function setHot(st,on){if(on){hotSt=st;focus=st}else if(hotSt===st){hotSt=null}
   document.querySelectorAll('#ghud .it.hot').forEach(e=>e.classList.remove('hot'));if(on){const e=document.querySelector(`#ghud .it[data-i="${st.idx}"]`);if(e)e.classList.add('hot')}
   document.querySelectorAll('.sched tr.cl.hot3d').forEach(r=>r.classList.remove('hot3d'));if(on)rowsOf(st.idx).forEach(r=>r.classList.add('hot3d'))}
-addEventListener('plan3d',()=>{buildStations();buildHud()});
+addEventListener('plan3d',()=>{buildStations();buildHud();buildBoards()});
 /* ── 게임 HUD (데스크톱) ── */
 const CATS=[['rule','RULE','규칙','#ff6a6a'],['sva','SVA','사진분석','#3fd2ff'],['grammer','GRAMMER','문법','#4dff7a'],['dir','DIR','지시문','#ffd24a'],['ops','OPS','기타','#b78bff']];
 const catOf=it=>{const c=((it&&it.category)||'').toLowerCase(),t=((it&&it.title)||'').toLowerCase();if(c==='rule'||t.includes('규칙')||t.includes('기준표'))return'rule';if(c.includes('sva')||t.includes('sva'))return'sva';if(c.includes('gramm')||t.includes('gramm')||t.includes('문법'))return'grammer';if(c.includes('dir')||t.includes('dir')||t.includes('instruction')||t.includes('지시'))return'dir';return'ops'};
@@ -1346,34 +1358,74 @@ function buildHud(){if(!COCK||typeof ITEMS==='undefined')return;
     <div class="gp feed"><div class="hd">ARRIVALS · 도착<span>● LIVE</span></div><div id="gFd"></div></div>
     <div class="gp hint">드래그 회전 · 휠 확대 · 역이나 기록을 누르면 열람</div>`;
     gh.querySelector('#gA').onclick=()=>{toggleAnim();gh.querySelector('#gA').textContent=_animPlaying?'■':'▶'};
+    gh.querySelector('.log .hd').onclick=()=>gh.querySelector('.log').classList.toggle('fold');gh.querySelector('.log').classList.add('fold');
     gh.querySelector('#gF').onclick=()=>toggleFullscreen();gh.querySelector('#gI').onclick=()=>toggleInfo();gh.querySelector('#gX').onclick=()=>navigate('set-os.html')}
   gh.querySelector('#gN').textContent=ITEMS.length;
-  gh.querySelector('#gT').innerHTML=`<button data-k="all" style="color:#f3dcff">ALL</button>`+CATS.map(([k,e,,c])=>`<button data-k="${k}" style="color:${c}">${e}</button>`).join('');
+  gh.querySelector('#gT').innerHTML=`<button data-k="all" style="color:#f3dcff">ALL</button>`+CATS.map(([k,e,,c])=>`<button data-k="${k}" style="color:${c}">${e}</button>`).join('')+`<button data-k="info" style="color:#36e0ff">INFO</button>`;
   gh.querySelectorAll('#gT button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;drawList()});
   gh.querySelector('#gS').innerHTML=CATS.map(([k,e,ko,c])=>{const n=ITEMS.filter(it=>catOf(it)===k).length;return `<div class="sr" style="--c:${c}"><span>${e}</span><div class="b"><i style="width:${ITEMS.length?n/ITEMS.length*100:0}%"></i></div><span class="v">${String(n).padStart(2,'0')}</span></div>`}).join('');
   drawList()}
 function drawList(){const L=gh.querySelector('#gL');gh.querySelectorAll('#gT button').forEach(b=>b.classList.toggle('on',b.dataset.k===tab));
+  if(tab==='info'){gh.querySelector('#gC').textContent='';L.innerHTML='<div class="ginfo">'+['equipBox','titleBlock','legendBox','notesBox'].map(id=>{const e=document.getElementById(id);return e?'<div class="panelbox">'+e.innerHTML+'</div>':''}).join('')+'</div>';return}
   const rows=ITEMS.map((it,i)=>({it,i,k:catOf(it)})).filter(r=>tab==='all'||r.k===tab);gh.querySelector('#gC').textContent=rows.length;
   L.innerHTML=rows.map(({it,i,k})=>{const c=CATS.find(x=>x[0]===k)[3];return `<div class="it" data-i="${i}" style="--c:${c}"><i></i><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc2(it.title||'무제')}</span><span class="g">${/v2/i.test(it.title||'')?'2차':'1차'}</span></div>`}).join('');
   L.querySelectorAll('.it').forEach(e=>{const st=()=>stations.find(s=>s.idx===+e.dataset.i);e.onmouseenter=()=>{const s=st();if(s)setHot(s,true)};e.onmouseleave=()=>{const s=st();if(s)setHot(s,false)};e.onclick=()=>openDoc(+e.dataset.i)})}
 function feed(st,line){if(!gh)return;const F=gh.querySelector('#gFd');const d=document.createElement('div');d.className='fl';
   d.innerHTML=`<span style="color:${line.c}">${line.n}</span> → <span style="color:${st.col}">${esc2((ITEMS[st.idx]||{}).title||st.label)}</span>`;F.prepend(d);while(F.children.length>6)F.lastChild.remove();
-  const e=gh.querySelector(`#ghud .it[data-i="${st.idx}"]`);if(e){e.classList.remove('pass');void e.offsetWidth;e.classList.add('pass')}}
-if(window.__planReady){buildStations();buildHud()}
+  boards.forEach(b=>{if(b.rows.some(r=>r.i===st.idx)){b.pass=st.idx;drawBoard(b);clearTimeout(b.pt);b.pt=setTimeout(()=>{b.pass=-1;drawBoard(b)},1500)}});const e=gh.querySelector(`#ghud .it[data-i="${st.idx}"]`);if(e){e.classList.remove('pass');void e.offsetWidth;e.classList.add('pass')}}
+/* ── 3D 로그 보드: RULE·SVA·GRAMMER·DIR·OPS 표를 각 구역 위에 띄움 ── */
+const boards=[];const bGroup=new THREE.Group();scene.add(bGroup);
+function drawBoard(b){const {k,e,ko,c,rows}=b,W=900,RH=64,HH=96,H=HH+rows.length*RH+28,cv=b.cv;cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle='rgba(8,2,18,.9)';x.fillRect(0,0,W,H);x.strokeStyle=c;x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);
+  x.fillStyle=c;x.globalAlpha=.22;x.fillRect(0,0,W,HH-14);x.globalAlpha=1;x.fillRect(0,0,W,6);
+  x.font='bold 44px "Share Tech Mono",monospace';x.fillStyle=c;x.textBaseline='middle';x.fillText('▸ '+e,24,42);
+  x.font='28px "Galmuri11","Share Tech Mono",monospace';x.globalAlpha=.7;x.fillText('· '+ko+'   '+String(rows.length).padStart(2,'0')+' LOGS',24+x.measureText('▸ '+e).width*1.6+10,44);x.globalAlpha=1;
+  x.font='20px "Share Tech Mono",monospace';x.fillStyle='rgba(255,255,255,.45)';x.fillText('NO',28,HH-4-10);x.fillText('TITLE',110,HH-14);x.fillText('GEN',W-110,HH-14);
+  rows.forEach((r,i)=>{const y=HH+i*RH;if(b.hot===r.i){x.fillStyle=c;x.globalAlpha=.25;x.fillRect(8,y,W-16,RH);x.globalAlpha=1}
+    if(b.pass===r.i){x.fillStyle='#fff';x.globalAlpha=.12;x.fillRect(8,y,W-16,RH);x.globalAlpha=1}
+    x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=1;x.beginPath();x.moveTo(16,y+RH);x.lineTo(W-16,y+RH);x.stroke();
+    x.font='24px "Share Tech Mono",monospace';x.fillStyle='rgba(255,255,255,.45)';x.fillText(String(r.i+1).padStart(2,'0'),28,y+RH/2);
+    x.font='32px "Galmuri11","Share Tech Mono",monospace';x.fillStyle='#fff';let t=r.t;while(x.measureText(t).width>W-260&&t.length>2)t=t.slice(0,-2);if(t!==r.t)t+='…';x.fillText(t,110,y+RH/2);
+    x.font='26px "Galmuri11","Share Tech Mono",monospace';x.fillStyle=c;x.fillText(r.g,W-104,y+RH/2)});
+  b.tex.needsUpdate=true;b.H=H;b.W=W;b.RH=RH;b.HH=HH}
+function buildBoards(){if(typeof ITEMS==='undefined')return;bGroup.clear();boards.length=0;
+  CATS.forEach(([k,e,ko,c])=>{const rows=ITEMS.map((it,i)=>({it,i})).filter(r=>catOf(r.it)===k).map(r=>({i:r.i,t:r.it.title||'무제',g:/v2/i.test(r.it.title||'')?'2차':'1차'}));if(!rows.length)return;
+    const sts=stations.filter(s=>rows.some(r=>r.i===s.idx));const ctr=new THREE.Vector3();sts.forEach(s=>ctr.add(s.g.position));if(sts.length)ctr.divideScalar(sts.length);
+    const cv=document.createElement('canvas');const tex=new THREE.CanvasTexture(cv);tex.anisotropy=8;tex.colorSpace=THREE.SRGBColorSpace;
+    const b={k,e,ko,c,rows,cv,tex,hot:-1,pass:-1,ctr};drawBoard(b);
+    const w=MOB?24:27,h=w*b.H/b.W;const g=new THREE.Group();g.position.copy(ctr).setY(15+h/2);bGroup.add(g);
+    const pl=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.96,side:THREE.DoubleSide,depthWrite:false}));g.add(pl);
+    const fr=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(w+.6,h+.6)),new THREE.LineBasicMaterial({color:c}));g.add(fr);
+    const gl=glow(c,w*1.6);gl.material.opacity=.18;gl.position.z=-.3;g.add(gl);
+    // 아래 구역까지 빛줄기
+    const bm=new THREE.Mesh(new THREE.CylinderGeometry(.08,.6,15,8,1,true),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));bm.position.copy(ctr).setY(7.5);bGroup.add(bm);
+    b.g=g;b.pl=pl;b.h=h;b.w=w;b.ph=Math.random()*6;boards.push(b)});
+  // 구역끼리 겹치지 않게 옆으로 밀기
+  for(let it=0;it<30;it++)for(const a of boards)for(const b of boards){if(a===b)continue;const d=a.g.position.x-b.g.position.x,dz=a.g.position.z-b.g.position.z;
+    if(Math.abs(d)<(a.w+b.w)/2+1&&Math.abs(dz)<(a.h+b.h)/2+2){const push=((a.w+b.w)/2+1-Math.abs(d))/2*(d>=0?1:-1);a.g.position.x+=push;b.g.position.x-=push}}}
+function boardAt(e){if(!boards.length)return null;const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);
+  const h=ray.intersectObjects(boards.map(b=>b.pl))[0];if(!h)return null;const b=boards.find(b=>b.pl===h.object);const py=(1-h.uv.y)*b.H;const ri=Math.floor((py-b.HH)/b.RH);return {b,row:b.rows[ri]}}
+let hotBoard=null;
+function boardHover(e){const r=boardAt(e);const idx=r&&r.row?r.row.i:-1;boards.forEach(b=>{const v=b.rows.some(x=>x.i===idx)?idx:-1;if(b.hot!==v){b.hot=v;drawBoard(b)}});
+  if(idx>=0){const s=stations.find(s=>s.idx===idx);if(s&&hotSt!==s)setHot(s,true);hotBoard=true;cv.style.cursor='pointer';return true}if(hotBoard){hotBoard=null;if(hotSt)setHot(hotSt,false)}return false}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>boards.forEach(drawBoard));
+if(window.__planReady){buildStations();buildHud();buildBoards()}
 
 /* ── 카메라 조작 ── */
-const C={yaw:COCK?-.22:-.32,pitch:COCK?.82:.95,dist:138,ty:0,tx:0,tz:6,auto:true,lastUser:0};
+const C={yaw:COCK?-.22:-.32,pitch:MOB?1.02:.82,dist:138,ty:0,tx:0,tz:6,auto:true,lastUser:0};
 const cv=renderer.domElement;let drag=null;
-cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:C.yaw,pitch:C.pitch,moved:false};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;C.yaw=drag.yaw-dx*.006;C.pitch=THREE.MathUtils.clamp(drag.pitch+dy*.005,.35,1.45);C.lastUser=performance.now()}else hover(e)});
-cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const s=pick(e);if(s)openDoc(s.idx)}drag=null});
+const PT=new Map();let pinch0=0,dist0=0;
+cv.addEventListener('pointerdown',e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2){const[a,b]=[...PT.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);dist0=C.dist;drag=null;return}drag={x:e.clientX,y:e.clientY,yaw:C.yaw,pitch:C.pitch,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(PT.has(e.pointerId))PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size===2){const[a,b]=[...PT.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0)C.dist=THREE.MathUtils.clamp(dist0*pinch0/d,30,200);C.lastUser=performance.now();return}if(!drag&&boardHover(e))return;if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;C.yaw=drag.yaw-dx*.006;C.pitch=THREE.MathUtils.clamp(drag.pitch+dy*.005,.35,1.45);C.lastUser=performance.now()}else hover(e)});
+cv.addEventListener('pointercancel',e=>{PT.delete(e.pointerId);drag=null});
+cv.addEventListener('pointerup',e=>{PT.delete(e.pointerId);if(PT.size)return;if(drag&&!drag.moved){const bh=boardAt(e);if(bh&&bh.row){openDoc(bh.row.i)}else{const s=pick(e);if(s)openDoc(s.idx)}}drag=null});
 cv.addEventListener('pointerleave',()=>{if(hotSt&&!hotSt.fromRow)setHot(hotSt,false);tip.style.display='none'});
-cv.addEventListener('wheel',e=>{e.preventDefault();C.dist=THREE.MathUtils.clamp(C.dist*(1+e.deltaY*.001),35,170);C.lastUser=performance.now()},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();C.dist=THREE.MathUtils.clamp(C.dist*(1+e.deltaY*.001),30,200);C.lastUser=performance.now()},{passive:false});
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 function pick(e){const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);
   const hits=ray.intersectObjects(stations.flatMap(s=>s.hit),false);if(!hits.length)return null;return stations.find(s=>s.hit.includes(hits[0].object))}
 function hover(e){const s=pick(e);if(s!==hotSt){if(hotSt)setHot(hotSt,false);if(s)setHot(s,true)}cv.style.cursor=s?'pointer':''}
-function resize(){const w=COCK?innerWidth:wrap.clientWidth,h=COCK?innerHeight:Math.round(Math.min(w*1.05,innerHeight*1.25));renderer.setSize(w,h,false);cv.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix()}
+function resize(){camera.fov=innerWidth<innerHeight?50:38;const w=COCK?innerWidth:wrap.clientWidth,h=COCK?innerHeight:Math.round(Math.min(w*1.05,innerHeight*1.25));renderer.setSize(w,h,false);cv.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(wrap);resize();
 
 /* ── 루프 ── */
@@ -1392,8 +1444,10 @@ const clock=new THREE.Clock();let T=0,intro=0;const tmp=new THREE.Vector3(),look
   // 카메라: 혼자 둘 땐 천천히 돌고, 표에서 고른 역을 바라봄
   if(performance.now()-C.lastUser>6000&&!drag)C.yaw+=dt*(COCK?.03:.04)*Math.sin(T*.05+1)*(playing?1:0);
   const tgt=hotSt?hotSt.g.position:new THREE.Vector3(COCK?-3:0,0,COCK?6:4);look.lerp(tgt,.05);
-  const fit=COCK?Math.max(.95,1.45/camera.aspect):1;const dist=THREE.MathUtils.lerp(260,hotSt?Math.min(C.dist,80):C.dist*fit,ei),pitch=THREE.MathUtils.lerp(1.4,C.pitch,ei);
+  const fit=camera.aspect<1?Math.max(1,1.25/camera.aspect)*.53:Math.max(1.1,1.6/camera.aspect);const dist=THREE.MathUtils.lerp(260,hotSt?Math.min(C.dist,80):C.dist*fit,ei),pitch=THREE.MathUtils.lerp(1.4,C.pitch,ei);
   camera.position.set(look.x+Math.sin(C.yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,look.z+Math.cos(C.yaw)*Math.cos(pitch)*dist);camera.lookAt(look);
+  boards.forEach(b=>{b.g.quaternion.copy(camera.quaternion);b.g.position.y=15+b.h/2+Math.sin(T*.8+b.ph)*.5;
+    const near=hotSt&&b.rows.some(r=>r.i===hotSt.idx);b.g.scale.setScalar(THREE.MathUtils.lerp(b.g.scale.x,near?1.12:1,.1))});
   renderer.render(scene,camera);
   // 툴팁
   if(hotSt){const v=hotSt.g.position.clone().setY(hotSt.hgt+4).project(camera);tip.style.display='block';tip.style.setProperty('--c',hotSt.col);
