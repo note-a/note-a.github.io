@@ -898,6 +898,103 @@ dialog::backdrop{background:rgba(255,255,255,.35)}
   .tks{grid-template-columns:1fr}
   .sb-tr{width:100%}
 }
+
+/* 학교별 전형 · 성적 */
+.ex{margin:16px 0 6px;display:flex;flex-direction:column;gap:12px}
+.ex-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.ex-tabs button{border:0;cursor:pointer;border-radius:14px;padding:8px 14px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);font:600 14px/1.2 var(--sys);color:var(--sub);display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.ex-tabs button span{font-size:11px;font-weight:600;color:var(--muted)}
+.ex-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 14px var(--tsh,rgba(0,0,0,.06))}
+.ex-tabs button.on span{color:var(--ink)}
+.ex-bar{display:flex;gap:3px;border-radius:14px;overflow:hidden;min-height:50px}
+.ex-bar span{display:flex;flex-direction:column;justify-content:center;padding:6px 10px;min-width:44px;background:rgba(255,255,255,.7);font-size:12px;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden}
+.ex-bar span b{font-size:18px;line-height:1.1;color:var(--ink);font-weight:700;letter-spacing:-.02em}
+.ex-bar span.g{background:var(--accent)}
+.ex-bar span.g,.ex-bar span.g b{color:var(--ink)}
+.ex-x{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.ex-x li{font-size:14px;color:var(--ink);padding-left:14px;position:relative;line-height:1.45}
+.ex-x li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--ter)}
+.gr{background:rgba(255,255,255,.6);border-radius:16px;padding:6px 12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+.gr-h,.gr-r{display:grid;grid-template-columns:1fr 58px 14px 58px 66px;align-items:center;gap:6px}
+.gr-h{font-size:11px;font-weight:700;color:var(--muted);padding:4px 0 2px}
+.gr-h span:nth-child(2),.gr-h span:nth-child(4){text-align:center}
+.gr-r{padding:6px 0;border-top:1px solid var(--sep)}
+.gr-r>span{font-size:14px;font-weight:600}
+.gr-r input{min-height:36px;padding:0 4px;text-align:center;font-size:16px;font-weight:700;border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
+.gr-r i{font-style:normal;color:var(--ter);text-align:center}
+.gr-r em{font-style:normal;font-size:12px;font-weight:700;color:#C2410C;text-align:right;white-space:nowrap}
+.gr-r em.ok{color:#15803D}
+.gr-no{font-size:14px;color:var(--sub);background:rgba(255,255,255,.5);border-radius:14px;padding:12px 14px}
+@media (max-width:560px){.gr-h,.gr-r{grid-template-columns:1fr 48px 10px 48px 54px;gap:4px}.gr-r>span{font-size:13px}.ex-tabs button{padding:7px 11px;font-size:13px}}
+.ex-yr{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.qup{min-height:120px;margin-bottom:14px;background:rgba(255,255,255,.55);border-color:var(--accent);color:var(--ink);font-weight:600;font-size:15px}
+.qup small{font-weight:400}
+.hupw{display:flex;align-items:center;gap:10px}
+.hup input{display:none}
+.exe{display:flex;flex-direction:column;gap:12px}
+.exc{background:rgba(255,255,255,.6);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.exc-h{display:flex;gap:8px;align-items:center}.exc-h input{flex:1;font-weight:700}
+.exw{display:grid;grid-template-columns:1fr 64px 16px auto 30px;gap:6px;align-items:center}
+.exw input[type=number]{text-align:center}
+.exg{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;white-space:nowrap}
+.exgk{display:flex;flex-wrap:wrap;gap:6px}
+.exgk label{display:flex;align-items:center;gap:5px;font-size:13px;background:#fff;border-radius:999px;padding:5px 10px}
+.exc textarea{font-size:14px}
+.exc input[type=checkbox]{-webkit-appearance:auto;appearance:auto;width:18px;height:18px;min-height:0;padding:0;margin:0;border:0;box-shadow:none;background:none;accent-color:#1D1D1F;flex:none}
+.exgk label{white-space:nowrap}
+
+/* ───── 모바일 앱처럼 크게 ───── */
+.mtab,.ltw{display:none}
+.msheet .sheet{gap:6px;padding:12px 14px 18px}
+.msheet .grab{width:40px;height:5px;border-radius:3px;background:rgba(60,60,67,.25);margin:0 auto 8px}
+.mrow{display:flex;align-items:center;gap:14px;border:0;background:rgba(255,255,255,.7);border-radius:16px;padding:16px 16px;font:600 18px/1.2 var(--sys);color:var(--ink);cursor:pointer;text-align:left}
+.mrow span{flex:1}.mrow .ico:last-child{color:var(--ter)}
+.mrow.on{background:var(--accent-t)}
+@media (max-width:760px){
+  html,body{font-size:17px}
+  .bar .in{padding:12px 18px;min-height:60px}
+  .bar .brand{font-size:12px}
+  .bar b{font-size:16px}
+  .me .av{width:34px;height:34px;font-size:14px}
+  .ltw{display:flex;align-items:baseline;gap:10px;padding:6px 20px 2px}
+  .lt{margin:0;font:800 34px/1.15 var(--sys);letter-spacing:-.03em;color:var(--ink)}
+  .lts{font-size:15px;font-weight:600;color:var(--sub)}
+  /* 아래 탭바 — 앱처럼 */
+  .tabs{left:0;right:0;bottom:0;border-radius:24px 24px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border:0;border-top:.5px solid rgba(255,255,255,.9)}
+  .tabs .in{gap:2px}
+  .tabs button{min-height:62px;font-size:12px;gap:4px;border-radius:18px;font-weight:600}
+  .tabs button .ico{width:26px;height:26px}
+  .tabs button.xtra{display:none}
+  .tabs .mtab{display:flex}
+  .pane.sp{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  body[data-v=s] #toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+  .pane{padding:10px 16px 44px}
+  /* 카드 · 글씨 */
+  .tile{padding:20px}
+  .k{font-size:12.5px}
+  .k.sec{font-size:13px;margin:28px 4px 12px}
+  .more{font-size:14px}
+  .sub{font-size:15px}
+  .stat .num{font-size:44px}.stat .u{font-size:13.5px}
+  .stat.s4 .num{font-size:34px}
+  .next .plan,.hwt{font-size:20px}
+  .btn{min-height:50px;font-size:16px;padding:0 22px}
+  .btn.sm{min-height:42px;font-size:15px;padding:0 16px}
+  input,select,textarea{font-size:16px!important}
+  input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:48px}
+  .pills button,.ex-tabs button,.seg button{font-size:15px;min-height:42px}
+  .ex-tabs button{padding:10px 14px}
+  .ex-x li{font-size:15.5px}
+  .gr-r>span{font-size:14.5px}
+  .gr-r input{min-height:42px}
+  .ci .ct{font-size:16px}
+  .ci{min-height:50px}
+  .tk-t,.tk h3{font-size:18px}
+  .drop{font-size:16px}
+  .chip{font-size:13px;line-height:26px;padding:0 12px}
+}
+@media (max-width:360px){.tabs button{font-size:11px}.lt{font-size:30px}}
+@media (max-width:760px){.stat.s4 .u{font-size:12px;letter-spacing:-.02em}.stat.s4{padding:16px 14px}}
 </style>
 </head>
 <body>
@@ -1320,7 +1417,8 @@ const SEEDS = {"questions": [["자기소개 · 동기", "사진을 시작하게 
 /* ───────── 공통 조각 ───────── */
 const BC = { VS01: 'lime', VS02: 'pink', HOP: 'grey' };
 const TI = { task: 'check', home: 'home', lesson: 'cal', book: 'book', ipsi: 'target', work: 'camera', port: 'grid', photo: 'camera', files: 'folder', quest: 'star', proj: 'layers', guide: 'sliders' };
-const navHTML = (tabs, cur) => tabs.map(([k, t]) => `<button type="button" data-t="${k}" class="${k === cur ? 'on' : ''}"${k === cur ? ' aria-current="page"' : ''}>${I(TI[k] || 'home', 22)}<span>${t}</span></button>`).join('');
+const MAIN = { ipsi: ['home', 'task', 'ipsi', 'work'], hobby: ['home', 'task', 'work', 'guide'] };
+const navHTML = (tabs, cur, cls) => { const mn = MAIN[cls] || tabs.map(t => t[0]); const ex = tabs.filter(t => !mn.includes(t[0])); return tabs.map(([k, t]) => `<button type="button" data-t="${k}" class="${k === cur ? 'on' : ''}${mn.includes(k) ? '' : ' xtra'}"${k === cur ? ' aria-current="page"' : ''}>${I(TI[k] || 'home', 22)}<span>${t}</span></button>`).join('') + (ex.length ? `<button type="button" class="mtab${ex.find(x => x[0] === cur) ? ' on' : ''}" data-mtab>${I('grid', 22)}<span>${esc((ex.find(x => x[0] === cur) || [, '더보기'])[1])}</span></button>` : ''); };
 const tabsHTML = (tabs, cur, attr) => tabs.map(([k, t]) => `<button type="button" data-${attr}="${k}" class="${k === cur ? 'on' : ''}">${t}</button>`).join('');
 const tile = (cls, k, inner, more = '') => `<section class="tile ${cls}"><div class="k"><span>${k}</span>${more}</div>${inner}</section>`;
 const more = (tab, t) => `<button type="button" class="more" data-go-tab="${tab}">${t}${I('arrow', 14)}</button>`;
@@ -1377,6 +1475,18 @@ async function interview(el) {
 }
 
 /* ───────── 작업: 촬영 기록 + 포트폴리오(사진책) ───────── */
+/* 바로 올리기 — 오늘 날짜 촬영 기록을 만들고 넣음 */
+const QUP = (txt, sub) => `<label class="drop qup">${I('up', 26)}<span>${txt}</span><small>${sub}</small><input type="file" accept="image/*,.heic,.heif,.raf,.cr2,.cr3,.nef,.arw,.dng,.tif,.tiff" multiple data-qup></label>`;
+async function quickUp(mid, files) {
+  if (!files || !files.length) return null;
+  const title = `${day(ymd())} 촬영`;
+  const ex = (await API.select('shoots', { eq: { member_id: mid }, order: ['date', 'desc'] })).find(x => x.title === title && x.date === ymd());
+  const sh = ex || await API.insert('shoots', { member_id: mid, title, date: ymd(), stage: STAGE2[0], memo: '' });
+  const before = (await filesIn(mid, String(sh.id))).map(f => f.path);
+  await uploadPhotos(mid, String(sh.id), files);
+  const added = (await filesIn(mid, String(sh.id))).map(f => f.path).filter(x => !before.includes(x));
+  return { sid: String(sh.id), added };
+}
 async function workView(el, mid, T, cls) {
   const W = S.work && S.work.mid === mid ? S.work : (S.work = { mid, seg: 'shoots', sid: null });
   if (cls === 'hobby') S.pfLabel = goalOf((await API.select('projects', { eq: { member_id: mid } }))[0]).out;
@@ -1401,6 +1511,7 @@ async function workView(el, mid, T, cls) {
     el.innerHTML = head + (cls === 'hobby' ? `<section class="tile" style="margin-bottom:14px"><div class="k"><span>MY GOAL · 나의 목표</span><span class="muted">지금 하는 단계를 눌러요</span></div><div id="pj"></div></section>` : '')
       + secK(`${cls === 'hobby' ? `SELECTION · ${pfName(cls)} 순서` : 'PORTFOLIO · 포트폴리오 순서'} · ${pf.length}장`, `<span style="display:flex;align-items:center;gap:8px"><span class="muted hint-drag">끌어서 순서 바꾸기</span><button class="btn line sm" type="button" data-view>${I('right')} 넘겨보기</button><button class="btn sm" type="button" data-save>${I('check')} 순서 저장</button></span>`)
       + `<div class="grid seq">${pf.map((p, k) => `<div class="ph" draggable="true" data-i="${k}">${thumbHTML(all.find(f => f.path === p), urls[p])}<span class="no">${z2(k + 1)}</span><button type="button" class="out" data-out="${k}" aria-label="빼기">빼기</button><span class="mv"><button type="button" data-mv="${k},-1" aria-label="앞으로">${I('left', 16)}</button><button type="button" data-mv="${k},1" aria-label="뒤로">${I('right', 16)}</button></span></div>`).join('') || `<div class="empty" style="grid-column:1/-1">아래 촬영 기록 사진을 눌러 ${pfName(cls)}에 넣어요.</div>`}</div>`
+      + `<div style="margin-top:14px">${QUP(`${pfName(cls)}에 바로 올리기`, '올린 사진은 오늘 날짜 촬영 기록에도 같이 저장돼요')}</div>`
       + secK('고르기 · 촬영 기록에서', '<span class="muted">눌러서 넣기</span>')
       + `<div class="pills">${[['all', '전체'], ...shoots.map(s => [String(s.id), s.title]), ...(loose.length ? [['', '분류 안 된 사진']] : [])].map(([k, t]) => `<button type="button" data-f="${esc(k)}" class="${String(filt) === String(k) ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>`
       + (rest.length ? `<div class="grid">${rest.map(f => `<button type="button" class="ph" data-in="${esc(f.path)}" aria-label="${esc(nameOf(f.path))} 넣기">${thumbHTML(f, urls[f.path], `<span class="c">${I('plus', 12)}넣기</span>`)}</button>`).join('')}</div>` : empty(all.length ? '여기 있는 사진은 다 넣었어요.' : '먼저 촬영 기록에 사진을 올려 주세요.'));
@@ -1419,6 +1530,7 @@ async function workView(el, mid, T, cls) {
     $$('[data-f]', el).forEach(b => b.onclick = () => go({ f: b.dataset.f }));
     $('[data-save]', el).onclick = act(async () => { await savePf(mid, pf); toast('순서를 저장했어요'); });
     $('[data-view]', el).onclick = act(() => openViewer(pf, pfName(cls)));
+    const qu = $('[data-qup]', el); if (qu) { const f = act(async files => { const r = await quickUp(mid, files); if (r) { await savePf(mid, [...pf, ...r.added.filter(x => isImg(x))]); reload(); } }); qu.onchange = e => f(e.target.files); dropZone(qu.closest('.drop'), f); }
     return;
   }
 
@@ -1460,12 +1572,14 @@ async function workView(el, mid, T, cls) {
   const urls = await thumbUrls(covers);
   el.innerHTML = head + secK(`SHOOTS · 촬영 기록 ${shoots.length}개 · 사진 ${all.length}장`, `<button class="btn sm" type="button" data-new>${I('plus')} 새 촬영</button>`)
     + `<div class="formtile hidden" data-box><form data-nf2 class="add"><label class="wide">제목<input name="title" required maxlength="60" placeholder="${cls === 'hobby' ? '골목 오후' : '창가 빛 테스트'}"></label><label>날짜<input type="date" name="date" required value="${ymd()}"></label><label>단계<select name="stage">${STAGE2.map(x => `<option>${x}</option>`).join('')}</select></label><label class="wide">메모 (장소 · 시간 · 설정 · 시도한 것)<textarea name="memo" rows="2"></textarea></label><button class="btn">만들고 사진 올리기</button></form></div>`
+    + QUP('사진 올리기', '여러 장 · 오늘 날짜 촬영 기록에 들어가요 · 끌어다 놓아도 돼요')
     + (cards.length ? `<div class="shs">${cards.map(({ s, list }) => { const im = list.filter(f => isImg(f.path)).slice(0, 4); return `<button type="button" class="shc" data-sid="${esc(String(s.id))}"><span class="mos m${im.length}">${im.map(f => `<img src="${esc(urls[f.path] || '')}" alt="" loading="lazy">`).join('') || `<span class="mos-e">${I('camera', 26)}</span>`}</span>
         <span class="shb"><span class="shr"><b>${esc(s.title)}</b>${s.stage ? `<span class="chip ${esc(cls)}">${esc(s.stage)}</span>` : ''}</span><span class="sub">${s.date ? esc(day(s.date)) + ' · ' : ''}${list.length}장${list.filter(f => pf.includes(f.path)).length ? ` · ${pfName(cls)} ${list.filter(f => pf.includes(f.path)).length}장` : ''}</span>${s.memo ? `<span class="memo">${esc(s.memo)}</span>` : ''}${s.teacher_note ? `<span class="tnb">${I('talk', 13)} 선생님 코멘트</span>` : ''}</span></button>`; }).join('')}</div>`
       : `<div class="empty">${T ? '아직 촬영 기록이 없어요.' : '촬영할 때마다 ‘새 촬영’을 만들고 그날 찍은 사진을 올려요. 테스트 컷, 본 촬영, 보정본까지 다 모아 두면 포트폴리오 고를 때 편해요.'}</div>`);
   bindHead();
   toggler($('[data-new]', el), $('[data-box]', el));
   $$('[data-sid]', el).forEach(b => b.onclick = () => go({ sid: b.dataset.sid }));
+  const qu = $('[data-qup]', el); if (qu) { const f = act(async files => { const r = await quickUp(mid, files); if (r) go({ sid: r.sid }); }); qu.onchange = e => f(e.target.files); dropZone(qu.closest('.drop'), f); }
   $('[data-nf2]', el).onsubmit = act(async e => { e.preventDefault(); const r = await API.insert('shoots', { ...Object.fromEntries(new FormData(e.target)), member_id: mid }); go({ sid: String(r.id) }); });
 }
 /* 진행 고리 */
@@ -1506,21 +1620,59 @@ const projectBoard = (el, mid) => goalBoard(el, mid);
 /* 입시반 목표 대학 — 학교마다 준비 항목 */
 const PREP = ['포트폴리오 주제 정하기', '포트폴리오 촬영', '포트폴리오 셀렉 · 순서', '작가노트 · 자기소개', '면접 예상 질문 연습', '사진 이론 · 사진사 정리', '실기 연습', '원서 · 서류 확인'];
 async function prepOf(school) { const r = (await API.select('kv', { eq: { k: 'school:' + school } }))[0]; return (r && r.v && r.v.items) || PREP; }
+/* 학교별 전형 · 성적 반영 (2026학년도 요강 기준) */
+const GK = { n_g2: '내신 · 고2 전 과목', n_all: '내신 · 전 과목', n_ke: '내신 · 국어·영어', n_kmes: '내신 · 국·수·영·사', m_kor: '모의 · 국어', m_math: '모의 · 수학', m_eng: '모의 · 영어', m_tam: '모의 · 탐구', m_his: '모의 · 한국사' };
+const EXAM = {
+  '계원예대': [
+    { k: '수시 1차', w: [['학생부', 100, 1]], g: ['n_g2'], x: ['고2 1·2학기 내신만 반영 · 그 외 반영 없음', '실기·포트폴리오·면접 없음', '2026 사진예술과 합격 평균 2.2 · 최저 2.9등급'] },
+    { k: '수시 2차', w: [['포트폴리오', 60], ['면접', 40]], g: [], x: ['포트폴리오 원본 지참', '고사장에서 면접참고자료 작성 (60분 이내) → 면접', '성적 반영 없음'] },
+    { k: '정시 면접', w: [['면접', 100]], g: [], x: ['면접 100% (2026 정시부터 바뀜)', '실기·포트폴리오 없음'] },
+    { k: '정시 수능', w: [['수능', 100, 1]], g: ['m_kor', 'm_math', 'm_eng', 'm_tam'], x: ['국·수·영·탐 중 잘 본 3개 영역', '탐구는 잘 본 1과목만'] }],
+  '서울예대': [
+    { k: '수시', w: [['실기', 80], ['학생부', 20, 1]], g: ['n_ke'], x: ['촬영 실기고사', '학생부는 국어·영어만 반영'] },
+    { k: '정시', w: [['실기', 60], ['학생부', 40, 1]], g: ['n_ke'], x: ['학생부는 국어·영어만 반영', '수시보다 성적 비중이 두 배'] }],
+  '중앙대': [
+    { k: '수시 실기형', w: [['실기', 80], ['교과', 15, 1], ['출결', 5, 1]], g: ['n_kmes', 'm_kor', 'm_math', 'm_eng', 'm_tam'], x: ['글쓰기 30분 (촬영 공간 이미지 + 문제 보고 1000자 이내) → 촬영 40분 → 10장 골라 업로드 (30분)', '포서드 이상 렌즈교환식 · 렌즈 1개 (환산 24~120mm) · JPEG', '삼각대·스트로보·필터 금지 · 픽쳐스타일 등 0으로 · SD카드는 학교가 줌', '교과는 국·수·영·사 전 과목', '수능최저: 국·수·영·탐(1과목) 중 2개 등급 합 6 이내 · 한국사 응시 필수'] },
+    { k: '정시 나군', w: [['수능', 100, 1]], g: ['m_kor', 'm_math', 'm_tam', 'm_eng', 'm_his'], x: ['실기 없음', '국어 35 · 수학 30 · 탐구 35 (2과목)', '영어·한국사는 등급별 가산'] }],
+  '상명대': [
+    { k: '수시 실기', w: [['실기', 60], ['교과', 40, 1]], g: ['n_all'], x: ['천안캠퍼스 사진영상미디어전공', '당일 주제 · 제한된 공간에서 30분 촬영 → 9컷 골라 파일 제출', '평가: 주제 이해 · 구도 · 구성 · 기술 숙련도', '삼각대·플래시·모노포드 금지 · 카메라 메뉴 초기화', '교과는 전 과목 (진로선택 상위 3과목) · 수능최저 없음'] },
+    { k: '수시 학종', w: [['서류', 60], ['면접', 40]], g: ['n_all'], x: ['상명인재전형 · 1단계 서류 100% (5배수)', '2단계 서류 60 + 면접 40 · 수능최저 없음', '서류는 학생부라 성적도 같이 봄'] },
+    { k: '정시 가군', w: [['수능', 100, 1]], g: ['m_kor', 'm_math', 'm_eng', 'm_tam'], x: ['실기 없음', '국·수·영 중 잘 본 2개 각 40% + 탐구 1과목 20%', '한국사는 등급별 가산'] }]
+};
+const exEditor = (t, i) => `<div class="exc"><div class="exc-h"><input data-ek value="${esc(t.k)}" placeholder="전형 이름 (예: 수시 실기)" aria-label="전형 이름"><button type="button" class="btn ghost" data-exdel="${i}">삭제</button></div>
+  <span class="kk">반영 비율</span>${t.w.map((w, j) => `<div class="exw"><input data-wn value="${esc(w[0])}" placeholder="실기" aria-label="항목"><input type="number" data-wp value="${w[1]}" min="0" max="100" aria-label="퍼센트"><span>%</span><label class="exg"><input type="checkbox" data-wg ${w[2] ? 'checked' : ''}>성적</label><button type="button" class="x" data-wdel="${i},${j}" aria-label="빼기">${I('x', 12)}</button></div>`).join('')}<button type="button" class="more" data-wadd="${i}">${I('plus', 12)} 비율 줄 추가</button>
+  <span class="kk" style="margin-top:8px">학생이 넣을 성적</span><div class="exgk">${Object.entries(GK).map(([k, v]) => `<label><input type="checkbox" data-eg value="${k}" ${t.g.includes(k) ? 'checked' : ''}>${esc(v)}</label>`).join('')}</div>
+  <span class="kk" style="margin-top:8px">시험 방법 · 한 줄에 하나씩</span><textarea data-ex rows="${Math.max(3, t.x.length + 1)}">${esc(t.x.join('\n'))}</textarea></div>`;
+async function examOf(school) { try { const r = (await API.select('kv', { eq: { k: 'exam:' + school } }))[0]; if (r && r.v && Array.isArray(r.v.tracks)) return r.v.tracks; } catch (e) { } return EXAM[school] || null; }
+const gw = t => t.w.reduce((a, x) => a + (x[2] ? x[1] : 0), 0);
+const grRow = (k, G) => { const c = +((G.cur || {})[k]) || 0, g = +((G.goal || {})[k]) || 0; const st = c && g ? (c <= g ? '<em class="ok">달성</em>' : `<em>${(c - g).toFixed(1)} 남음</em>`) : '<em class="no"></em>'; return `<div class="gr-r"><span>${GK[k]}</span><input type="number" inputmode="decimal" step="0.1" min="1" max="9" data-gc="${k}" value="${c || ''}" placeholder="-" aria-label="${GK[k]} 지금"><i>→</i><input type="number" inputmode="decimal" step="0.1" min="1" max="9" data-gg="${k}" value="${g || ''}" placeholder="-" aria-label="${GK[k]} 목표">${st}</div>`; };
+const examHTML = (cur, G, tr) => {
+  if (!tr || !tr.length) return '';
+  const tk = tr.find(t => t.k === cur.track) || tr[0];
+  return `<div class="ex"><div class="ex-yr">2026학년도 요강 기준</div><div class="ex-tabs">${tr.map(t => `<button type="button" data-tk="${esc(t.k)}" class="${t === tk ? 'on' : ''}">${esc(t.k)}<span>성적 ${gw(t)}%</span></button>`).join('')}</div>
+    <div class="ex-bar">${tk.w.map(([n, p, g]) => `<span class="${g ? 'g' : ''}" style="flex:${p}"><b>${p}</b>${esc(n)}</span>`).join('')}</div>
+    <ul class="ex-x">${tk.x.map(v => `<li>${esc(v)}</li>`).join('')}</ul>
+    ${tk.g.length ? `<div class="gr"><div class="gr-h"><span>성적</span><span>지금</span><i></i><span>목표</span><em></em></div>${tk.g.map(k => grRow(k, G)).join('')}</div>` : `<div class="gr-no">성적 반영 없음 · 포트폴리오와 면접에 집중</div>`}</div>`;
+};
+
 async function schoolBoard(el, mid, T) {
-  const [ts, sc] = await Promise.all([API.select('targets', { eq: { member_id: mid }, order: ['rank', 'asc'] }), API.select('schedules', { eq: { member_id: mid }, order: ['exam_date', 'asc'] })]);
+  const [ts, sc, grs] = await Promise.all([API.select('targets', { eq: { member_id: mid }, order: ['rank', 'asc'] }), API.select('schedules', { eq: { member_id: mid }, order: ['exam_date', 'asc'] }), API.select('grades', { eq: { member_id: mid } }).catch(() => [])]);
+  const G = ((grs || [])[0] || {}).data || { cur: {}, goal: {} };
   const cur = ts.find(t => String(t.id) === String(S.sch)) || ts[0];
   if (!cur) {
     el.innerHTML = `<section class="tile sb-empty"><div class="sub">목표 대학을 정하면 학교마다 준비할 것이 나눠져서 보여요.</div><form class="schp" data-sadd>${SCHOOLS.map(x => `<button type="button" data-pick="${x}">${x}</button>`).join('')}<input name="o" placeholder="다른 학교" maxlength="20"><button class="btn sm">추가</button></form></section>`;
   } else {
     const items = [...await prepOf(cur.school), ...(cur.extra || [])], D = cur.done || {}, nd = items.filter(x => D[x]).length;
+    var TR = await examOf(cur.school);
     const ex = sc.filter(s => s.school === cur.school && s.exam_date >= ymd())[0];
     const prog = await Promise.all(ts.map(async t => { const it = [...await prepOf(t.school), ...(t.extra || [])]; return [t.id, it.filter(x => (t.done || {})[x]).length, it.length]; }));
     const si = SCHOOLS.indexOf(cur.school);
     el.innerHTML = `<div class="sbt">${ts.map(t => { const pg = prog.find(q => q[0] === t.id); return `<button type="button" data-sc="${t.id}" class="${t.id === cur.id ? 'on' : ''}"><span class="rk">${t.rank}</span><b>${esc(t.school)}</b><span class="pp">${pg[2] ? Math.round(pg[1] / pg[2] * 100) : 0}%</span></button>`; }).join('')}<button type="button" class="sb-add" data-sbadd aria-label="학교 추가">${I('plus', 16)}</button></div>
       <form class="schp hidden" data-sadd>${SCHOOLS.filter(x => !ts.find(t => t.school === x)).map(x => `<button type="button" data-pick="${x}">${x}</button>`).join('')}<input name="o" placeholder="다른 학교" maxlength="20"><button class="btn sm">추가</button></form>
       <section class="tile sb sb-${si >= 0 ? si : 9}">
-        <div class="sb-top"><div class="gb-id"><span class="en">${cur.rank}지망 · TARGET</span><h3>${esc(cur.school)}</h3><input class="sb-tr" data-tr value="${esc(cur.track || '')}" placeholder="전형 (예: 수시 실기)" aria-label="전형"></div>
+        <div class="sb-top"><div class="gb-id"><span class="en">${cur.rank}지망 · TARGET</span><h3>${esc(cur.school)}</h3>${TR && TR.length ? '' : `<input class="sb-tr" data-tr value="${esc(cur.track || '')}" placeholder="전형 (예: 수시 실기)" aria-label="전형">`}</div>
           <div class="gb-dd">${ex ? `<span class="num">${dday(ex.exam_date)}</span><span class="sub">${esc(ex.track || '실기 · 면접')} · ${esc(day(ex.exam_date))}</span>` : `<span class="sub">${T ? '아래 입시 일정에 날짜를 넣으면 D-day가 떠요' : '선생님이 날짜를 넣으면 D-day가 떠요'}</span>`}</div></div>
+        ${examHTML(cur, G, TR)}
         <div class="sb-mid"><div class="gb-ring">${ring(nd, items.length)}<div class="rl"><b>${nd}</b><span>/ ${items.length}</span></div></div>
           <div class="sb-c">${checkItems(items, D, cur.extra || [])}
             <form class="ci-add" data-ca><input name="t" placeholder="이 학교만 따로 준비할 것" maxlength="40"><button class="btn line sm">추가</button></form></div></div>
@@ -1540,7 +1692,10 @@ async function schoolBoard(el, mid, T) {
   $$('[data-cx]', el).forEach(b => b.onclick = act(async e => { e.stopPropagation(); await up({ extra: (cur.extra || []).filter(y => y !== b.dataset.cx) }); }));
   $('[data-ca]', el).onsubmit = act(async e => { e.preventDefault(); const t = e.target.t.value.trim(); if (t) await up({ extra: [...(cur.extra || []), t] }); });
   $('[data-memo]', el).onchange = act(async e => { await API.update('targets', { id: cur.id }, { memo: e.target.value }); toast('저장했어요'); });
-  $('[data-tr]', el).onchange = act(async e => { await API.update('targets', { id: cur.id }, { track: e.target.value }); toast('저장했어요'); });
+  $$('[data-tk]', el).forEach(b => b.onclick = act(() => up({ track: b.dataset.tk })));
+  const saveG = act(async e => { const k = e.target.dataset.gc || e.target.dataset.gg, f = e.target.dataset.gc ? 'cur' : 'goal'; let v = parseFloat(e.target.value); v = isFinite(v) ? Math.min(9, Math.max(1, v)) : null; const D2 = { cur: { ...(G.cur || {}) }, goal: { ...(G.goal || {}) } }; if (v == null) delete D2[f][k]; else D2[f][k] = v; await API.upsert('grades', { member_id: mid, data: D2 }, 'member_id'); redraw(); });
+  $$('[data-gc],[data-gg]', el).forEach(x => x.onchange = saveG);
+  const trI = $('[data-tr]', el); if (trI) trI.onchange = act(async e => { await API.update('targets', { id: cur.id }, { track: e.target.value }); toast('저장했어요'); });
   const u1 = $('[data-up1]', el); if (u1) u1.onclick = act(async () => { const above = ts.find(t => t.rank === cur.rank - 1); if (above) await API.update('targets', { id: above.id }, { rank: cur.rank }); await up({ rank: cur.rank - 1 }); });
   $('[data-sdel2]', el).onclick = act(async () => { if (!confirm(`${cur.school}을(를) 목표에서 뺄까요?`)) return; await API.remove('targets', { id: cur.id }); const rest = ts.filter(t => t.id !== cur.id); for (let k = 0; k < rest.length; k++) if (rest[k].rank !== k + 1) await API.update('targets', { id: rest[k].id }, { rank: k + 1 }); S.sch = null; redraw(); });
 }
@@ -1565,7 +1720,7 @@ async function taskBoard(el, mid, T, cls) {
       <div class="tk-h"><button type="button" class="tk-cb" data-done="${t.id}" aria-label="${t.done ? '안 끝냄으로' : '끝냄'}">${t.done ? I('check', 16) : ''}</button>
         <div class="tk-m"><span class="tk-cat">${I(catIco(cls, t.cat), 13)}${esc(t.cat)}</span><b>${esc(t.title)}</b>${t.body ? `<span class="sub pre">${esc(t.body)}</span>` : ''}</div>
         ${t.due ? `<span class="tk-due${!t.done && t.due < ymd() ? ' late' : ''}">${t.due === ymd() ? '오늘' : dday(t.due)}</span>` : ''}${T ? `<button type="button" class="btn ghost" data-tdel="${t.id}">삭제</button>` : ''}</div>
-      <div class="tk-ph">${fs.map((f, j) => `<button type="button" class="ph" data-tph="${t.id}:${j}">${thumbHTML(f, urls[f.path])}</button>`).join('')}${T ? (fs.length ? '' : '<span class="muted" style="font-size:13px">아직 올린 사진이 없어요</span>') : `<label class="drop">${I('up', 18)}<span>사진 올리기</span><input type="file" accept="image/*,.heic,.heif" multiple data-tup="${t.id}"></label>`}</div>
+      <div class="tk-ph">${fs.map((f, j) => `<button type="button" class="ph" data-tph="${t.id}:${j}">${thumbHTML(f, urls[f.path])}</button>`).join('')}${`<label class="drop">${I('up', 18)}<span>사진 올리기</span><input type="file" accept="image/*,.heic,.heif" multiple data-tup="${t.id}"></label>`}</div>
       ${T ? (t.answer ? `<div class="tk-a"><span class="kk">학생 메모</span><div class="pre">${esc(t.answer)}</div></div>` : '') : `<form class="tk-af" data-ans="${t.id}"><textarea name="a" rows="1" placeholder="한 줄 메모 (선택)">${esc(t.answer || '')}</textarea><button class="btn line sm">저장</button></form>`}</article>`; }).join('')}</div>`;
   const redraw = () => taskBoard(el, mid, T, cls);
   $$('[data-tc]', el).forEach(b => b.onclick = () => { S.tcat = b.dataset.tc; redraw(); });
@@ -1647,7 +1802,7 @@ function noteCards(notes, T) {
 async function photoStrip(mid, fs, n = 6) {
   const im = fs.filter(f => isImg(f.path)).slice(0, n);
   const urls = await thumbUrls(im);
-  return `<div class="strip">${im.map(f => `<button type="button" class="ph" data-go-tab="work" aria-label="${esc(nameOf(f.path))}"><img src="${esc(urls[f.path] || '')}" alt="" loading="lazy"></button>`).join('')}${im.length < n ? `<button type="button" class="drop" data-go-tab="work">${I('up', 20)}<span>촬영물 올리기</span></button>` : ''}</div>`;
+  return `<div class="strip">${im.map(f => `<button type="button" class="ph" data-go-tab="work" aria-label="${esc(nameOf(f.path))}"><img src="${esc(urls[f.path] || '')}" alt="" loading="lazy"></button>`).join('')}${im.length < n ? `<label class="drop">${I('up', 20)}<span>사진 올리기</span><input type="file" accept="image/*,.heic,.heif,.raf,.cr2,.cr3,.nef,.arw,.dng,.tif,.tiff" multiple data-hup></label>` : ''}</div>`;
 }
 function noticeTile(ns, cls) {
   const nv = ns.filter(n => n.class === 'all' || n.class === cls).slice(0, 4);
@@ -1715,11 +1870,12 @@ async function studentView() {
     : [['home', '홈'], ['lesson', '일정'], ['task', '과제'], ['work', '작업'], ['guide', '가이드'], ['files', '자료']];
   if (!tabs.find(t => t[0] === S.tab)) S.tab = 'home';
   $('#root').innerHTML = bar(`<button type="button" class="me" data-me aria-label="내 정보">${av(me)}<b>${esc(me.name)}</b></button>`)
-    + `<nav class="tabs"><div class="in">${navHTML(tabs, S.tab)}</div></nav><main class="pane sp" id="p"></main>`;
+    + `<nav class="tabs"><div class="in">${navHTML(tabs, S.tab, me.class)}</div></nav><div class="ltw"><h1 class="lt">${S.tab === 'home' ? `${esc(me.name)}` : esc((tabs.find(t => t[0] === S.tab) || [, ''])[1])}</h1>${S.tab === 'home' ? `<span class="lts">${ip ? '입시반' : '취미반'}</span>` : ''}</div><main class="pane sp" id="p"></main>`;
   document.body.dataset.v = 's'; document.body.dataset.c = me.class === 'hobby' ? 'hobby' : 'ipsi';
   bindBar();
   const go = t => { S.tab = t; studentView(); window.scrollTo(0, 0); };
   $$('[data-t]').forEach(b => b.onclick = () => go(b.dataset.t));
+  const mt = $('[data-mtab]'); if (mt) mt.onclick = () => { const ex = tabs.filter(t => !(MAIN[me.class] || []).includes(t[0])); const d = document.createElement('dialog'); d.className = 'small msheet'; d.innerHTML = `<div class="sheet"><div class="grab"></div>${ex.map(([k, t]) => `<button type="button" class="mrow${k === S.tab ? ' on' : ''}" data-mg="${k}">${I(TI[k] || 'home', 24)}<span>${t}</span>${I('right', 18)}</button>`).join('')}</div>`; document.body.appendChild(d); d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); $$('[data-mg]', d).forEach(b => b.onclick = () => { d.close(); go(b.dataset.mg); }); d.showModal(); };
   const p = $('#p'), t = S.tab;
   const bindGo = () => $$('[data-go-tab]', p).forEach(b => b.onclick = () => go(b.dataset.goTab));
   if (t === 'home') {
@@ -1738,7 +1894,7 @@ async function studentView() {
         ${stat('LESSONS', past.length, '지금까지 수업')}${stat('PHOTOS', fs.length, '올린 사진')}${stat('ARTIST NOTE', notes.length ? 'V' + notes.length : '–', notes[0] ? (notes[0].teacher_comment ? '첨삭 완료' : '첨삭 기다리는 중') : '아직 없음')}${stat('TEXTBOOK', pc + '<small>%</small>', `교재 ${allDone(done)} / ${allCh}장`)}
         ${tile('s6', 'TEXTBOOKS · 교재 진도', `<div class="covers">${BOOKS.map(b => cover(b, done, false)).join('')}</div>`, more('book', '목차 보기'))}
         ${tile('s6', 'ADMISSIONS · 다가오는 입시', sc.length ? ddTiles(sc.slice(0, 4)) : '<div class="muted">선생님이 일정을 넣으면 여기 보여요</div>', more('ipsi', '입시 탭'))}
-        ${tile('s12', `PHOTOS · 최근 촬영물`, strip, more('work', `포트폴리오 · 전체 ${fs.length}장`))}
+        ${tile('s12', `PHOTOS · 최근 촬영물`, strip, `<span class="hupw"><label class="btn sm hup">${I('up')} 사진 올리기<input type="file" accept="image/*,.heic,.heif,.raf,.cr2,.cr3,.nef,.arw,.dng,.tif,.tiff" multiple data-hup></label>${more('work', `전체 ${fs.length}장`)}</span>`)}
         ${noticeTile(ns, 'ipsi')}</div>`;
       $$('.cov', p).forEach(c => c.onclick = () => { S.book = c.dataset.bk; go('book'); });
     } else {
@@ -1747,11 +1903,12 @@ async function studentView() {
         ${tile('s5 hwk', 'HOMEWORK · 과제', await taskSummary(me.id, 'hobby'), more('task', '과제'))}
         ${stat('LESSONS', past.length, '지금까지 수업').replace('s3', 's4')}${stat('PHOTOS', fs.length, '올린 사진').replace('s3', 's4')}${stat('MY GOAL', `${st + 1}<small> / 5</small>`, `${esc(g.ko)} · ${g.st[st]}`).replace('s3', 's4')}
         <section class="tile s12 gtile"><div class="k"><span>MY GOAL · 나의 목표</span>${more('work', '작업')}</div><div id="hp"></div></section>
-        ${tile('s12', 'PHOTOS · 최근 촬영물', strip, more('work', `작업 · 전체 ${fs.length}장`))}
+        ${tile('s12', 'PHOTOS · 최근 촬영물', strip, `<span class="hupw"><label class="btn sm hup">${I('up')} 사진 올리기<input type="file" accept="image/*,.heic,.heif,.raf,.cr2,.cr3,.nef,.arw,.dng,.tif,.tiff" multiple data-hup></label>${more('work', `전체 ${fs.length}장`)}</span>`)}
         ${noticeTile(ns, 'hobby')}</div>`;
       await goalBoard($('#hp'), me.id, false);
     }
     bindGo();
+    $$('[data-hup]', p).forEach(hu => hu.onchange = act(async e => { const r = await quickUp(me.id, e.target.files); if (r) { S.work = { mid: me.id, seg: 'shoots', sid: r.sid }; go('work'); } }));
   } else if (t === 'task') {
     p.innerHTML = secK('HOMEWORK · 과제', '<span class="muted">끝내면 동그라미를 눌러요</span>') + '<div id="tk"></div>' + (ip ? '' : secK('QUESTS · 촬영 퀘스트 모음') + '<div id="qq"></div>');
     await taskBoard($('#tk'), me.id, false, me.class);
@@ -1858,18 +2015,32 @@ async function tAll(p) {
     $$('[data-gos]', b).forEach(x => x.onclick = () => { S.sel = x.dataset.gos; S.tab = 'work'; S.work = { mid: x.dataset.gos, seg: 'shoots', sid: x.dataset.sid }; teacherView(); });
   } else if (k === 'prep') {
     const sch = S.prepS || SCHOOLS[0], items = await prepOf(sch);
+    const exTracks = S.exDraft && S.exDraft.sch === sch ? S.exDraft.tracks : JSON.parse(JSON.stringify((await examOf(sch)) || []));
     const others = [...new Set((await API.select('targets', {})).map(t => t.school))].filter(x => !SCHOOLS.includes(x));
     b.innerHTML = `<p class="sub" style="margin:0 0 12px">학교마다 준비할 것을 정해 두면, 그 학교를 목표로 고른 학생 화면에 체크리스트로 떠요. 요강이 바뀌면 여기서 고치면 돼요.</p>
       <div class="pills">${[...SCHOOLS, ...others].map(x => `<button type="button" data-ps="${esc(x)}" class="${x === sch ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>
       <section class="tile"><div class="k"><span>${esc(sch)} · 준비 항목 ${items.length}개</span><button type="button" class="more" data-preset>기본으로 되돌리기</button></div>
       <div class="pl-items">${items.map((x, n) => `<div class="pli"><span class="no">${z2(n + 1)}</span><input value="${esc(x)}" data-pi="${n}" aria-label="항목"><button type="button" class="btn ghost" data-pu="${n}" aria-label="위로">${I('left', 14)}</button><button type="button" class="btn ghost" data-pd="${n}">삭제</button></div>`).join('')}</div>
-      <form class="ci-add" data-pa><input name="t" placeholder="항목 추가 (예: 실기 주제 3개 연습)" maxlength="60"><button class="btn sm">추가</button></form></section>`;
+      <form class="ci-add" data-pa><input name="t" placeholder="항목 추가 (예: 실기 주제 3개 연습)" maxlength="60"><button class="btn sm">추가</button></form></section>
+      <section class="tile" style="margin-top:14px"><div class="k"><span>${esc(sch)} · 전형과 성적 반영</span><span style="display:flex;gap:12px">${EXAM[sch] ? '<button type="button" class="more" data-exreset>요강 기본값으로</button>' : ''}</span></div>
+      <p class="sub" style="margin:0 0 10px;font-size:13px">여기서 고치면 이 학교를 고른 학생 입시 탭에 바로 바뀌어 떠요. 비율 줄에서 '성적'에 체크한 칸이 성적 비중으로 계산돼요.</p>
+      <form data-exf><div class="exe">${exTracks.map((t, i) => exEditor(t, i)).join('')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn line sm" data-exadd>${I('plus')} 전형 추가</button><button class="btn sm">${I('check')} 전형 저장</button></div></form></section>`;
     const savePrep = async arr => { await API.upsert('kv', { k: 'school:' + sch, v: { items: arr } }, 'k'); tAll(p); };
-    $$('[data-ps]', b).forEach(x => x.onclick = () => { S.prepS = x.dataset.ps; tAll(p); });
+    $$('[data-ps]', b).forEach(x => x.onclick = () => { S.prepS = x.dataset.ps; S.exDraft = null; tAll(p); });
     $$('[data-pi]', b).forEach(x => x.onchange = act(async () => { const arr = [...items]; arr[+x.dataset.pi] = x.value.trim() || arr[+x.dataset.pi]; await savePrep(arr); toast('저장했어요'); }));
     $$('[data-pd]', b).forEach(x => x.onclick = act(async () => { const arr = items.filter((_, n) => n !== +x.dataset.pd); await savePrep(arr); }));
     $$('[data-pu]', b).forEach(x => x.onclick = act(async () => { const n = +x.dataset.pu; if (!n) return; const arr = [...items]; [arr[n - 1], arr[n]] = [arr[n], arr[n - 1]]; await savePrep(arr); }));
     $('[data-pa]', b).onsubmit = act(async e => { e.preventDefault(); const t = e.target.t.value.trim(); if (t) await savePrep([...items, t]); });
+    const exf = $('[data-exf]', b);
+    const readEx = () => $$('.exc', exf).map(c => ({ k: $('[data-ek]', c).value.trim() || '전형', w: $$('.exw', c).map(r => [$('[data-wn]', r).value.trim(), +$('[data-wp]', r).value || 0, $('[data-wg]', r).checked ? 1 : 0]).filter(x => x[0]), g: $$('[data-eg]', c).filter(x => x.checked).map(x => x.value), x: $('[data-ex]', c).value.split('\n').map(v => v.trim()).filter(Boolean) }));
+    const redrawEx = tracks => { S.exDraft = { sch, tracks }; tAll(p); };
+    $('[data-exadd]', b).onclick = () => redrawEx([...readEx(), { k: '새 전형', w: [['실기', 80, 0], ['학생부', 20, 1]], g: [], x: [] }]);
+    $$('[data-exdel]', b).forEach(x => x.onclick = () => { const t = readEx(); t.splice(+x.dataset.exdel, 1); redrawEx(t); });
+    $$('[data-wadd]', b).forEach(x => x.onclick = () => { const t = readEx(); t[+x.dataset.wadd].w.push(['', 0, 0]); redrawEx(t); });
+    $$('[data-wdel]', b).forEach(x => x.onclick = () => { const [i, j] = x.dataset.wdel.split(',').map(Number); const t = readEx(); t[i].w.splice(j, 1); redrawEx(t); });
+    exf.onsubmit = act(async e => { e.preventDefault(); await API.upsert('kv', { k: 'exam:' + sch, v: { tracks: readEx() } }, 'k'); S.exDraft = null; toast('전형을 저장했어요'); tAll(p); });
+    const exr = $('[data-exreset]', b); if (exr) exr.onclick = act(async () => { if (!confirm(`${sch} 전형을 요강 기본값으로 되돌릴까요?`)) return; await API.upsert('kv', { k: 'exam:' + sch, v: { tracks: JSON.parse(JSON.stringify(EXAM[sch])) } }, 'k'); S.exDraft = null; tAll(p); });
     $('[data-preset]', b).onclick = act(async () => { if (confirm('기본 항목으로 되돌릴까요?')) await savePrep(PREP); });
   } else if (k === 'cal') { b.innerHTML = '<div class="calwrap"></div>'; await calendar($('.calwrap', b), true);
   } else if (k === 'notice') {
