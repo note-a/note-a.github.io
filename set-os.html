@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>SET.OS — CCTV INTRUSION</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script type="importmap">
@@ -225,7 +225,7 @@ body.nogl #nogl{display:block;}
   <div id="chat">
     <div class="ch"><span><i></i>MEASURE.DB · SEARCH CHANNEL</span><span id="chat-on">3 ONLINE</span></div>
     <div id="chat-body"><div class="sys">[SYSTEM] you joined the channel</div></div>
-    <form id="chat-f" autocomplete="off"><input id="chat-i" maxlength="40" placeholder="> enter instruction code…"><button type="submit">ENTER ▶</button></form>
+    <form id="chat-f" autocomplete="off"><input id="chat-i" type="text" name="code" maxlength="40" placeholder="> enter instruction code…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" data-lpignore="true" data-form-type="other"><button type="submit">ENTER ▶</button></form>
   </div>
   <div id="tag">Instructions, coerced body, suspended gaze.</div>
 </div>
@@ -250,7 +250,7 @@ body.nogl #nogl{display:block;}
   <p class="end">The name of this work is suspension.</p>
 </div></div>
 
-<div id="boot"><div id="boot-t"></div><div class="skip">[ CLICK / ENTER TO SKIP ]</div></div>
+<div id="boot"><div id="boot-t"></div><div class="skip">[ CLICK / ENTER TO SKIP ]</div><script>if(matchMedia('(hover:none)').matches)document.querySelector('#boot .skip').textContent='[ TAP TO SKIP ]'</script></div>
 <div id="off"></div>
 <div id="nogl">
   WEBGL UNAVAILABLE — DIRECT LINKS<br>
@@ -306,6 +306,14 @@ setInterval(()=>{
     say('[SYSTEM] connecting to MEASURE.DB…','sys');log(`join measure.db${q?' · query='+q:''}`,'ok');
     setTimeout(()=>leave('measure.html'+(q?'?q='+encodeURIComponent(q):'')),500);});
   inp.addEventListener('keydown',e=>e.stopPropagation());
+  // 모바일: 페이지 넘어올 때/부팅 스킵 탭이 입력창으로 새어 들어가 키패드가 뜨는 것 방지 — 입력창을 직접 탭했을 때만 연다
+  if(matchMedia('(hover:none)').matches){
+    const t0=Date.now();inp.readOnly=true;
+    const ok=()=>Date.now()-t0>900&&(!window.__bootEnd||Date.now()-window.__bootEnd>700)&&window.__booted;
+    inp.addEventListener('touchend',e=>{if(!ok())return;if(inp.readOnly){e.preventDefault();inp.readOnly=false;inp.focus();}});
+    inp.addEventListener('focus',()=>{if(!ok()){inp.blur();}});
+    inp.addEventListener('blur',()=>{inp.readOnly=true;});
+  }
 })();
 
 function openCase(){document.getElementById('case').classList.add('show');log('case file decrypted: SUSPENDED_GAZE.txt','ok');}
@@ -344,7 +352,7 @@ addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('l
     ['b','You stepped in a second ago. <span class="cur"></span>',700]
   ];
   let i=0,done=false;
-  function end(){if(done)return;done=true;sessionStorage.setItem('setos-booted','1');boot.classList.add('off');window.__booted=true;window.dispatchEvent(new Event('booted'));}
+  function end(e){if(done)return;done=true;window.__bootEnd=Date.now();if(e&&e.preventDefault)e.preventDefault();sessionStorage.setItem('setos-booted','1');boot.classList.add('off');window.__booted=true;window.dispatchEvent(new Event('booted'));}
   function line(html,cls){const dv=document.createElement('div');if(cls)dv.className=cls;dv.innerHTML=html||'&nbsp;';el.appendChild(dv);return dv;}
   function typeInto(dv,html,cb){
     // type only the visible text, keep tags intact
@@ -363,7 +371,7 @@ addEventListener('pageshow',e=>{if(e.persisted)document.body.classList.remove('l
     if(k==='b'){const dv=line('','big');typeInto(dv,h,()=>setTimeout(next,w));return;}
     line(h);setTimeout(next,w);
   }
-  boot.addEventListener('click',end);
+  boot.addEventListener('click',end);boot.addEventListener('touchend',end,{passive:false});
   addEventListener('keydown',e=>{if(!done&&(e.key==='Enter'||e.key===' '||e.key==='Escape'))end();});
   next();
 })();

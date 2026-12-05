@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>SET.OS — OBSERVATION DECK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
@@ -35,7 +35,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;z-index:1}
 <div id="cam"><pre id="n" class="fld"></pre><pre id="w" class="fld"></pre></div>
 <div id="vig"></div><div class="crt"></div><div id="iris"></div>
 <div class="lbox lbox-t"><span class="brand">SET.OS</span><span>OBSERVATION DECK</span><span class="sp"></span><span id="hud"></span><span class="rec"><i></i>REC</span></div>
-<div class="lbox lbox-b"><span>MOVE THE EYE</span><span class="sp"></span><span id="st"></span><span id="clk"></span></div>
+<div class="lbox lbox-b"><span id="mv">MOVE THE EYE</span><span class="sp"></span><span id="st"></span><span id="clk"></span></div>
+<div id="tch"><i></i><i></i><b>TOUCH</b><span>drag to look</span></div>
 <div class="txt"><p>Each name is a recognition.<br>Once the eye learns a shape it cannot unlearn it.</p><button class="enter" id="enter">[ -&gt; ENTER ]</button></div>
 <style>
 .fld{position:fixed;inset:0;margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:13px;white-space:pre;user-select:none;z-index:1;cursor:crosshair}
@@ -45,6 +46,17 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;z-index:1}
 #w{color:#00da40;text-shadow:0 0 6px rgba(0,218,64,.75),0 0 14px rgba(0,218,64,.35);pointer-events:none}
 #st{margin-right:18px;color:var(--g)}
 html.offbg{background:#000}
+/* 모바일 터치 유도: 자동으로 움직이는 눈 위치에 링 + TOUCH */
+#tch{display:none;position:fixed;left:0;top:0;z-index:4;pointer-events:none;width:0;height:0;transition:opacity .5s}
+#tch i{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border:1px solid var(--g);border-radius:50%;box-shadow:0 0 12px rgba(0,218,64,.5);animation:tp 1.8s ease-out infinite}
+#tch i+i{animation-delay:.9s}
+#tch b{position:absolute;left:34px;top:-14px;font-size:12px;letter-spacing:3px;color:var(--g);font-weight:800;text-shadow:0 0 8px #000,0 0 3px #000;white-space:nowrap}
+#tch span{position:absolute;left:34px;top:2px;font-size:10px;letter-spacing:1px;color:var(--lt);text-shadow:0 0 8px #000;white-space:nowrap}
+#tch.r b,#tch.r span{left:auto;right:34px;text-align:right}
+@keyframes tp{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@media(hover:none){#tch{display:block}}
+#tch.hide{opacity:0}
+#tch b,#tch span{transition:opacity .3s}#tch.nl b,#tch.nl span{opacity:0}
 
 #cam{transform-origin:50% 50%;will-change:transform}
 #n{transition:none}
@@ -82,7 +94,11 @@ function hud(){document.getElementById('hud').textContent=`NAMED ${String(count)
 // 노출이 자동으로 따라잡느라 밝기가 출렁이고, 화면은 아주 느리게 밀고 당긴다.
 let rack=0,rackT=0,nextRack=performance.now()+4000,expo=1,expoHit=0,iso=800;
 const F=['1.4','2','2.8','4','5.6'];
+const tch=document.getElementById('tch'),touchDev=matchMedia('(hover:none)').matches;
+if(touchDev)document.getElementById('mv').textContent='TOUCH & DRAG';
 function frame(){step();const now=performance.now();
+  if(touchDev){const auto=now-idle>3000||mx<0;tch.classList.toggle('hide',!auto);
+    if(auto){const x=(ex+.5)*innerWidth/cols,y=(ey+.5)*innerHeight/rows;tch.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;tch.classList.toggle('r',x>innerWidth-140);const tb=document.querySelector('.txt').getBoundingClientRect(),lx=x>innerWidth-140?x-150:x;tch.classList.toggle('nl',y>tb.top-30&&y<tb.bottom+20&&lx+150>tb.left&&lx<tb.right)}}
   if(now>nextRack){rackT=now;nextRack=now+5000+Math.random()*7000}
   const rp=(now-rackT)/2600; rack=rp<1?Math.sin(rp*Math.PI):0;           // 0→1→0
   const breath=Math.pow((Math.sin(t*.021)+1)/2,6);                        // 가끔 숨
