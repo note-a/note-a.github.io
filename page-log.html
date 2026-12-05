@@ -1094,5 +1094,311 @@ function toggleInfo() {
   }
 }
 </script>
+<!-- ===== 3D 배선도: 기존 배치 그대로 입체 디오라마로 — 선로 위를 달리는 기차, 역(노드), 옆 로그 표와 연동 ===== -->
+<style>
+.planwrap.t3{position:relative;padding:0;overflow:hidden;background:#05010c}
+.planwrap.t3>svg#sch{display:none}
+.planwrap.t3 canvas{display:block;width:100%;touch-action:none;cursor:grab}
+.planwrap.t3 canvas:active{cursor:grabbing}
+.t3hud{position:absolute;left:10px;top:8px;font:11px 'Share Tech Mono',monospace;letter-spacing:2px;color:#ff3df0;pointer-events:none;text-shadow:0 0 6px #000}
+.t3hud b{color:#36e0ff;font-weight:400}
+.t3tip{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-130%);white-space:nowrap;font:12px 'Galmuri11','Share Tech Mono',monospace;color:#fff;background:rgba(10,2,24,.88);border:1px solid var(--c,#ff3df0);border-left-width:3px;padding:4px 9px;display:none;box-shadow:0 0 14px rgba(255,61,240,.3)}
+.t3tip small{display:block;font-size:9px;letter-spacing:2px;color:var(--c,#ff3df0)}
+.t3help{position:absolute;right:10px;bottom:8px;font:10px 'Share Tech Mono',monospace;letter-spacing:2px;color:rgba(54,224,255,.7);pointer-events:none}
+.sched tr.cl.hot3d td{background:rgba(255,61,240,.16)!important;color:#fff}
+
+/* ===== 한 화면 콕핏 (데스크톱): 3D 디오라마가 화면 전체, 위 버튼·양옆 로그는 떠 있는 홀로그램 패널 ===== */
+html.cockpit,html.cockpit body{overflow:hidden;height:100%}
+html.cockpit .planwrap.t3{position:fixed;inset:0;z-index:1;border:0;background:#05010c}
+html.cockpit .planwrap.t3 canvas{height:100vh!important}
+html.cockpit .t3hud{left:50%;top:auto;bottom:14px;transform:translateX(-50%);font-size:12px}
+html.cockpit .t3help{bottom:34px;right:50%;transform:translateX(50%)}
+html.cockpit .actbar,html.cockpit .sidecol.outside{display:none!important}
+html.cockpit .t3hud,html.cockpit .t3help{display:none}
+#ghud{position:fixed;inset:0;z-index:3;pointer-events:none;font-family:'Share Tech Mono','Galmuri11',monospace;color:#f3dcff}
+#ghud .gp{position:absolute;pointer-events:auto;background:rgba(9,3,20,.62);border:1px solid rgba(255,255,255,.08);border-radius:10px;backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#ghud .ttl{left:20px;top:18px;padding:12px 16px 11px;border-left:3px solid #ff3df0}
+#ghud .ttl b{display:block;font-size:15px;letter-spacing:3px;color:#fff;font-weight:400}
+#ghud .ttl span{font-size:10px;letter-spacing:2px;color:#36e0ff;opacity:.85}
+#ghud .ttl em{font-style:normal;color:#ffd24a}
+#ghud .btns{right:20px;top:18px;display:flex;gap:6px;padding:6px}
+#ghud .btns button{width:38px;height:34px;border:0;border-radius:7px;background:rgba(255,255,255,.06);color:#f3dcff;font:15px 'Share Tech Mono',monospace;cursor:pointer;transition:.15s;position:relative}
+#ghud .btns button:hover{background:#ff3df0;color:#000}
+#ghud .btns button.ex{width:auto;padding:0 12px;font-size:11px;letter-spacing:2px;color:#ff8ff3}
+#ghud .btns button[data-t]:hover::after{content:attr(data-t);position:absolute;top:40px;right:0;white-space:nowrap;font-size:10px;letter-spacing:2px;color:#fff;background:rgba(9,3,20,.9);padding:3px 7px;border-radius:4px}
+#ghud .log{left:20px;top:92px;width:300px;max-height:calc(100vh - 200px);display:flex;flex-direction:column;overflow:hidden}
+#ghud .log .hd{padding:11px 14px 8px;font-size:11px;letter-spacing:3px;color:#ffd24a;display:flex;justify-content:space-between}
+#ghud .tabs{display:flex;gap:4px;padding:0 10px 8px;flex-wrap:wrap}
+#ghud .tabs button{border:1px solid currentColor;background:transparent;color:inherit;font:10px 'Share Tech Mono',monospace;letter-spacing:1px;padding:3px 8px;border-radius:20px;cursor:pointer;opacity:.55;transition:.15s}
+#ghud .tabs button.on{opacity:1;background:color-mix(in srgb,currentColor 22%,transparent)}
+#ghud .list{overflow-y:auto;padding:0 6px 8px;scrollbar-width:thin;scrollbar-color:#ff3df066 transparent}
+#ghud .it{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:12px;transition:background .15s}
+#ghud .it:hover,#ghud .it.hot{background:rgba(255,255,255,.08)}
+#ghud .it i{width:8px;height:8px;border-radius:2px;transform:rotate(45deg);flex:none;background:var(--c);box-shadow:0 0 8px var(--c)}
+#ghud .it .n{font-size:10px;opacity:.45;width:18px}
+#ghud .it .t{flex:1;font-family:'Galmuri11','Share Tech Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ghud .it .g{font-size:9px;color:var(--c);opacity:.8}
+#ghud .it.pass i{animation:gpass .6s ease-out}
+@keyframes gpass{0%{transform:rotate(45deg) scale(2.4)}100%{transform:rotate(45deg) scale(1)}}
+#ghud .stat{right:20px;top:72px;width:230px;padding:12px 14px}
+#ghud .stat .hd{font-size:11px;letter-spacing:3px;color:#36e0ff;margin-bottom:8px}
+#ghud .sr{display:grid;grid-template-columns:70px 1fr 22px;gap:8px;align-items:center;font-size:10px;letter-spacing:1px;margin:5px 0}
+#ghud .sr .b{height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}#ghud .sr .b i{display:block;height:100%;background:var(--c);box-shadow:0 0 6px var(--c)}
+#ghud .sr .v{text-align:right;color:#fff}
+#ghud .feed{right:20px;bottom:20px;width:300px;padding:10px 12px;font-size:11px}
+#ghud .feed .hd{font-size:10px;letter-spacing:3px;color:#ff3df0;margin-bottom:6px;display:flex;justify-content:space-between}
+#ghud .feed .hd span{color:#7dff9a;animation:gblink 1.2s steps(1) infinite}@keyframes gblink{50%{opacity:.2}}
+#ghud .fl{padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Galmuri11','Share Tech Mono',monospace;animation:gin .4s ease-out}
+#ghud .fl:nth-child(n+5){opacity:.35}
+@keyframes gin{from{opacity:0;transform:translateX(12px)}}
+#ghud .hint{left:50%;bottom:20px;transform:translateX(-50%);padding:7px 14px;font-size:10px;letter-spacing:2px;opacity:.75;white-space:nowrap}
+html.cockpit .scanbar{display:none}
+</style>
+<script>
+(function(){const _b=build;build=function(items){_b(items);window.__planReady=(window.__planReady||0)+1;dispatchEvent(new Event('plan3d'))}})();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const svg=document.getElementById('sch'),wrap=svg.closest('.planwrap');
+wrap.classList.add('t3');
+const COCK=matchMedia('(min-width:981px)').matches;
+if(COCK){const H=document.documentElement;H.classList.add('cockpit');H.appendChild(wrap);
+  ['modal','infoModal'].forEach(id=>{const m=document.getElementById(id);m.style.zoom='.7';m.style.zIndex='99999';H.appendChild(m)});
+  matchMedia('(min-width:981px)').addEventListener('change',()=>location.reload())}
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+wrap.appendChild(renderer.domElement);
+const hud=document.createElement('div');hud.className='t3hud';hud.innerHTML='S.E.T. // LOG STATION · <b>3D</b> · <span id="t3n">00</span> STATIONS';wrap.appendChild(hud);
+const tip=document.createElement('div');tip.className='t3tip';wrap.appendChild(tip);
+const help=document.createElement('div');help.className='t3help';help.textContent=matchMedia('(hover:none)').matches?'드래그 회전 · 역 탭 열람':'DRAG 회전 · WHEEL 확대 · 역 클릭 열람';wrap.appendChild(help);
+
+const CY='#36e0ff',GN='#ff3df0',YL='#ffd24a',RD='#ff5a7a';
+const COCK_FOG=()=>matchMedia('(min-width:981px)').matches;
+const P=(x,y,h=0)=>new THREE.Vector3((x-380)/10,h,(y-555)/10);   // 도면 좌표 → 월드
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x05010c,COCK_FOG()?170:90,COCK_FOG()?340:190);
+const camera=new THREE.PerspectiveCamera(38,1,.1,500);
+scene.add(new THREE.HemisphereLight(0x9a7cff,0x14031a,.9));
+const sun=new THREE.DirectionalLight(0xffe8ff,1.1);sun.position.set(-30,60,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:70,bottom:-70,near:1,far:200});scene.add(sun);
+const world=new THREE.Group();scene.add(world);
+const css3=null;
+
+/* ── 공용 재료 ── */
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.3,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const glow=(c,s)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:c,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));m.scale.set(s,s,1);return m};
+const neon=c=>new THREE.MeshBasicMaterial({color:c});
+const metal=(c,e=0)=>new THREE.MeshStandardMaterial({color:c,metalness:.6,roughness:.35,emissive:new THREE.Color(c).multiplyScalar(e)});
+const dark=new THREE.MeshStandardMaterial({color:0x160626,metalness:.5,roughness:.5});
+function edges(mesh,c,o=1){const l=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),new THREE.LineBasicMaterial({color:c,transparent:o<1,opacity:o}));mesh.add(l);return mesh}
+function box(x,y,w,h,ht,col,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w/10,ht,h/10),mat||dark);m.position.copy(P(x+w/2,y+h/2,ht/2));m.castShadow=m.receiveShadow=true;edges(m,col);world.add(m);return m}
+// 바닥에 눕는 글씨
+function floorText(t,x,y,col,size=11,rot=0){const c=document.createElement('canvas'),k=8,cx=c.getContext('2d');cx.font=`${size*k}px "Share Tech Mono","Galmuri11",monospace`;
+  c.width=Math.ceil(cx.measureText(t).width)+8;c.height=size*k*1.4;cx.font=`${size*k}px "Share Tech Mono","Galmuri11",monospace`;cx.fillStyle=col;cx.textBaseline='middle';cx.shadowColor=col;cx.shadowBlur=size*k*.3;cx.fillText(t,4,c.height/2);
+  const tx=new THREE.CanvasTexture(c);tx.anisotropy=8;const m=new THREE.Mesh(new THREE.PlaneGeometry(c.width/k/10,c.height/k/10),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));
+  m.rotation.x=-Math.PI/2;m.rotation.z=rot;m.position.copy(P(x,y,.06));world.add(m);return m}
+// 서 있는 표지판 글씨
+function sign(t,col,size=11){const c=document.createElement('canvas'),k=6,cx=c.getContext('2d');cx.font=`${size*k}px "Galmuri11","Share Tech Mono",monospace`;
+  c.width=Math.ceil(cx.measureText(t).width)+24;c.height=size*k*1.7;cx.fillStyle='rgba(10,2,24,.85)';cx.fillRect(0,0,c.width,c.height);cx.fillStyle=col;cx.fillRect(0,0,6,c.height);
+  cx.font=`${size*k}px "Galmuri11","Share Tech Mono",monospace`;cx.fillStyle='#fff';cx.textBaseline='middle';cx.fillText(t,14,c.height/2);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false,transparent:true}));s.scale.set(c.width/k/14,c.height/k/14,1);s.center.set(.5,0);return s}
+function ring(cx,cy,r,col,dash=true,o=.7){const pts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;pts.push(P(cx+Math.cos(a)*r,cy+Math.sin(a)*r,.08))}
+  const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),dash?new THREE.LineDashedMaterial({color:col,dashSize:1.4,gapSize:1,transparent:true,opacity:o}):new THREE.LineBasicMaterial({color:col}));l.computeLineDistances();world.add(l);
+  const d=new THREE.Mesh(new THREE.CircleGeometry(r/10,64),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.035,depthWrite:false}));d.rotation.x=-Math.PI/2;d.position.copy(P(cx,cy,.04));world.add(d);return l}
+function cable(pts,col,o=.7){const v=pts.map(([x,y])=>P(x,y,.12));const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(v),new THREE.LineDashedMaterial({color:col,dashSize:.5,gapSize:.5,transparent:true,opacity:o}));l.computeLineDistances();world.add(l);return l}
+
+/* ── 부지(판) ── */
+{const base=new THREE.Mesh(new THREE.BoxGeometry(76,2.4,111),new THREE.MeshStandardMaterial({color:0x0a0214,metalness:.3,roughness:.8}));base.position.y=-1.2;base.receiveShadow=true;edges(base,0xa02a96);world.add(base);
+ // 판 옆면 눈금
+ for(let i=0;i<=22;i++){const t=new THREE.Mesh(new THREE.BoxGeometry(.08,1.2,.4),neon(GN));t.position.set(-38.05,-.8,-55+i*5);world.add(t);const t2=t.clone();t2.position.x=38.05;world.add(t2)}
+ const gc=document.createElement('canvas');gc.width=760;gc.height=1110;const g=gc.getContext('2d');g.fillStyle='#07010f';g.fillRect(0,0,760,1110);
+ g.strokeStyle='#3a0a35';g.lineWidth=1;for(let x=30;x<744;x+=22){g.beginPath();g.moveTo(x,16);g.lineTo(x,1094);g.stroke()}for(let y=30;y<1094;y+=22){g.beginPath();g.moveTo(16,y);g.lineTo(744,y);g.stroke()}
+ g.strokeStyle='#a02a96';g.lineWidth=2;g.strokeRect(6,6,748,1098);g.strokeStyle='#6a1a62';g.strokeRect(13,13,734,1084);
+ const ft=new THREE.CanvasTexture(gc);ft.anisotropy=8;const fl=new THREE.Mesh(new THREE.PlaneGeometry(76,111),new THREE.MeshStandardMaterial({map:ft,roughness:.9,metalness:.1,emissive:0xffffff,emissiveMap:ft,emissiveIntensity:.6}));
+ fl.rotation.x=-Math.PI/2;fl.position.y=.01;fl.receiveShadow=true;world.add(fl);
+ // 아래 바닥 무한 격자
+ const gh=new THREE.GridHelper(400,100,0x3a0a55,0x1c0530);gh.position.y=-2.5;scene.add(gh);
+}
+/* ── 구조물 (도면 그대로) ── */
+const spinners=[],blinkers=[];
+// 셀렉션실 · 자료함 (벽 세운 방)
+{const wallH=3.2,wm=new THREE.MeshStandardMaterial({color:0x0c2a3a,metalness:.4,roughness:.4,transparent:true,opacity:.55});
+ const W=(x1,y1,x2,y2)=>{const a=P(x1,y1),b=P(x2,y2),len=a.distanceTo(b);const m=new THREE.Mesh(new THREE.BoxGeometry(len+.25,wallH,.25),wm);m.position.copy(a.clone().add(b).multiplyScalar(.5)).setY(wallH/2);m.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x);m.castShadow=true;edges(m,CY);world.add(m)};
+ W(300,40,660,40);W(300,40,300,158);W(660,40,660,158);W(480,40,480,158);W(340,158,480,158);W(520,158,660,158);
+ floorText('셀렉션실 · SELECTION',332,96,CY,12);floorText('자료함 · ARCHIVE',516,96,CY,12);
+ // 책상·서랍
+ for(let i=0;i<3;i++){box(320+i*48,110,36,20,1.1,CY,metal(0x12324a,.2))}
+ for(let i=0;i<4;i++){box(500+i*38,52,30,22,2.4,CY,metal(0x12324a,.2))}
+ const log=box(620,52,34,20,1.6,RD,metal(0x3a0a12,.4));const lg=glow(RD,3);lg.position.copy(P(637,62,2.2));world.add(lg);blinkers.push({o:lg,p:1.4})}
+// 이미지 저장소: 탱크 두 개 + 작업영역 원
+floorText('이미지 저장소 · STORAGE',120,150,CY,12);
+ring(190,275,108,CY);ring(175,400,108,CY);floorText('WORK ZONE',36,262,CY,8);floorText('WORK ZONE',26,402,CY,8);
+[[190,275],[175,400]].forEach(([x,y])=>{const t=new THREE.Mesh(new THREE.CapsuleGeometry(1.5,3.4,8,20),metal(0x2a0a40,.15));t.rotation.z=Math.PI/2;t.position.copy(P(x,y,2.2));t.castShadow=true;edges(t,CY,.35);world.add(t);
+  for(const dx of[-1.6,1.6]){const s=new THREE.Mesh(new THREE.BoxGeometry(.4,1,1.8),metal(0x333355));s.position.copy(P(x+dx*10,y,.5));world.add(s)}
+  const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1.6),neon(CY));pipe.position.copy(P(x,y,3.9));world.add(pipe)});
+[[46,300],[46,360]].forEach(([x,y])=>{const d=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,2.4),metal(0x444466));d.position.copy(P(x,y,1.2));world.add(d);const h=new THREE.Mesh(new THREE.SphereGeometry(.5,12,8),neon(CY));h.position.copy(P(x,y,2.6));world.add(h);const g=glow(CY,2);g.position.copy(h.position);world.add(g);blinkers.push({o:g,p:.9+Math.random()})});
+floorText('저장 09',40,470,GN,11);
+// 문법 엔진: 팬 두 개
+floorText('문법 엔진 · GRAMMAR',150,520,GN,11);
+box(168,534,86,42,2.2,GN,metal(0x2a0830,.2));
+[[190,555],[232,555]].forEach(([x,y])=>{const f=new THREE.Group();f.position.copy(P(x,y,2.35));for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(1.8,.06,.4),neon(GN));b.rotation.y=i*Math.PI/4;f.add(b)}world.add(f);spinners.push(f);
+  const r=new THREE.Mesh(new THREE.TorusGeometry(1.2,.07,6,30),neon(GN));r.rotation.x=Math.PI/2;r.position.copy(P(x,y,2.36));world.add(r)});
+floorText('수집 랙 · INGEST (2차 작업)',96,616,GN,9);
+// 게이트
+{const g1=new THREE.Mesh(new THREE.BoxGeometry(.4,3,.4),neon(GN)),g2=g1.clone();g1.position.copy(P(40,573,1.5));g2.position.copy(P(86,573,1.5));world.add(g1,g2);
+ const arm=new THREE.Mesh(new THREE.BoxGeometry(4.6,.25,.25),new THREE.MeshBasicMaterial({color:0xff3df0}));arm.position.copy(P(63,573,2.6));world.add(arm);spinners.push({gate:arm});
+ floorText('게이트 · GATE',40,598,GN,9);floorText('피드 포인트-1 · FEED',40,616,GN,9)}
+// 수집 포인트
+box(110,660,150,96,.6,GN,metal(0x1a0420));floorText('수집 포인트-1 · INGEST PT',112,648,GN,9);
+[[160,730],[210,730]].forEach(([x,y])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,1.4,16),metal(0x3a0a40,.3));c.position.copy(P(x,y,1.3));edges(c,GN,.5);world.add(c)});
+ring(185,705,115,YL);
+// 지시문 출력 (주유기 모양 타워)
+floorText('지시문 출력 · DIRECTIVE',492,300,YL,11);ring(560,400,120,YL);
+{const t=box(536,316,48,70,5.5,YL,metal(0x2a2008,.25));const scr=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.4),new THREE.MeshBasicMaterial({color:0xffd24a}));scr.position.copy(P(560,315.8,4.2));scr.rotation.y=Math.PI;world.add(scr);blinkers.push({o:scr,p:2.2,scale:false});
+ const n=new THREE.Mesh(new THREE.TorusGeometry(.7,.12,6,20,Math.PI),neon(YL));n.position.copy(P(588,350,2.6));n.rotation.y=Math.PI/2;world.add(n)}
+// 데이터 경로 표시
+floorText('◀  데이터 경로 · DATA WAY',400,200,CY,11);floorText('데이터 경로 · DATA WAY  ▶',120,802,CY,11);
+// 케이블 (점선)
+[[[190,400],[300,400],[300,555],[420,555]],[[420,555],[560,555],[560,400]],[[190,275],[420,275],[420,158]],[[210,555],[210,700],[420,700],[420,800]],[[190,275],[190,160],[420,160]],[[118,520],[118,706],[110,706]],[[300,275],[484,275],[484,92]]].forEach(p=>cable(p,GN,.55));
+cable([[560,400],[668,400],[668,710],[420,710]],YL,.5);
+// 조명탑
+[[118,200,'색인 L1'],[560,210,'색인 L2'],[706,840,'L3 · 내보내기']].forEach(([x,y,t])=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,6),metal(0x555577));p.position.copy(P(x,y,3));p.castShadow=true;world.add(p);
+  const h=new THREE.Mesh(new THREE.BoxGeometry(1.2,.4,.8),neon(YL));h.position.copy(P(x,y,6.1));world.add(h);const g=glow(YL,6);g.position.copy(h.position);world.add(g);
+  const L=new THREE.SpotLight(0xffd24a,60,24,.6,.6);L.position.copy(h.position);L.target.position.copy(P(x,y,0));world.add(L,L.target);floorText(t,x-24,y+26,YL,8)});
+// 나침반
+{const c=new THREE.Mesh(new THREE.ConeGeometry(.9,2.6,4),neon(GN));c.rotation.x=-Math.PI/2;c.position.copy(P(52,66,.5));world.add(c);floorText('N',47,28,GN,14)}
+// 타이틀 블록
+{const b=box(20,16,258,46,.5,GN,metal(0x0a0216));floorText('S.E.T. // LOG STATION',42,32,GN,13);floorText('ARCHIVE WORKFLOW LAYOUT',70,52,CY,8);
+ const rec=glow(RD,3);rec.position.copy(P(252,28,1));world.add(rec);blinkers.push({o:rec,p:1.4})}
+
+/* ── 선로 + 기차 ── */
+function track(d){const pts=d.match(/-?\d+(\.\d+)?/g).map(Number);const v=[];for(let i=0;i<pts.length;i+=2)v.push(P(pts[i],pts[i+1],.3));
+  // 모서리를 둥글게
+  const r=2.2,path=new THREE.CurvePath();let prev=v[0];
+  for(let i=1;i<v.length;i++){const a=v[i-1],b=v[i],c=v[i+1];
+    if(!c){path.add(new THREE.LineCurve3(prev,b));break}
+    const d1=b.clone().sub(a).normalize(),d2=c.clone().sub(b).normalize();const p1=b.clone().addScaledVector(d1,-Math.min(r,a.distanceTo(b)/2)),p2=b.clone().addScaledVector(d2,Math.min(r,b.distanceTo(c)/2));
+    path.add(new THREE.LineCurve3(prev,p1));path.add(new THREE.QuadraticBezierCurve3(p1,b,p2));prev=p2}
+  return path}
+const trains=[];
+function railway(d,col,cars,period,dir){const path=track(d),L=path.getLength(),N=Math.ceil(L/.35);
+  const pts=path.getSpacedPoints(N);const up=new THREE.Vector3(0,1,0);
+  // 노반(자갈)
+  const bed=new THREE.Mesh(new THREE.TubeGeometry(path,N,1.05,4,false),new THREE.MeshStandardMaterial({color:0x1a0c22,roughness:1,flatShading:true}));bed.scale.y=.25;bed.receiveShadow=true;world.add(bed);
+  // 레일 2줄
+  for(const s of[-.45,.45]){const rp=pts.map((p,i)=>{const t=path.getTangentAt(Math.min(1,i/N));const n=new THREE.Vector3().crossVectors(t,up).normalize();return p.clone().addScaledVector(n,s).setY(.42)});
+    const rl=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rp),N,.07,5,false),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.7,metalness:.8,roughness:.2}));world.add(rl)}
+  // 침목
+  const sl=new THREE.InstancedMesh(new THREE.BoxGeometry(1.5,.12,.32),new THREE.MeshStandardMaterial({color:0x2a1438}),Math.floor(L/.9));const m=new THREE.Matrix4(),q=new THREE.Quaternion();
+  for(let i=0;i<sl.count;i++){const u=i/sl.count,p=path.getPointAt(u),t=path.getTangentAt(u);q.setFromUnitVectors(new THREE.Vector3(0,0,1),t);m.compose(p.clone().setY(.33),q,new THREE.Vector3(1,1,1));sl.setMatrixAt(i,m)}world.add(sl);
+  // 기차
+  const g=[];for(let i=0;i<cars;i++){const car=new THREE.Group();const loco=i===0;
+    const bd=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.3,loco?3:2.6),new THREE.MeshStandardMaterial({color:0x12061e,metalness:.7,roughness:.25,emissive:col,emissiveIntensity:.12}));bd.position.y=1.15;bd.castShadow=true;edges(bd,col);car.add(bd);
+    const roof=new THREE.Mesh(new THREE.BoxGeometry(1.3,.25,loco?2.4:2.3),neon(col));roof.position.y=1.9;car.add(roof);
+    const win=new THREE.Mesh(new THREE.BoxGeometry(1.64,.35,loco?1.2:2),new THREE.MeshBasicMaterial({color:0xffffff}));win.position.y=1.35;if(loco)win.position.z=-.5;car.add(win);
+    for(const z of[-.9,.9]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,1.7,12),metal(0x333344));w.rotation.z=Math.PI/2;w.position.set(0,.55,z);car.add(w)}
+    if(loco){const hl=glow(0xffffff,3.5);hl.position.set(0,1.1,1.6);car.add(hl);const beam=new THREE.SpotLight(new THREE.Color(col),80,22,.45,.5);beam.position.set(0,1.2,1.5);const tg=new THREE.Object3D();tg.position.set(0,0,8);car.add(beam,tg);beam.target=tg;
+      const cg=glow(col,6);cg.position.y=2.2;car.add(cg)}
+    world.add(car);g.push(car)}
+  const tr={path,L,cars:g,period,dir,col,u:Math.random(),head:new THREE.Vector3()};trains.push(tr);return tr}
+let flowD='M120 360 L300 360 L300 560 L484 560 L484 200 L560 200 L560 410 L668 410 L668 760 L420 760 L420 980 L760 980';
+let flow2='M120 800 L300 800 L300 1010 L560 1010 L560 700 L668 700 L668 300 L484 300 L484 120';
+// 원본 SVG에 경로가 있으면 그걸 씀
+function readFlow(id,f){const e=document.getElementById(id);return e&&e.getAttribute('d')||f}
+railway(readFlow('planflow',flowD),0xff3df0,5,22,1);
+railway(readFlow('planflow2',flow2),0x36e0ff,4,28,-1);
+// 승강장 표지 (선로 끝)
+[[120,360,GN,'DEPART · 출발'],[760,980,GN,'TERMINAL · 종착'],[120,800,CY,'DEPART · 출발'],[484,120,CY,'TERMINAL · 종착']].forEach(([x,y,c,t])=>{const s=sign(t,c,10);s.position.copy(P(x,y,2.8));world.add(s);
+  const pl=new THREE.Mesh(new THREE.BoxGeometry(3,.5,3),metal(0x1a0a2a));pl.position.copy(P(x,y,.25));edges(pl,c);world.add(pl)});
+
+/* ── 역(노드) — 원본 SVG 노드 위치를 그대로 읽어서 세움 ── */
+let stations=[];const stGroup=new THREE.Group();world.add(stGroup);
+const rowsOf=idx=>[...document.querySelectorAll('.sched tr.cl')].filter(r=>(r.getAttribute('onclick')||'').match(/openDoc\((\d+)\)/)?.[1]==String(idx));
+function buildStations(){stGroup.clear();stations=[];
+  svg.querySelectorAll('.pnode').forEach(n=>{const r=n.querySelector('rect'),t=n.querySelector('text');const idx=+(n.getAttribute('onclick')||'').match(/\d+/)[0];
+    const x=+r.getAttribute('x'),y=+r.getAttribute('y'),w=+r.getAttribute('width'),h=+r.getAttribute('height'),col=r.getAttribute('stroke')||GN,label=t?t.textContent:'';
+    const g=new THREE.Group();g.position.copy(P(x+w/2,y+h/2,0));stGroup.add(g);
+    const base=new THREE.Mesh(new THREE.BoxGeometry(w/10,.5,h/10),metal(0x14051f));base.position.y=.25;base.receiveShadow=true;edges(base,col);g.add(base);
+    const hgt=1.6+((idx*7)%5)*.35;
+    const bd=new THREE.Mesh(new THREE.BoxGeometry(w/10-1.6,hgt,h/10-1.2),new THREE.MeshStandardMaterial({color:0x1a0628,metalness:.6,roughness:.3,emissive:col,emissiveIntensity:.18}));bd.position.y=.5+hgt/2;bd.castShadow=true;edges(bd,col);g.add(bd);
+    const strip=new THREE.Mesh(new THREE.BoxGeometry(w/10-1.55,.18,h/10-1.15),neon(col));strip.position.y=.5+hgt*.55;g.add(strip);
+    const roof=new THREE.Mesh(new THREE.BoxGeometry(w/10-.8,.18,h/10-.6),metal(0x2a0a3a));roof.position.y=.5+hgt+.09;edges(roof,col);g.add(roof);
+    const ant=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.4),neon(col));ant.position.set(w/20-1.2,.5+hgt+.8,0);g.add(ant);const tipg=glow(col,1.6);tipg.position.set(w/20-1.2,.5+hgt+1.5,0);g.add(tipg);
+    const sg=sign(label,col,10);sg.position.y=.5+hgt+.6;g.add(sg);
+    const beam=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,30,10,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));beam.position.y=15;g.add(beam);
+    const st={g,idx,col,bd,strip,tipg,beam,sg,label,hgt,pulse:0,hot:0,hit:[base,bd,roof]};stations.push(st);
+    rowsOf(idx).forEach(row=>{row.addEventListener('mouseenter',()=>setHot(st,true));row.addEventListener('mouseleave',()=>setHot(st,false))})});
+  document.getElementById('t3n').textContent=String(stations.length).padStart(2,'0')}
+let hotSt=null,focus=null;
+function setHot(st,on){if(on){hotSt=st;focus=st}else if(hotSt===st){hotSt=null}
+  document.querySelectorAll('#ghud .it.hot').forEach(e=>e.classList.remove('hot'));if(on){const e=document.querySelector(`#ghud .it[data-i="${st.idx}"]`);if(e)e.classList.add('hot')}
+  document.querySelectorAll('.sched tr.cl.hot3d').forEach(r=>r.classList.remove('hot3d'));if(on)rowsOf(st.idx).forEach(r=>r.classList.add('hot3d'))}
+addEventListener('plan3d',()=>{buildStations();buildHud()});
+/* ── 게임 HUD (데스크톱) ── */
+const CATS=[['rule','RULE','규칙','#ff6a6a'],['sva','SVA','사진분석','#3fd2ff'],['grammer','GRAMMER','문법','#4dff7a'],['dir','DIR','지시문','#ffd24a'],['ops','OPS','기타','#b78bff']];
+const catOf=it=>{const c=((it&&it.category)||'').toLowerCase(),t=((it&&it.title)||'').toLowerCase();if(c==='rule'||t.includes('규칙')||t.includes('기준표'))return'rule';if(c.includes('sva')||t.includes('sva'))return'sva';if(c.includes('gramm')||t.includes('gramm')||t.includes('문법'))return'grammer';if(c.includes('dir')||t.includes('dir')||t.includes('instruction')||t.includes('지시'))return'dir';return'ops'};
+let gh=null,tab='all';const esc2=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function buildHud(){if(!COCK||typeof ITEMS==='undefined')return;
+  if(!gh){gh=document.createElement('div');gh.id='ghud';document.documentElement.appendChild(gh);
+    gh.innerHTML=`<div class="gp ttl"><b>S.E.T. // LOG STATION</b><span>EL-01 · <em id="gN">0</em> STATIONS · 2 LINES</span></div>
+    <div class="gp btns"><button data-t="애니메이션" id="gA">■</button><button data-t="전체화면" id="gF">⊞</button><button data-t="페이지 설명" id="gI">?</button><button class="ex" id="gX">← EXIT</button></div>
+    <div class="gp log"><div class="hd">LOG · 기록<span id="gC"></span></div><div class="tabs" id="gT"></div><div class="list" id="gL"></div></div>
+    <div class="gp stat"><div class="hd">NETWORK</div><div id="gS"></div></div>
+    <div class="gp feed"><div class="hd">ARRIVALS · 도착<span>● LIVE</span></div><div id="gFd"></div></div>
+    <div class="gp hint">드래그 회전 · 휠 확대 · 역이나 기록을 누르면 열람</div>`;
+    gh.querySelector('#gA').onclick=()=>{toggleAnim();gh.querySelector('#gA').textContent=_animPlaying?'■':'▶'};
+    gh.querySelector('#gF').onclick=()=>toggleFullscreen();gh.querySelector('#gI').onclick=()=>toggleInfo();gh.querySelector('#gX').onclick=()=>navigate('set-os.html')}
+  gh.querySelector('#gN').textContent=ITEMS.length;
+  gh.querySelector('#gT').innerHTML=`<button data-k="all" style="color:#f3dcff">ALL</button>`+CATS.map(([k,e,,c])=>`<button data-k="${k}" style="color:${c}">${e}</button>`).join('');
+  gh.querySelectorAll('#gT button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;drawList()});
+  gh.querySelector('#gS').innerHTML=CATS.map(([k,e,ko,c])=>{const n=ITEMS.filter(it=>catOf(it)===k).length;return `<div class="sr" style="--c:${c}"><span>${e}</span><div class="b"><i style="width:${ITEMS.length?n/ITEMS.length*100:0}%"></i></div><span class="v">${String(n).padStart(2,'0')}</span></div>`}).join('');
+  drawList()}
+function drawList(){const L=gh.querySelector('#gL');gh.querySelectorAll('#gT button').forEach(b=>b.classList.toggle('on',b.dataset.k===tab));
+  const rows=ITEMS.map((it,i)=>({it,i,k:catOf(it)})).filter(r=>tab==='all'||r.k===tab);gh.querySelector('#gC').textContent=rows.length;
+  L.innerHTML=rows.map(({it,i,k})=>{const c=CATS.find(x=>x[0]===k)[3];return `<div class="it" data-i="${i}" style="--c:${c}"><i></i><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc2(it.title||'무제')}</span><span class="g">${/v2/i.test(it.title||'')?'2차':'1차'}</span></div>`}).join('');
+  L.querySelectorAll('.it').forEach(e=>{const st=()=>stations.find(s=>s.idx===+e.dataset.i);e.onmouseenter=()=>{const s=st();if(s)setHot(s,true)};e.onmouseleave=()=>{const s=st();if(s)setHot(s,false)};e.onclick=()=>openDoc(+e.dataset.i)})}
+function feed(st,line){if(!gh)return;const F=gh.querySelector('#gFd');const d=document.createElement('div');d.className='fl';
+  d.innerHTML=`<span style="color:${line.c}">${line.n}</span> → <span style="color:${st.col}">${esc2((ITEMS[st.idx]||{}).title||st.label)}</span>`;F.prepend(d);while(F.children.length>6)F.lastChild.remove();
+  const e=gh.querySelector(`#ghud .it[data-i="${st.idx}"]`);if(e){e.classList.remove('pass');void e.offsetWidth;e.classList.add('pass')}}
+if(window.__planReady){buildStations();buildHud()}
+
+/* ── 카메라 조작 ── */
+const C={yaw:COCK?-.22:-.32,pitch:COCK?.82:.95,dist:138,ty:0,tx:0,tz:6,auto:true,lastUser:0};
+const cv=renderer.domElement;let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:C.yaw,pitch:C.pitch,moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;C.yaw=drag.yaw-dx*.006;C.pitch=THREE.MathUtils.clamp(drag.pitch+dy*.005,.35,1.45);C.lastUser=performance.now()}else hover(e)});
+cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved){const s=pick(e);if(s)openDoc(s.idx)}drag=null});
+cv.addEventListener('pointerleave',()=>{if(hotSt&&!hotSt.fromRow)setHot(hotSt,false);tip.style.display='none'});
+cv.addEventListener('wheel',e=>{e.preventDefault();C.dist=THREE.MathUtils.clamp(C.dist*(1+e.deltaY*.001),35,170);C.lastUser=performance.now()},{passive:false});
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function pick(e){const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);
+  const hits=ray.intersectObjects(stations.flatMap(s=>s.hit),false);if(!hits.length)return null;return stations.find(s=>s.hit.includes(hits[0].object))}
+function hover(e){const s=pick(e);if(s!==hotSt){if(hotSt)setHot(hotSt,false);if(s)setHot(s,true)}cv.style.cursor=s?'pointer':''}
+function resize(){const w=COCK?innerWidth:wrap.clientWidth,h=COCK?innerHeight:Math.round(Math.min(w*1.05,innerHeight*1.25));renderer.setSize(w,h,false);cv.style.height=h+'px';camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(wrap);resize();
+
+/* ── 루프 ── */
+const clock=new THREE.Clock();let T=0,intro=0;const tmp=new THREE.Vector3(),look=new THREE.Vector3(0,0,6);
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta());const playing=typeof _animPlaying==='undefined'||_animPlaying;if(playing)T+=dt;
+  intro=Math.min(1,intro+Math.max(dt,1/60)/2.6);const ei=1-Math.pow(1-intro,3);
+  // 기차
+  trains.forEach(tr=>{if(playing)tr.u=(tr.u+dt/tr.period)%1;tr.cars.forEach((car,i)=>{let u=tr.dir>0?tr.u-i*3.1/tr.L:1-tr.u+i*3.1/tr.L;u=((u%1)+1)%1;
+      const p=tr.path.getPointAt(u),t=tr.path.getTangentAt(u).multiplyScalar(tr.dir);car.position.copy(p).setY(.3);car.lookAt(tmp.copy(car.position).add(t));car.position.y+=Math.sin(T*18+i)*.02;if(i===0)tr.head.copy(car.position)})});
+  // 역: 기차가 지나가면 불이 들어옴
+  stations.forEach(s=>{trains.forEach(tr=>{if(tr.head.distanceTo(s.g.position)<7){if(s.pulse<.2)feed(s,tr.dir>0?{n:'M-LINE',c:'#ff3df0'}:{n:'C-LINE',c:'#36e0ff'});s.pulse=1}});s.pulse=Math.max(0,s.pulse-dt*.8);s.hot+=((s===hotSt?1:0)-s.hot)*.15;
+    const k=Math.max(s.pulse,s.hot);s.bd.material.emissiveIntensity=.18+k*.9;s.strip.scale.y=1+k*2;s.tipg.scale.setScalar(1.6+k*3+Math.sin(T*4+s.idx)*.3);
+    s.beam.material.opacity=s.hot*.35;s.g.position.y=s.hot*.8;s.sg.material.opacity=.55+k*.45});
+  spinners.forEach(f=>{if(!playing)return;if(f.gate){f.gate.rotation.z=Math.max(0,Math.sin(T*.6))*1.2;f.gate.position.x=P(40,0).x+2.3*Math.cos(f.gate.rotation.z);f.gate.position.y=2.6+2.3*Math.sin(f.gate.rotation.z)}else f.rotation.y+=dt*6});
+  blinkers.forEach(b=>{const on=Math.floor(T*2/b.p)%2===0;if(b.o.material)b.o.material.opacity=on?1:.15});
+  // 카메라: 혼자 둘 땐 천천히 돌고, 표에서 고른 역을 바라봄
+  if(performance.now()-C.lastUser>6000&&!drag)C.yaw+=dt*(COCK?.03:.04)*Math.sin(T*.05+1)*(playing?1:0);
+  const tgt=hotSt?hotSt.g.position:new THREE.Vector3(COCK?-3:0,0,COCK?6:4);look.lerp(tgt,.05);
+  const fit=COCK?Math.max(.95,1.45/camera.aspect):1;const dist=THREE.MathUtils.lerp(260,hotSt?Math.min(C.dist,80):C.dist*fit,ei),pitch=THREE.MathUtils.lerp(1.4,C.pitch,ei);
+  camera.position.set(look.x+Math.sin(C.yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,look.z+Math.cos(C.yaw)*Math.cos(pitch)*dist);camera.lookAt(look);
+  renderer.render(scene,camera);
+  // 툴팁
+  if(hotSt){const v=hotSt.g.position.clone().setY(hotSt.hgt+4).project(camera);tip.style.display='block';tip.style.setProperty('--c',hotSt.col);
+    tip.innerHTML=`<small>MOD-${String(hotSt.idx+1).padStart(2,'0')} · 클릭해서 열람</small>${hotSt.label}`;tip.style.left=(v.x*.5+.5)*cv.clientWidth+'px';tip.style.top=(-v.y*.5+.5)*cv.clientHeight+'px'}else tip.style.display='none';
+})();
+</script>
 </body>
 </html>
