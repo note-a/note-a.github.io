@@ -449,13 +449,13 @@ const FEEDS=[
   {id:'CAM-03',name:'MEASURE',        sub:'QUERY THE GRAMMAR',      url:'measure.html',       img:'DSCF6077'},
   {id:'CAM-04',name:'LOG',            sub:'PROCESS RECORD',         url:'page-log.html',      img:'DSCF6080'},
   {id:'CAM-05',name:'REFERENCE',      sub:'SOURCE ARCHIVE',         url:'reference.html',     img:'DSCF6083'},
-  {id:'CAM-00',name:'SELF',           sub:'LIVE · YOU ARE HERE',    self:true},
+  {id:'CAM-00',name:'SELF',           sub:'OBSERVER FILE · 관측자 기록', self:true, act:'self'},
   {id:'CAM-06',name:'PILOT',          sub:'PILOT.EXP',              url:'pilot.html',         img:'DSCF6086'},
   {id:'CAM-07',name:'ARCHIVE.3D',     sub:'SPATIAL INDEX',          url:'portfolio-3d.html',  img:'DSCF6073'},
   {id:'CAM-08',name:'ARCHIVE.3D/2',   sub:'SPATIAL INDEX v2',       url:'portfolio-3d2.html', img:'DSCF6079'},
-  {id:'CAM-09',name:'CORRIDOR B',     sub:'PASSIVE FEED',           img:'DSCF6085', passive:true},
+  {id:'CAM-09',name:'REJECTED',       sub:'DROP ARCHIVE · 기각 5,659',  img:'DSCF6085', passive:true, act:'rej'},
   {id:'CAM-10',name:'ABOUT',          sub:'작업 설명 · STATEMENT',    act:'case',               img:'DSCF6087'},
-  {id:'CAM-11',name:'SIGNAL LOST',    sub:'NO CARRIER',             lost:true}
+  {id:'CAM-11',name:'SIGNAL LOST',    sub:'NO CARRIER · 허탕',          lost:true, act:'lost'}
 ];
 
 /* ══ ROOM ══ */
@@ -685,10 +685,12 @@ function drawOverlay(m,t,blink){
     if(f.self){
       ctx.fillStyle=A+'1)';ctx.font=big;ctx.fillText('SUBJECT: YOU',W/2,by+92);
       ctx.fillStyle=G+'.95)';ctx.font=mid;ctx.fillText('MATCH 0.48 · OBSERVER',W/2,by+142);
-      ctx.fillStyle=G+'.75)';ctx.fillText('THE MEASURER IS MEASURED',W/2,by+180);
+      ctx.fillStyle=G+'.75)';ctx.fillText('THE MEASURER IS MEASURED',W/2,by+172);
+      ctx.font=VT(38);ctx.fillStyle=blink?'rgba(230,255,236,1)':G+'.85)';ctx.fillText(isTouch?'▶ TAP AGAIN':'▶ OPEN FILE',W/2,by+214);
     }else if(f.lost||f.passive){
-      ctx.fillStyle=A+'1)';ctx.font=big;ctx.fillText(f.lost?'UNREACHABLE':'READ-ONLY',W/2,by+100);
-      ctx.fillStyle=G+'.9)';ctx.font=mid;ctx.fillText(f.lost?'timeout · no carrier':'write access denied',W/2,by+160);
+      ctx.fillStyle=A+'1)';ctx.font=big;ctx.fillText(f.lost?'UNREACHABLE':'REJECTED',W/2,by+96);
+      ctx.fillStyle=G+'.9)';ctx.font=mid;ctx.fillText(f.lost?'timeout · no carrier':'5,659 frames rejected',W/2,by+150);
+      ctx.font=VT(38);ctx.fillStyle=blink?'rgba(230,255,236,1)':G+'.85)';ctx.fillText(isTouch?'▶ TAP AGAIN':(f.lost?'▶ LISTEN':'▶ VIEW ARCHIVE'),W/2,by+196);
     }else{
       ctx.fillStyle=(p<1?G+'.85)':A+'1)');ctx.font=big;ctx.fillText(p<1?'DECRYPTING':'ACCESS GRANTED',W/2,by+86);
       const pw=bw-60;ctx.strokeStyle=G+'.8)';ctx.lineWidth=2;ctx.strokeRect(bx+30,by+124,pw,14);
@@ -1522,6 +1524,7 @@ function panelActivate(p,u){
 function activate(m){
   const f=m.f;
   if(f.act==='case'){openCase();return;}
+  if(f.act==='self'||f.act==='rej'||f.act==='lost'){m.hack=1;fin.uniforms.uShock.value=1;log(f.act==='self'?'opening observer file: YOU':f.act==='rej'?'mounting drop archive':'listening for lost signals','ok');({self:ROOMS.openSelf,rej:ROOMS.openRej,lost:ROOMS.openLost})[f.act]();return;}
   if(!f.url){m.hack=1;fin.uniforms.uShock.value=1;log(f.self?'cannot breach yourself.':'feed is read-only.','wr');return;}
   setHover(m);m.hack=1;fin.uniforms.uShock.value=1;
   log(`BREACH ${f.id} → ${f.url}`,'ok');
@@ -1735,6 +1738,150 @@ loop();
     setTimeout(()=>el.style.opacity='0',40+Math.random()*90);
     setTimeout(pop,700+Math.random()*3800);}
   setTimeout(pop,1200);
+})();
+</script>
+<!-- ══ CAM-00 SELF · CAM-09 REJECTED · CAM-11 SIGNAL LOST — 모니터 안으로 들어간 화면 ══ -->
+<style>
+.rm{position:fixed;inset:0;z-index:820;background:#000;opacity:0;pointer-events:none;transition:opacity .2s;font-family:var(--mono);color:#d8ffe2;overflow:hidden;cursor:crosshair}
+.rm.show{opacity:1;pointer-events:auto}
+.rm canvas.full,.rm img.full{position:absolute;inset:0;width:100%;height:100%}
+.rm .crt{position:absolute;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75) 100%)}
+.rm .nz{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;opacity:0}
+.rm .c{position:absolute;z-index:7;font-size:12px;letter-spacing:2px;color:rgba(216,255,226,.8);text-shadow:0 0 6px rgba(0,218,64,.5);pointer-events:none}
+.rm .tl{left:22px;top:18px}.rm .tr{right:22px;top:18px;text-align:right}.rm .bl{left:22px;bottom:18px}.rm .br{right:22px;bottom:18px;text-align:right}
+.rm .rec::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px;animation:rb 1s steps(1) infinite}
+@keyframes rb{50%{opacity:0}}
+.rm .x{pointer-events:auto;cursor:pointer}
+.rm .sub{position:absolute;z-index:7;left:50%;bottom:9%;transform:translateX(-50%);max-width:min(820px,86vw);text-align:center;font:500 clamp(14px,1.6vw,19px)/1.7 'Pretendard','Apple SD Gothic Neo',sans-serif;color:#fff;background:rgba(0,0,0,.62);padding:6px 14px;word-break:keep-all;pointer-events:none}
+.rm .sub:empty{display:none}
+.rm .stamp{position:absolute;z-index:7;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-9deg);border:4px solid var(--red);color:var(--red);font:900 clamp(30px,6vw,76px)/1 var(--mono);letter-spacing:8px;padding:6px 20px;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.rm .stamp.on{opacity:.9;animation:stp .3s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stp{from{transform:translate(-50%,-50%) rotate(-9deg) scale(2.4);opacity:0}}
+#rm-rej img.full{object-fit:cover;filter:grayscale(.7) contrast(1.2) brightness(.8);transition:opacity .15s}
+#rm-rej .half{position:absolute;top:0;bottom:0;width:50%;z-index:4}
+#rm-lost .word{position:absolute;z-index:7;left:50%;top:44%;transform:translate(-50%,-50%);font:800 clamp(34px,8vw,110px)/1 var(--mono);letter-spacing:4px;color:#fff;text-shadow:3px 0 rgba(255,59,48,.8),-3px 0 rgba(0,218,255,.7);white-space:nowrap;pointer-events:none}
+#rm-lost .nc{position:absolute;z-index:7;left:50%;top:60%;transform:translateX(-50%);font-size:13px;letter-spacing:6px;color:var(--red);pointer-events:none}
+#rm-lost .imgs{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:repeat(3,1fr);opacity:0;transition:opacity .4s}
+#rm-lost .imgs.on{opacity:1}#rm-lost .imgs img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) brightness(.7)}
+#rm-lost form{position:absolute;z-index:8;left:22px;right:22px;bottom:54px;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--g)}
+#rm-lost input{flex:1;background:transparent;border:0;border-bottom:1px solid rgba(0,218,64,.35);color:var(--g);font:16px var(--mono);padding:6px 2px;outline:none}
+#rm-lost .go{pointer-events:auto;cursor:pointer;color:var(--amb)}
+@media (max-width:760px){.rm .c{font-size:10px;letter-spacing:1px}.rm .tl,.rm .bl{left:12px}.rm .tr,.rm .br{right:12px}#rm-lost .imgs{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}}
+</style>
+<div class="rm" id="rm-self"><canvas class="full" id="sf-c"></canvas>
+  <div class="c tl rec">CAM-00 · SELF</div><div class="c tr" id="sf-ts"></div>
+  <div class="c bl" id="sf-st"></div><div class="c br x" data-x>[ESC] EXIT</div>
+  <div class="stamp" id="sf-v" style="border-color:var(--amb);color:var(--amb)"></div><div class="sub" id="sf-sub"></div>
+  <div class="crt"></div><canvas class="nz"></canvas></div>
+<div class="rm" id="rm-rej"><img class="full" id="rj-i" alt=""><div class="half" style="left:0" id="rj-p"></div><div class="half" style="right:0" id="rj-n"></div>
+  <div class="c tl rec" id="rj-id">CAM-09 · PLAYBACK</div><div class="c tr" id="rj-c"></div>
+  <div class="c bl" id="rj-dir"></div><div class="c br x" data-x>[ESC] EXIT</div>
+  <div class="stamp" id="rj-s">REJECTED</div><div class="sub" id="rj-r"></div>
+  <div class="crt"></div><canvas class="nz"></canvas></div>
+<div class="rm" id="rm-lost"><canvas class="full" id="ls-c"></canvas><div class="imgs" id="ls-im"></div>
+  <div class="c tl rec">CAM-11 · SIGNAL LOST</div><div class="c tr" id="ls-ts"></div>
+  <div class="c tl" id="ls-p" style="top:42px;font-size:11px;line-height:1.7;opacity:.75"></div><div class="c br x" data-x>[ESC] EXIT</div>
+  <div class="word" id="ls-w"></div><div class="nc" id="ls-nc">NO CARRIER</div>
+  <form id="ls-f" autocomplete="off"><span>&gt;</span><input id="ls-i" maxlength="30" placeholder="신호를 보내 보세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"><span class="go" id="ls-go" hidden>MEASURE ▶</span></form>
+  <div class="crt"></div><canvas class="nz"></canvas></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fm=s=>{s=Math.floor(s);return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const now=()=>{const d=new Date();return d.toLocaleDateString('sv')+' '+d.toTimeString().slice(0,8)};
+let PH=null;const phWait=[];
+function photos(cb){if(PH)return cb(PH);phWait.push(cb);if(phWait.length>1)return;
+  const url=location.protocol==='file:'?'https://note-a.github.io/admin-contents.json':'./admin-contents.json?t='+Date.now();
+  fetch(url).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{const fl=[];
+    (function w(n){if(Array.isArray(n)){n.forEach(w);return}if(!n||typeof n!=='object')return;if(n.filename&&!n.type){fl.push(n);return}Object.values(n).forEach(v=>{if(v&&typeof v==='object')w(v)})})(d&&d.project&&d.project.photos);
+    PH=fl;phWait.splice(0).forEach(f=>f(PH))})}
+function hist(){try{return JSON.parse(localStorage.getItem('measure_search_hist')||'[]')}catch(e){return[]}}
+// 화면 전환 노이즈
+function static_(rm,ms=380){const c=rm.querySelector('.nz'),x=c.getContext('2d');c.width=240;c.height=150;const t0=performance.now();
+  (function f(){const k=(performance.now()-t0)/ms;if(k>1){c.style.opacity=0;return}const im=x.createImageData(240,150);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);c.style.opacity=1-k*k;requestAnimationFrame(f)})()}
+let cur=null;
+function open(id){if(cur)close(true);cur=id;const r=$(id);r.classList.add('show');INTRO[id](r)}
+function tag(r,t,c){const e=document.createElement('div');e.className='c';e.style.cssText=`left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(14px,2vw,22px);letter-spacing:6px;z-index:9;color:${c||'#fff'}`;e.textContent=t;r.appendChild(e);return e}
+const INTRO={
+  // SELF — 커서 자리에서 조리개가 열리고 초점이 맞는다
+  'rm-self':r=>{const x=(S.px*100).toFixed(1)+'%',y=(S.py*100).toFixed(1)+'%';
+    r.animate([{clipPath:`circle(0% at ${x} ${y})`,filter:'blur(14px) brightness(2)'},{clipPath:`circle(9% at ${x} ${y})`,filter:'blur(10px) brightness(1.6)',offset:.35},{clipPath:`circle(9% at ${x} ${y})`,filter:'blur(6px)',offset:.55},{clipPath:`circle(150% at ${x} ${y})`,filter:'blur(0) brightness(1)'}],{duration:1400,easing:'cubic-bezier(.7,0,.2,1)'});
+    const t=tag(r,'FOCUSING ON SUBJECT','#ffbf3a');t.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:1500}).finished.then(()=>t.remove())},
+  // REJECTED — 브라운관이 켜지듯 가로줄 하나에서 펼쳐지고, 테이프가 감긴다
+  'rm-rej':r=>{r.animate([{clipPath:'inset(50% 50% 50% 50%)',filter:'brightness(6)'},{clipPath:'inset(49.6% 0 49.6% 0)',filter:'brightness(6)',offset:.3},{clipPath:'inset(0 0 0 0)',filter:'brightness(2)',offset:.6},{clipPath:'inset(0 0 0 0)',filter:'brightness(1)'}],{duration:900,easing:'ease-out'});
+    const im=$('rj-i');im.animate([{transform:'translateY(-100%) skewX(6deg)'},{transform:'translateY(40%) skewX(-4deg)',offset:.3},{transform:'translateY(-15%) skewX(2deg)',offset:.6},{transform:'translateY(4%)',offset:.85},{transform:'none'}],{duration:1600,delay:600,easing:'steps(14)'});
+    const t=tag(r,'◀◀ REWIND  ▸  ▶ PLAY');t.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.8},{opacity:0}],{duration:1300,delay:400}).finished.then(()=>t.remove())},
+  // SIGNAL LOST — 채널을 찾느라 화면이 위아래로 흘러내리고 색이 갈라진다
+  'rm-lost':r=>{static_(r,1400);r.animate([{transform:'translateY(-30%)',filter:'hue-rotate(90deg) saturate(4)'},{transform:'translateY(20%)',offset:.15},{transform:'translateY(-60%)',offset:.3},{transform:'translateY(8%) scaleY(1.3)',offset:.5},{transform:'translateY(-4%)',filter:'hue-rotate(0)',offset:.7},{transform:'none',filter:'none'}],{duration:1500,easing:'steps(9)'});
+    const t=tag(r,'SEARCHING CH 11 …','var(--red)');let n=0;const iv=setInterval(()=>{t.textContent=`SEARCHING CH ${String(Math.random()*99|0).padStart(2,'0')} …`;if(++n>12){clearInterval(iv);t.remove()}},110)}
+};
+function close(q){if(!cur)return;const r=$(cur);r.classList.remove('show');if(cur==='rm-rej')rj.stop();if(cur==='rm-lost')clearTimeout(ls.tm);cur=null}
+document.querySelectorAll('.rm [data-x]').forEach(e=>e.addEventListener('click',ev=>{ev.stopPropagation();close()}));
+addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')close();if(cur==='rm-rej'&&e.key==='ArrowLeft')rj.go(-1,1);if(cur==='rm-rej'&&e.key==='ArrowRight')rj.go(1,1)});
+
+/* ── SELF: 모니터 안의 피사체는 당신 ── */
+const S={t0:Date.now(),dist:0,clicks:0,lx:null,ly:null,px:.5,py:.5,pts:[],idleMax:0,last:Date.now()};
+let visits=1;try{visits=+(localStorage.getItem('setos_visits')||0)+1;localStorage.setItem('setos_visits',visits)}catch(e){}
+addEventListener('pointermove',e=>{const n=Date.now();S.idleMax=Math.max(S.idleMax,n-S.last);S.last=n;
+  if(S.lx!=null)S.dist+=Math.hypot(e.clientX-S.lx,e.clientY-S.ly);S.lx=e.clientX;S.ly=e.clientY;S.px=e.clientX/innerWidth;S.py=e.clientY/innerHeight;
+  if(S.pts.length<5000)S.pts.push([S.px,S.py])},{passive:true});
+addEventListener('pointerdown',e=>{S.clicks++;S.last=Date.now();S.px=e.clientX/innerWidth;S.py=e.clientY/innerHeight},{passive:true});
+let sfRAF=0,sfOpen=0,sfLine=-1;
+function verdict(){const sec=(Date.now()-S.t0)/1000,n=S.pts.length||1,qx=S.pts.reduce((a,p)=>a+p[0],0)/n,qy=S.pts.reduce((a,p)=>a+p[1],0)/n,
+  sp=Math.sqrt(S.pts.reduce((a,p)=>a+(p[0]-qx)**2+(p[1]-qy)**2,0)/n);
+  const cat=sp>.28?'공간-구조 — 화면 전체를 훑는다. 하나에 머물지 않는다.':S.clicks>8?'사물-클로즈업 — 누르고 들여다본다.':sec>90&&S.dist<20000?'인물-배경 — 오래 있지만 거의 움직이지 않는다.':'인물-전면 — 정면으로 들어와 정면으로 본다.';
+  return {v:sec>300?'CORE':sec>120?'SUPPORT':sec>40?'HOLD':'DROP',cat}}
+function selfFrame(){if(cur!=='rm-self')return;const c=$('sf-c'),d=Math.min(devicePixelRatio,2),W=c.width=innerWidth*d,H=c.height=innerHeight*d,x=c.getContext('2d'),t=performance.now()/1000;
+  x.fillStyle='#020a04';x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='lighter';const R=26*d;S.pts.forEach(([a,b])=>{const g=x.createRadialGradient(a*W,b*H,0,a*W,b*H,R);g.addColorStop(0,'rgba(255,170,40,.07)');g.addColorStop(1,'rgba(255,170,40,0)');x.fillStyle=g;x.fillRect(a*W-R,b*H-R,R*2,R*2)});
+  x.globalCompositeOperation='source-over';x.strokeStyle='rgba(0,218,64,.35)';x.lineWidth=d;x.beginPath();S.pts.forEach(([a,b],i)=>i?x.lineTo(a*W,b*H):x.moveTo(a*W,b*H));x.stroke();
+  const X=S.px*W,Y=S.py*H;x.strokeStyle='rgba(0,218,64,.25)';x.beginPath();x.moveTo(0,Y);x.lineTo(W,Y);x.moveTo(X,0);x.lineTo(X,H);x.stroke();
+  const B=(46+Math.sin(t*4)*5)*d,L=14*d;x.strokeStyle='#ffbf3a';x.lineWidth=2*d;
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([u,v])=>{x.beginPath();x.moveTo(X+u*B,Y+v*(B-L));x.lineTo(X+u*B,Y+v*B);x.lineTo(X+u*(B-L),Y+v*B);x.stroke()});
+  const fl=X>W*.62;x.textAlign=fl?'right':'left';const lx=fl?X-B-8*d:X+B+8*d;x.fillStyle='#ffbf3a';x.font=`700 ${12*d}px JetBrains Mono,monospace`;x.fillText('SUBJECT · YOU',lx,Y-B+10*d);
+  x.fillStyle='rgba(255,191,58,.7)';x.font=`${11*d}px JetBrains Mono,monospace`;x.fillText(`${(S.px*100|0)} , ${(S.py*100|0)}`,lx,Y-B+26*d);x.textAlign='left';
+  const sec=(Date.now()-S.t0)/1000,m=S.dist/3780;$('sf-ts').textContent=now();
+  $('sf-st').innerHTML=`체류 ${fm(sec)} · ${visits}회째<br>이동 ${m<1?(m*100).toFixed(1)+'cm':m.toFixed(2)+'m'} · 클릭 ${S.clicks}`;
+  // 자막: 몇 초마다 한 줄씩
+  const k=Math.floor((performance.now()-sfOpen)/3200);if(k!==sfLine){sfLine=k;const h=hist(),miss=h.filter(z=>!z.hits).map(z=>z.q),vd=verdict();
+    const L=['이 화면의 피사체는 당신이다.',`당신은 ${fm(sec)} 동안 여기 있었다.`,h.length?`당신이 찾은 말: ${h.slice(0,4).map(z=>z.q).join(', ')}`:'당신은 아직 아무것도 찾지 않았다.',miss.length?`찾지 못한 말: ${miss.slice(0,3).join(', ')}`:'',`분류 — ${vd.cat}`,'당신이 측정하는 동안 당신도 측정되었다.'].filter(Boolean);
+    $('sf-sub').textContent=L[k%L.length];if(k===L.length-2||(k>L.length&&k%L.length===L.length-2)){const s=$('sf-v');s.textContent=vd.v;s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}}
+  sfRAF=requestAnimationFrame(selfFrame)}
+function openSelf(){open('rm-self');sfOpen=performance.now();sfLine=-1;$('sf-v').classList.remove('on');cancelAnimationFrame(sfRAF);selfFrame()}
+
+/* ── REJECTED: CCTV 재생 ── */
+const rj={list:[],i:0,tm:0,stop(){clearInterval(this.tm)},start(){this.stop();this.tm=setInterval(()=>this.go(1),3200)},
+  go(dl,user){if(!this.list.length)return;this.i=(this.i+dl+this.list.length)%this.list.length;const p=this.list[this.i],im=$('rj-i');
+    im.style.opacity=0;setTimeout(()=>{im.src=p.filename;im.style.opacity=1},120);static_($('rm-rej'),180);
+    $('rj-id').textContent=`CAM-09 · ${p.id||'—'}`;$('rj-dir').textContent=p.dir?'DIR '+p.dir:'DIR —';$('rj-c').textContent=`${now()}\n${String(this.i+1).padStart(4,'0')} / ${this.list.length.toLocaleString()} REJECTED`;
+    $('rj-r').textContent=String(p.reason||'사유 없음').replace(/`/g,'').split(/\n-+\n/)[0];
+    const s=$('rj-s');s.classList.remove('on');setTimeout(()=>{void s.offsetWidth;s.classList.add('on')},500);if(user)this.start()}};
+$('rj-c').style.whiteSpace='pre';
+$('rj-p').onclick=()=>rj.go(-1,1);$('rj-n').onclick=()=>rj.go(1,1);
+function openRej(){open('rm-rej');$('rj-r').textContent='불러오는 중…';photos(ph=>{
+  if(!rj.list.length){rj.list=ph.filter(p=>p.verdict==='drop');for(let i=rj.list.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[rj.list[i],rj.list[j]]=[rj.list[j],rj.list[i]]}}
+  if(!rj.list.length){$('rj-r').textContent='NO SIGNAL';return}rj.go(0);rj.start()})}
+
+/* ── SIGNAL LOST: 잡음 속의 말 ── */
+const ls={tm:0,k:0,words:[],raf:0};
+function lostWords(){let mine=[];try{mine=JSON.parse(localStorage.getItem('setos_lost')||'[]')}catch(e){}
+  return [...new Set([...mine,...hist().filter(x=>!x.hits).map(x=>x.q),'stand at the edge','기억','someone','rain','home','왜 찍었는지'])].slice(0,40)}
+function noise(){if(cur!=='rm-lost')return;const c=$('ls-c'),x=c.getContext('2d');c.width=320;c.height=200;const im=x.createImageData(320,200),t=performance.now()/1000;
+  for(let y=0;y<200;y++){const band=Math.sin(y*.08+t*3)*.5+.5;for(let i=0;i<320;i++){const o=(y*320+i)*4,v=Math.random()*90*(.4+band*.6);im.data[o]=v*.6;im.data[o+1]=v;im.data[o+2]=v*.7;im.data[o+3]=255}}
+  x.putImageData(im,0,0);$('ls-ts').textContent=now();ls.raf=requestAnimationFrame(noise)}
+function ping(t){const p=$('ls-p');p.innerHTML=(t+'<br>'+p.innerHTML).split('<br>').slice(0,5).join('<br>')}
+function show(w,dead=true){const e=$('ls-w');e.textContent=w;e.animate([{opacity:0,filter:'blur(8px)',letterSpacing:'30px'},{opacity:1,filter:'blur(0)',letterSpacing:'4px',offset:.25},{opacity:1,offset:.7},{opacity:0,filter:'blur(6px)'}],{duration:2600,fill:'forwards'});
+  $('ls-nc').textContent=dead?'NO CARRIER':'CARRIER FOUND';$('ls-nc').style.color=dead?'var(--red)':'var(--g)'}
+function cycle(){if(cur!=='rm-lost')return;const w=ls.words[ls.k++%ls.words.length];show(w);ping(`PING ${esc(w)} … timeout`);ls.tm=setTimeout(cycle,2900)}
+function openLost(){open('rm-lost');ls.words=lostWords();ls.k=0;$('ls-im').classList.remove('on');$('ls-go').hidden=true;cancelAnimationFrame(ls.raf);noise();clearTimeout(ls.tm);ls.tm=setTimeout(cycle,1700);
+  if(!matchMedia('(hover:none)').matches)setTimeout(()=>$('ls-i').focus(),300);photos(()=>{})}
+$('ls-f').addEventListener('submit',e=>{e.preventDefault();const q=$('ls-i').value.trim();if(!q)return;$('ls-i').value='';clearTimeout(ls.tm);
+  photos(ph=>{const ql=q.toLowerCase(),hits=ph.filter(p=>p.verdict!=='drop'&&[p.dir,p.id,p.reason].some(v=>(v||'').toLowerCase().includes(ql)));
+    if(!hits.length){show(q);ping(`<span style="color:var(--red)">${esc(q)} · 0 frames</span>`);try{const m=JSON.parse(localStorage.getItem('setos_lost')||'[]');m.unshift(q);localStorage.setItem('setos_lost',JSON.stringify([...new Set(m)].slice(0,30)))}catch(e){}ls.words.unshift(q);ls.tm=setTimeout(cycle,3000);return}
+    const im=$('ls-im');im.innerHTML=hits.slice(0,3).map(p=>`<img src="${esc(p.filename)}" alt="">`).join('');im.classList.add('on');static_($('rm-lost'),500);show(q,false);
+    ping(`<span style="color:var(--amb)">${esc(q)} · ${hits.length} frames</span>`);const g=$('ls-go');g.hidden=false;g.onclick=()=>window.open('measure.html?q='+encodeURIComponent(q),'_blank');
+    ls.tm=setTimeout(()=>{im.classList.remove('on');g.hidden=true;cycle()},9000)})});
+window.ROOMS={openSelf,openRej,openLost};
 })();
 </script>
 </body>
