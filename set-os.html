@@ -1761,6 +1761,7 @@ loop();
 #rm-rej .half{position:absolute;top:0;bottom:0;width:50%;z-index:4}
 #rm-lost .word{position:absolute;z-index:7;left:50%;top:44%;transform:translate(-50%,-50%);font:800 clamp(34px,8vw,110px)/1 var(--mono);letter-spacing:4px;color:#fff;text-shadow:3px 0 rgba(255,59,48,.8),-3px 0 rgba(0,218,255,.7);white-space:nowrap;pointer-events:none}
 #rm-lost .nc{position:absolute;z-index:7;left:50%;top:60%;transform:translateX(-50%);font-size:13px;letter-spacing:6px;color:var(--red);pointer-events:none}
+#rm-lost #ls-wi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;mix-blend-mode:screen;filter:grayscale(1) contrast(1.3) brightness(.9);pointer-events:none}
 #rm-lost .imgs{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:repeat(3,1fr);opacity:0;transition:opacity .4s}
 #rm-lost .imgs.on{opacity:1}#rm-lost .imgs img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) brightness(.7)}
 #rm-lost form{position:absolute;z-index:8;left:22px;right:22px;bottom:54px;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--g)}
@@ -1778,9 +1779,9 @@ loop();
   <div class="c bl" id="rj-dir"></div><div class="c br x" data-x>[ESC] EXIT</div>
   <div class="stamp" id="rj-s">REJECTED</div><div class="sub" id="rj-r"></div>
   <div class="crt"></div><canvas class="nz"></canvas></div>
-<div class="rm" id="rm-lost"><canvas class="full" id="ls-c"></canvas><div class="imgs" id="ls-im"></div>
+<div class="rm" id="rm-lost"><canvas class="full" id="ls-c"></canvas><img id="ls-wi" alt=""><div class="c" id="ls-wc" style="left:22px;right:22px;top:auto;bottom:118px;font-size:11px;letter-spacing:1px;opacity:0"></div><div class="imgs" id="ls-im"></div>
   <div class="c tl rec">CAM-11 · SIGNAL LOST</div><div class="c tr" id="ls-ts"></div>
-  <div class="c tl" id="ls-p" style="top:42px;font-size:11px;line-height:1.7;opacity:.75"></div><div class="c br x" data-x>[ESC] EXIT</div>
+  <div class="c bl" id="ls-wst" style="bottom:18px"></div><div class="c tl" id="ls-p" style="top:42px;font-size:11px;line-height:1.7;opacity:.75"></div><div class="c br x" data-x>[ESC] EXIT</div>
   <div class="word" id="ls-w"></div><div class="nc" id="ls-nc">NO CARRIER</div>
   <form id="ls-f" autocomplete="off"><span>&gt;</span><input id="ls-i" maxlength="30" placeholder="신호를 보내 보세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"><span class="go" id="ls-go" hidden>MEASURE ▶</span></form>
   <div class="crt"></div><canvas class="nz"></canvas></div>
@@ -1815,7 +1816,7 @@ const INTRO={
   'rm-lost':r=>{static_(r,1400);r.animate([{transform:'translateY(-30%)',filter:'hue-rotate(90deg) saturate(4)'},{transform:'translateY(20%)',offset:.15},{transform:'translateY(-60%)',offset:.3},{transform:'translateY(8%) scaleY(1.3)',offset:.5},{transform:'translateY(-4%)',filter:'hue-rotate(0)',offset:.7},{transform:'none',filter:'none'}],{duration:1500,easing:'steps(9)'});
     const t=tag(r,'SEARCHING CH 11 …','var(--red)');let n=0;const iv=setInterval(()=>{t.textContent=`SEARCHING CH ${String(Math.random()*99|0).padStart(2,'0')} …`;if(++n>12){clearInterval(iv);t.remove()}},110)}
 };
-function close(q){if(!cur)return;const r=$(cur);r.classList.remove('show');if(cur==='rm-rej')rj.stop();if(cur==='rm-lost')clearTimeout(ls.tm);cur=null}
+function close(q){if(!cur)return;const r=$(cur);r.classList.remove('show');if(cur==='rm-rej')rj.stop();if(cur==='rm-lost'){clearTimeout(ls.tm);wd.stop()}cur=null}
 document.querySelectorAll('.rm [data-x]').forEach(e=>e.addEventListener('click',ev=>{ev.stopPropagation();close()}));
 addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')close();if(cur==='rm-rej'&&e.key==='ArrowLeft')rj.go(-1,1);if(cur==='rm-rej'&&e.key==='ArrowRight')rj.go(1,1)});
 
@@ -1873,7 +1874,7 @@ function ping(t){const p=$('ls-p');p.innerHTML=(t+'<br>'+p.innerHTML).split('<br
 function show(w,dead=true){const e=$('ls-w');e.textContent=w;e.animate([{opacity:0,filter:'blur(8px)',letterSpacing:'30px'},{opacity:1,filter:'blur(0)',letterSpacing:'4px',offset:.25},{opacity:1,offset:.7},{opacity:0,filter:'blur(6px)'}],{duration:2600,fill:'forwards'});
   $('ls-nc').textContent=dead?'NO CARRIER':'CARRIER FOUND';$('ls-nc').style.color=dead?'var(--red)':'var(--g)'}
 function cycle(){if(cur!=='rm-lost')return;const w=ls.words[ls.k++%ls.words.length];show(w);ping(`PING ${esc(w)} … timeout`);ls.tm=setTimeout(cycle,2900)}
-function openLost(){open('rm-lost');ls.words=lostWords();ls.k=0;$('ls-im').classList.remove('on');$('ls-go').hidden=true;cancelAnimationFrame(ls.raf);noise();clearTimeout(ls.tm);ls.tm=setTimeout(cycle,1700);
+function openLost(){open('rm-lost');wd.start();ls.words=lostWords();ls.k=0;$('ls-im').classList.remove('on');$('ls-go').hidden=true;cancelAnimationFrame(ls.raf);noise();clearTimeout(ls.tm);ls.tm=setTimeout(cycle,1700);
   if(!matchMedia('(hover:none)').matches)setTimeout(()=>$('ls-i').focus(),300);photos(()=>{})}
 $('ls-f').addEventListener('submit',e=>{e.preventDefault();const q=$('ls-i').value.trim();if(!q)return;$('ls-i').value='';clearTimeout(ls.tm);
   photos(ph=>{const ql=q.toLowerCase(),hits=ph.filter(p=>p.verdict!=='drop'&&[p.dir,p.id,p.reason].some(v=>(v||'').toLowerCase().includes(ql)));
@@ -1881,6 +1882,22 @@ $('ls-f').addEventListener('submit',e=>{e.preventDefault();const q=$('ls-i').val
     const im=$('ls-im');im.innerHTML=hits.slice(0,3).map(p=>`<img src="${esc(p.filename)}" alt="">`).join('');im.classList.add('on');static_($('rm-lost'),500);show(q,false);
     ping(`<span style="color:var(--amb)">${esc(q)} · ${hits.length} frames</span>`);const g=$('ls-go');g.hidden=false;g.onclick=()=>window.open('measure.html?q='+encodeURIComponent(q),'_blank');
     ls.tm=setTimeout(()=>{im.classList.remove('on');g.hidden=true;cycle()},9000)})});
+/* ── CAM-11 안으로 새어 드는 세계: 지금 Wikimedia Commons 에 올라오는 사진이 노이즈 사이로 잠깐씩 잡힌다 ── */
+const wd={es:null,n:0,t0:0,queue:[],tm:0,
+  stop(){if(this.es){this.es.close();this.es=null}clearInterval(this.tm)},
+  thumb(name,w){return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(name)+'?width='+w},
+  add(ev){const name=String(ev.title||'').replace(/^File:/,'');if(!/\.(jpe?g|png|webp)$/i.test(name))return;this.queue.push({name,user:ev.user||'?',ts:ev.timestamp?new Date(ev.timestamp*1000):new Date()});if(this.queue.length>20)this.queue.shift()},
+  pump(){const p=this.queue.shift();if(!p||cur!=='rm-lost')return;const pre=new Image();
+    pre.onload=()=>{if(cur!=='rm-lost')return;this.n++;const im=$('ls-wi');im.src=pre.src;
+      im.animate([{opacity:0},{opacity:.55,offset:.12},{opacity:.15,offset:.2},{opacity:.6,offset:.3},{opacity:.45,offset:.75},{opacity:0}],{duration:2600,fill:'forwards'});
+      const c=$('ls-wc');c.textContent=`RX · 방금 세계 어딘가 · ${p.name.replace(/\.[^.]+$/,'').replace(/_/g,' ')} · ${p.user} · ${p.ts.toTimeString().slice(0,8)}`;
+      c.animate([{opacity:0},{opacity:.9,offset:.15},{opacity:.9,offset:.8},{opacity:0}],{duration:2600,fill:'forwards'});this.stat()};
+    pre.src=this.thumb(p.name,960)},
+  stat(){const sec=Math.max(1,(Date.now()-this.t0)/1000);$('ls-wst').innerHTML=this.n?`세계에서 방금 ${this.n}장 · 분당 ${(this.n/sec*60).toFixed(1)}장<br>아무도 측정하지 않은 사진들`:''},
+  start(){this.stop();this.n=0;this.t0=Date.now();this.queue=[];$('ls-wst').innerHTML='';
+    try{this.es=new EventSource('https://stream.wikimedia.org/v2/stream/recentchange');
+      this.es.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.wiki==='commonswiki'&&d.type==='log'&&d.log_type==='upload')this.add(d)}catch(_){}}}catch(e){}
+    this.tm=setInterval(()=>this.pump(),3200)}};
 window.ROOMS={openSelf,openRej,openLost};
 })();
 </script>
