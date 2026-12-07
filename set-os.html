@@ -121,7 +121,16 @@ body.aim #ret{display:block;}
 #case .tabs button.on{color:#000;background:var(--g);border-color:var(--g)}
 #case .pane{display:none}#case .pane.on{display:block}
 #case .pane h4{font-size:13px;color:var(--g);margin:18px 0 8px;letter-spacing:1px}
-#case .pane ol,#case .pane ul{margin:0 0 8px 18px;color:var(--g)}
+#case .pane ol,#case .pane ul{margin:0 0 10px 20px;color:rgba(200,255,215,.78);font-size:13px;line-height:1.9}
+#case .pane ol>li{color:var(--g);font-weight:700;margin-top:14px}
+#case .pane h2{font-size:17px;color:var(--g);margin:26px 0 10px;letter-spacing:1px;border-bottom:1px solid var(--g4);padding-bottom:6px}
+#case .pane h3{font-size:14px;color:var(--amb);margin:18px 0 8px}
+#case .pane blockquote{border-left:2px solid var(--g);margin:10px 0;padding:6px 12px;color:var(--g);background:rgba(0,218,64,.06)}
+#case .pane table{border-collapse:collapse;width:100%;margin:10px 0;font-size:12px;display:block;overflow-x:auto}
+#case .pane td,#case .pane th{border:1px solid var(--g4);padding:5px 8px;color:rgba(200,255,215,.8);text-align:left}
+#case .pane hr{border:0;border-top:1px dashed var(--g4);margin:18px 0}
+#case .pane strong{color:#e8fff0}
+#case .pane code,#case .pane pre{font-size:12px;color:var(--amb);white-space:pre-wrap}
 @media (max-width:760px){#about-btn{right:12px;top:12px;padding:7px 11px;font-size:11px}#case .box{width:94vw;max-height:86vh;padding:22px 18px}#case h2{font-size:21px}}
 #case .x{position:absolute;right:14px;top:10px;font-size:12px;color:var(--g);cursor:pointer;padding:6px;letter-spacing:2px;}
 
@@ -251,15 +260,16 @@ body.nogl #nogl{display:block;}
 <div id="case"><div class="box">
   <div class="hd"><span>ABOUT · SET / SET:INCLUSION</span><span>PROJECT INFO</span></div>
   <div class="x" onclick="closeCase()">[ X ]</div>
-  <h2>SUSPENDED GAZE · 유예</h2>
-  <div class="tabs"><button data-p="kr" class="on">작업 설명</button><button data-p="en">STATEMENT</button><button data-p="note">작가 노트</button></div>
-  <div class="pane on" id="ab-kr"><p class="lead">세계를 측정하려면 세계 바깥에 서야 한다. 그 자리는 없다.</p><p>이 작업은 카메라를 들고 세계를 측정하려는 시도이다. 측정은 언제나 측정자를 포함한다.</p><p class="end">이 작업의 이름은 유예다.</p></div>
+  <h2>STATEMENT</h2>
+  <div class="tabs"><button data-p="note" class="on">작가 노트</button><button data-p="doc">작업 설명서</button><button data-p="en">STATEMENT</button></div>
+  <div class="pane" id="ab-doc"><p>불러오는 중…</p></div>
+  <div class="pane on" id="ab-note"><p>불러오는 중…</p></div>
   <div class="pane" id="ab-en"><p class="lead">To measure the world, one must stand outside it. There is no such place.</p>
   <p>This work begins from that impossible premise. Visual conditions that recur in other people's photographs are extracted and turned into instructions, and I carried that language out into the field. The instructions do not command aesthetic judgment but structural conditions: where the subject sits, how it relates to the ground, how the space operates. I searched for scenes where that language already existed in reality and kept the photographs in which the conditions fully held. These selections accumulate into a grammar.</p>
   <p>SET repeats the process with instructions drawn from other people's photographs; SET:Inclusion, with instructions drawn from my own past photographs. The sources point in opposite directions, yet the two bodies of work meet at an intersection. That intersection is what this work tracks — neither taste nor the individual, but the invisible structure that makes a gaze operate.</p>
   <p>The photograph is not the outcome. The entire process of shooting, selecting and recording is published online, and through MEASURE the viewer can type the language of the instructions directly. Search a code and the photographs that satisfied it gather across dates. The intersection is never complete in advance: the viewer's searches build it, and their records accumulate inside the work. The measurer is measured. There was no escape. The moment I broke an instruction was the moment I obeyed it most faithfully; resistance became performance. I chose not to resolve that paradox.</p>
   <p class="end">The name of this work is suspension.</p></div>
-  <div class="pane" id="ab-note"><p>불러오는 중…</p></div>
+  
 </div></div>
 <button id="about-btn" onclick="openCase()">ABOUT</button>
 
@@ -336,8 +346,13 @@ document.querySelectorAll('#case .tabs button').forEach(b=>b.onclick=()=>{docume
   const toP=h=>/<p[\s>]/i.test(h)?h:h.split(/(?:<br\s*\/?>\s*){2,}|\n\s*\n/i).map(x=>x.trim()).filter(Boolean).map(x=>'<p>'+x.replace(/\n/g,'<br>')+'</p>').join('');
   const url=location.protocol==='file:'?'https://note-a.github.io/admin-contents.json':'./admin-contents.json?t='+Date.now();
   fetch(url).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{const a=d&&d.about;
-    if(a&&a.text){document.getElementById('ab-kr').innerHTML=toP(clean(a.text))}
-    const n=document.getElementById('ab-note');if(a&&a.artistStatement)n.innerHTML=toP(clean(a.artistStatement));else n.innerHTML='<p>—</p>'})})();
+    const n=document.getElementById('ab-note'),dc=document.getElementById('ab-doc');
+    if(!(a&&a.artistStatement)){n.innerHTML=dc.innerHTML='<p>—</p>';return}
+    // artistStatement = 작가 노트 + (SET SET-Inclusion intro text) + 작업 설명서
+    let h=clean(a.artistStatement);const m=h.search(/<h2[^>]*>\s*0\.\s*이 문서의 목적/);
+    let note=m>0?h.slice(0,m):h,doc=m>0?h.slice(m):'';
+    note=note.replace(/<p>\s*SET SET-Inclusion intro text\s*<\/p>/i,'').replace(/(<br\s*\/?>\s*)+<hr>(\s*<br\s*\/?>)*\s*$/i,'');
+    n.innerHTML=toP(note);dc.innerHTML=doc?toP(doc):'<p>—</p>'})})();
 function closeCase(){document.getElementById('case').classList.remove('show');}
 document.getElementById('case').addEventListener('click',e=>{if(e.target.id==='case')closeCase();});
 // 다른 페이지는 새 창(탭)으로 연다. 팝업이 막히면 기존처럼 이 창에서 이동.
