@@ -114,6 +114,15 @@ body.aim #ret{display:block;}
 #case p{font-size:13px;line-height:1.95;color:rgba(200,255,215,.78);margin-bottom:12px;word-break:keep-all;}
 #case p.lead{color:var(--g);font-size:14px;}
 #case p.end{color:var(--amb);}
+#about-btn{position:fixed;right:20px;top:18px;z-index:330;font:700 12px var(--term,monospace);letter-spacing:2px;color:var(--g);background:rgba(0,8,3,.82);border:1px solid rgba(0,218,64,.6);padding:8px 14px;cursor:pointer;box-shadow:0 0 12px rgba(0,218,64,.25)}
+#about-btn:hover{background:var(--g);color:#000}
+#case .tabs{display:flex;gap:6px;margin:-4px 0 18px}
+#case .tabs button{font:700 11px var(--term,monospace);letter-spacing:2px;color:var(--g3);background:transparent;border:1px solid var(--g4);padding:5px 12px;cursor:pointer}
+#case .tabs button.on{color:#000;background:var(--g);border-color:var(--g)}
+#case .pane{display:none}#case .pane.on{display:block}
+#case .pane h4{font-size:13px;color:var(--g);margin:18px 0 8px;letter-spacing:1px}
+#case .pane ol,#case .pane ul{margin:0 0 8px 18px;color:var(--g)}
+@media (max-width:760px){#about-btn{right:12px;top:12px;padding:7px 11px;font-size:11px}#case .box{width:94vw;max-height:86vh;padding:22px 18px}#case h2{font-size:21px}}
 #case .x{position:absolute;right:14px;top:10px;font-size:12px;color:var(--g);cursor:pointer;padding:6px;letter-spacing:2px;}
 
 /* leave */
@@ -240,15 +249,19 @@ body.nogl #nogl{display:block;}
 <div id="chbar"><div class="row"><div id="ch-n">01<small>/12</small></div><div><div id="ch-name">CAM-01 · SET</div><div id="ch-sub">GALLERY · OTHERS</div></div></div><div id="ch-dots"></div><div id="ch-help">◀ SWIPE ▶ · TAP TO BREACH</div></div>
 <div id="pop"><div class="win"><div class="bar"><span id="pop-t">—</span><span onclick="closePop()">[ X ]</span></div><canvas id="pop-c"></canvas><div class="info"><p id="pop-d"></p><div class="acts" id="pop-a"></div></div></div></div>
 <div id="case"><div class="box">
-  <div class="hd"><span>CASE FILE · SET / SET:INCLUSION</span><span>CLASSIFIED</span></div>
+  <div class="hd"><span>ABOUT · SET / SET:INCLUSION</span><span>PROJECT INFO</span></div>
   <div class="x" onclick="closeCase()">[ X ]</div>
-  <h2>SUSPENDED GAZE</h2>
-  <p class="lead">To measure the world, one must stand outside it. There is no such place.</p>
+  <h2>SUSPENDED GAZE · 유예</h2>
+  <div class="tabs"><button data-p="kr" class="on">작업 설명</button><button data-p="en">STATEMENT</button><button data-p="note">작가 노트</button></div>
+  <div class="pane on" id="ab-kr"><p class="lead">세계를 측정하려면 세계 바깥에 서야 한다. 그 자리는 없다.</p><p>이 작업은 카메라를 들고 세계를 측정하려는 시도이다. 측정은 언제나 측정자를 포함한다.</p><p class="end">이 작업의 이름은 유예다.</p></div>
+  <div class="pane" id="ab-en"><p class="lead">To measure the world, one must stand outside it. There is no such place.</p>
   <p>This work begins from that impossible premise. Visual conditions that recur in other people's photographs are extracted and turned into instructions, and I carried that language out into the field. The instructions do not command aesthetic judgment but structural conditions: where the subject sits, how it relates to the ground, how the space operates. I searched for scenes where that language already existed in reality and kept the photographs in which the conditions fully held. These selections accumulate into a grammar.</p>
   <p>SET repeats the process with instructions drawn from other people's photographs; SET:Inclusion, with instructions drawn from my own past photographs. The sources point in opposite directions, yet the two bodies of work meet at an intersection. That intersection is what this work tracks — neither taste nor the individual, but the invisible structure that makes a gaze operate.</p>
   <p>The photograph is not the outcome. The entire process of shooting, selecting and recording is published online, and through MEASURE the viewer can type the language of the instructions directly. Search a code and the photographs that satisfied it gather across dates. The intersection is never complete in advance: the viewer's searches build it, and their records accumulate inside the work. The measurer is measured. There was no escape. The moment I broke an instruction was the moment I obeyed it most faithfully; resistance became performance. I chose not to resolve that paradox.</p>
-  <p class="end">The name of this work is suspension.</p>
+  <p class="end">The name of this work is suspension.</p></div>
+  <div class="pane" id="ab-note"><p>불러오는 중…</p></div>
 </div></div>
+<button id="about-btn" onclick="openCase()">ABOUT</button>
 
 <div id="boot"><div id="boot-t"></div><div class="skip">[ CLICK / ENTER TO SKIP ]</div><script>if(matchMedia('(hover:none)').matches)document.querySelector('#boot .skip').textContent='[ TAP TO SKIP ]'</script></div>
 <div id="off"></div>
@@ -316,7 +329,15 @@ setInterval(()=>{
   }
 })();
 
-function openCase(){document.getElementById('case').classList.add('show');log('case file decrypted: SUSPENDED_GAZE.txt','ok');}
+function openCase(){document.getElementById('case').classList.add('show');log('about: SUSPENDED_GAZE.txt','ok');}
+document.querySelectorAll('#case .tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#case .tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#case .pane').forEach(p=>p.classList.toggle('on',p.id==='ab-'+b.dataset.p))});
+// admin-contents.json 의 about(작업 설명 · 작가 노트) 불러오기
+(function(){const clean=h=>String(h||'').replace(/<\/?font[^>]*>/gi,'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/ on\w+="[^"]*"/gi,'').trim();
+  const toP=h=>/<p[\s>]/i.test(h)?h:h.split(/(?:<br\s*\/?>\s*){2,}|\n\s*\n/i).map(x=>x.trim()).filter(Boolean).map(x=>'<p>'+x.replace(/\n/g,'<br>')+'</p>').join('');
+  const url=location.protocol==='file:'?'https://note-a.github.io/admin-contents.json':'./admin-contents.json?t='+Date.now();
+  fetch(url).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{const a=d&&d.about;
+    if(a&&a.text){document.getElementById('ab-kr').innerHTML=toP(clean(a.text))}
+    const n=document.getElementById('ab-note');if(a&&a.artistStatement)n.innerHTML=toP(clean(a.artistStatement));else n.innerHTML='<p>—</p>'})})();
 function closeCase(){document.getElementById('case').classList.remove('show');}
 document.getElementById('case').addEventListener('click',e=>{if(e.target.id==='case')closeCase();});
 // 다른 페이지는 새 창(탭)으로 연다. 팝업이 막히면 기존처럼 이 창에서 이동.
@@ -418,7 +439,7 @@ const FEEDS=[
   {id:'CAM-07',name:'ARCHIVE.3D',     sub:'SPATIAL INDEX',          url:'portfolio-3d.html',  img:'DSCF6073'},
   {id:'CAM-08',name:'ARCHIVE.3D/2',   sub:'SPATIAL INDEX v2',       url:'portfolio-3d2.html', img:'DSCF6079'},
   {id:'CAM-09',name:'CORRIDOR B',     sub:'PASSIVE FEED',           img:'DSCF6085', passive:true},
-  {id:'CAM-10',name:'CASE FILE',      sub:'STATEMENT · DECRYPT',    act:'case',               img:'DSCF6087'},
+  {id:'CAM-10',name:'ABOUT',          sub:'작업 설명 · STATEMENT',    act:'case',               img:'DSCF6087'},
   {id:'CAM-11',name:'SIGNAL LOST',    sub:'NO CARRIER',             lost:true}
 ];
 
