@@ -564,6 +564,7 @@
 <style>
 /* 현금 표기 */
 .cash{font-family:Monaco,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.3px;color:#0a5c1f;background:linear-gradient(180deg,#eafff0,#c9f7d6);border:1px solid #1a7f37;border-radius:2px;padding:0 5px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.cash.neg{color:#000;background:#fff;border-color:#000}
 .cash.bump{animation:cashbump .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes cashbump{0%{transform:scale(1.6);background:#39ff14}100%{transform:none}}
 /* YOU WIN — 작품 자기 언어로: 기계가 '당신의 승리'를 인식 박스로 잡는다 */
@@ -605,7 +606,7 @@
 </div>
 </div>
 </div>
-<div id="rpop" hidden><div class="card" data-t="규칙"><div class="lights"><i></i><i></i><i></i></div><div class="doc"><ol><li>어음(문장)이 도착하면 네 장의 사진 중 그것을 결제할 한 장을 고른다.<span class="en">A note arrives. Pick, from four photographs, the one that pays it.</span></li><li>기계(YOLO)가 사진 속 사물에 이름을 붙인다. 문장의 단어는 기계가 아는 이름으로 바뀌어야 결제된다.<span class="en">The machine (YOLO) names what it sees. A word pays only once it becomes a name the machine knows.</span></li><li>이름이 있으면 결제, 당신의 승. 이름의 희소성만큼 배당금이 지급된다. 없으면 기계의 승.<span class="en">Name found: paid, you win, and you are paid by its scarcity. Not found: the machine wins.</span></li><li>4판 안에 결제하지 못한 어음은 부도 처리된다.<span class="en">Unpaid within 4 rounds, a note is dishonored.</span></li><li>타임라인을 누르면 그때 쓰인 어음만 나온다. AUTO는 기계 혼자 하는 전시 모드.<span class="en">Click the timeline to play only notes from then. AUTO lets the machine play alone.</span></li></ol></div><div class="btns"><button id="rgo">START</button></div></div></div>
+<div id="rpop" hidden><div class="card" data-t="규칙"><div class="lights"><i></i><i></i><i></i></div><div class="doc"><ol><li>어음(문장)이 도착하면 네 장의 사진 중 그것을 결제할 한 장을 고른다.<span class="en">A note arrives. Pick, from four photographs, the one that pays it.</span></li><li>기계(YOLO)가 사진 속 사물에 이름을 붙인다. 문장의 단어는 기계가 아는 이름으로 바뀌어야 결제된다.<span class="en">The machine (YOLO) names what it sees. A word pays only once it becomes a name the machine knows.</span></li><li>이름이 있으면 결제, 당신의 승. 이름이 드물수록 배당금이 크다. 없으면 기계의 승, 잔고에서 빠진다. 다른 사진이 결제할 수 있었다면 그 사진이 받았을 만큼, 아무 사진도 못 했다면 가장 싼 이름값만큼.<span class="en">Name found: paid, you win; rarer names pay more. Not found: the machine wins and takes from your balance: what the other photo would have paid, or the cheapest name if none could.</span></li><li>4판 안에 결제하지 못한 어음은 부도 처리된다.<span class="en">Unpaid within 4 rounds, a note is dishonored.</span></li><li>타임라인을 누르면 그때 쓰인 어음만 나온다. AUTO는 기계 혼자 하는 전시 모드.<span class="en">Click the timeline to play only notes from then. AUTO lets the machine play alone.</span></li></ol></div><div class="btns"><button id="rgo">START</button></div></div></div>
 <div id="fpop" hidden><div id="fbox"><div class="txt" id="ftxt"><div class="kb"><p id="fko"></p></div><div class="eb"><p id="fen"></p></div><button id="fnx">이미지 보기 VIEW</button></div><div id="fimg"><canvas id="fcv" width="384" height="256"></canvas><div class="t2" id="ft2">지급 불가 · NOT PAYABLE (Cantor, 1891)</div><button id="fgo">다시 RESTART</button></div></div></div>
 <div id="xpop" hidden><div class="card" id="xcard"><div class="doc" id="xdoc"></div><div class="btns"><button id="xgo">닫기 CLOSE</button></div></div></div>
 <div id="npop" hidden><div class="card"><div class="meta" id="nmeta"></div><div class="ko" id="nko"></div><div class="en" id="nen"></div><div class="rq" id="nrq"></div><div class="btns"><button id="ngo">결제할 사진 고르기</button></div></div></div>
@@ -741,8 +742,9 @@ function pushPrompt(){
 // ---------- ledger: sold (capital) vs rescued (continuum) ----------
 const settled=new Map(); let won=0, sold=0, rescued=0, issued=0, macWon=0;
 // 점수는 현금처럼: 1 토큰 = ₩10,000
-const CASH=v=>"₩"+Math.round((v||0)*10000).toLocaleString("ko-KR");
-const cashH=v=>`<span class="cash">${CASH(v)}</span>`;
+let lostT=0;const bal=()=>won-lostT;
+const CASH=v=>{const n=Math.round((v||0)*10000);return (n<0?"−":"")+"₩"+Math.abs(n).toLocaleString("ko-KR")};
+const cashH=v=>`<span class="cash${(v||0)<0?" neg":""}">${CASH(v)}</span>`;
 const slip=document.getElementById("slip"), s1=document.getElementById("s1"), s2=document.getElementById("s2"), s3=document.getElementById("s3");
 function drawCount(){ issued=Math.max(issued,vi); cntEl.textContent=`ISSUED ${issued} · PAID ${settled.size} · DISHONORED ${Math.max(0,issued-settled.size)}`; }
 
@@ -756,7 +758,7 @@ function drawZ(){ const c=document.getElementById("zc"); if(!c) return; const x=
 function drawSlip(){
   const s4=document.getElementById("s4"), s5=document.getElementById("s5"), s6=document.getElementById("s6"), sb=document.getElementById("sbar");
   const payable=P.filter(p=>p[6]&&p[6].length).length;
-  s4.innerHTML=`<span>나 : 기계<b>${cashH(won)} : ${cashH(macWon)}</b></span><span>잔고<b>${cashH(won)}</b></span><span>결제<b>${settled.size}<small style="font-size:10px;color:#888"> / ${payable}</small></b></span><span>연속체 길이<b>${lineCols.toLocaleString()}</b></span>`;
+  s4.innerHTML=`<span>나 : 기계<b>${cashH(bal())} : ${cashH(macWon)}</b></span><span>잔고<b>${cashH(bal())}</b></span><span>결제<b>${settled.size}<small style="font-size:10px;color:#888"> / ${payable}</small></b></span><span>연속체 길이<b>${lineCols.toLocaleString()}</b></span>`;
   if(ev && ev.note!==undefined){ const p=P[ev.note], et=t-ev.t0;
     s1.textContent=p[1]; s5.innerHTML=`${esc(p[7]||p[4])}<span class="en">${esc(p[4])}</span>`;
     const m=ev.match||[]; s6.innerHTML=`REQUIRES `+p[6].map(l=>`<span class="${m.includes(l)?"ok":""}">${esc(l)}</span>`).join("");
@@ -788,7 +790,7 @@ function drawSlip(){
         ev.ks.forEach((k,i)=>{ const mm=DATA.mine[k]; const nm=et<E0?"—":([...new Set(mm.boxes.map(b=>b[4]))].join(", ")||"nothing");
           h+=`<tr class="ph ${i===ev.pick?"pk":""}"><td>${"ABCD"[i]} ${esc(G(mm,"FILE").replace(".RAF",""))}<br><span class="s">${esc(G(mm,"DATE").slice(5,16))} · ${esc(G(mm,"SHUTTER"))} · ISO ${esc(G(mm,"ISO"))}</span></td><td>${esc(nm)}</td></tr>`; });
       } else h+=r("ROUND",`${roundNo} done, waiting`);
-      h+=`<tr class="gap"><td></td><td></td></tr>`+r("YOU : MACHINE",`${cashH(won)} : ${cashH(macWon)}`)+r("배당 DIVIDEND",cashH(won))+r("결제된 어음",`${settled.size} / ${payable}`)+r("CONTINUUM",`${lineCols.toLocaleString()} px`)+`</table>`;
+      h+=`<tr class="gap"><td></td><td></td></tr>`+r("YOU : MACHINE",`${cashH(bal())} : ${cashH(macWon)}`)+r("배당 DIVIDEND",cashH(won))+r("미결제 손실",cashH(-lostT))+r("결제된 어음",`${settled.size} / ${payable}`)+r("CONTINUUM",`${lineCols.toLocaleString()} px`)+`</table>`;
       if(V.innerHTML!==h) V.innerHTML=h; }
   }
 
@@ -1081,11 +1083,11 @@ function winFX(pay){
   document.querySelectorAll(".cash").forEach(c=>{c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")});
   setTimeout(()=>{o.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"}).finished.then(()=>o.remove())},3600)}
 function payNote(pay){document.getElementById("paynote")?.remove();
-  const out=pay<0,amt=Math.abs(pay),won0=n=>Math.round((n||0)*10000).toLocaleString("ko-KR")+"원",R=window.LASTR||{},au=String(R.au||"발행인 미상").replace(/[<>&]/g,"");
+  const out=pay<0,amt=Math.abs(pay),won0=n=>Math.round((n||0)*10000).toLocaleString("ko-KR")+"원",sgn=n=>(n<0?"−":"")+won0(Math.abs(n)),R=window.LASTR||{},au=String(R.au||"발행인 미상").replace(/[<>&]/g,"");
   const e=document.createElement("div");e.id="paynote";if(out)e.className="out";
   e.innerHTML=out
-    ?`<div class="ic">₩</div><div><div class="tp"><b>은행</b><span>지금</span></div><div class="bd">출금 <span class="am">${won0(amt)}</span> · 미결제 어음<small>${au} 어음 → 기계 · 기계 잔액 ${won0(macWon)}</small></div></div>`
-    :`<div class="ic">₩</div><div><div class="tp"><b>은행</b><span>지금</span></div><div class="bd">입금 <span class="am">${won0(amt)}</span> · 어음 배당금<small>${au} 어음 결제 · 잔액 ${won0(won)}</small></div></div>`;
+    ?`<div class="ic">₩</div><div><div class="tp"><b>은행</b><span>지금</span></div><div class="bd">출금 <span class="am">−${won0(amt)}</span> · 미결제 어음<small>${au} 어음 → 기계 · 잔액 ${sgn(bal())}</small></div></div>`
+    :`<div class="ic">₩</div><div><div class="tp"><b>은행</b><span>지금</span></div><div class="bd">입금 <span class="am">+${won0(amt)}</span> · 어음 배당금<small>${au} 어음 결제 · 잔액 ${sgn(bal())}</small></div></div>`;
   document.body.appendChild(e);
   e.animate([{transform:"translate(-50%,-50%) scale(.86)",opacity:0},{transform:"translate(-50%,-50%) scale(1)",opacity:1}],{duration:360,easing:"cubic-bezier(.2,.9,.25,1.15)",fill:"both"});
   setTimeout(()=>e.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(-50%,-50%) scale(.94)",opacity:0}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>e.remove()),5200)}
@@ -1111,6 +1113,13 @@ function loseFX(v,kind){
   setTimeout(()=>payNote(-v),1250);
   setTimeout(()=>{o.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"}).finished.then(()=>o.remove())},3600)}
 
+// 손실 밸런스 (모의 2만 판: 아무거나 고르면 판당 약 −2만원, 잘 고르면 약 +2.5만원)
+//  ONE MORE  — 다른 사진이 결제할 수 있었다: 그 사진들이 받았을 배당의 평균만큼 잃는다 (놓친 돈)
+//  MACHINE   — 어디에도 이름이 없거나 안 골랐다: 요구한 이름 중 가장 싼 값 하나만큼 잃는다
+function missLoss(e){const nl=P[e.note][6]||[];const payOf=k=>DATA.mine[k].boxes.reduce((a,b)=>a+(nl.includes(b[4])?val(b[4]):0),0);
+  const could=(e.could||[]).map(i=>payOf(e.ks[i])).filter(x=>x>0);
+  if(could.length)return could.reduce((a,b)=>a+b,0)/could.length;
+  return nl.length?Math.min(...nl.map(l=>val(l))):0}
 // 기계가 가져간 어음 값 = 어음이 요구한 이름들의 값 합
 function noteVal(i){return (P[i][6]||[]).reduce((a,l)=>a+(typeof val==="function"?val(l):0),0)}
 function beep(v){
@@ -1181,8 +1190,8 @@ function showPop(kind,dur){
 발행      ${md(p[0])} · 사진 ${spanT(r.span)} 서울
 PICKED    ${r.pick===undefined?"none":esc(F3(r.ks[r.pick]))}
 NAMED     ${r.pick===undefined?"none":esc([...new Set(DATA.mine[r.ks[r.pick]].boxes.map(b=>b[4]))].join(", ")||"nothing")}
-배당      +${CASH(r.won)} (잔고 ${CASH(won)})
-SCORE     YOU ${CASH(won)} : ${CASH(macWon)} MACHINE</div>`;
+${r.v==="win"?`배당      +${CASH(r.won)}`:`미결제    ${CASH(-(r.lost||0))}`} (잔고 ${CASH(bal())})
+SCORE     YOU ${CASH(bal())} : ${CASH(macWon)} MACHINE</div>`;
   beep(v);
   if(v==="win") winFX(r.won||0); else loseFX(r.lost||0,r.v);
   gp.hidden=false; gpUntil=t+dur;
@@ -1260,8 +1269,8 @@ function frame(){
         const html=`<div class="s paid"><span class="x">결제 완료</span> ${esc((m.meta.find(r=>r[0]==="FILE")||[,""])[1])} · ${esc(s.match.join(", "))}</div>`;
         settled.set(ev.note,html); const el=[...feed.querySelectorAll(".p")].find(e=>+e.dataset.i===ev.note); if(el){ const sE=el.querySelector(".s"); if(sE) sE.outerHTML=html; const b=el.querySelector(".st"); if(b){b.className="st ok";b.textContent="PAID";} } drawCount();
         if(allPaid()) setTimeout(showFinal,5600);
-      } else if(ev.pick!==undefined && s.could.length){ s.v="one"; macW++; s.lost=noteVal(ev.note); macWon+=s.lost; }
-      else { s.v="lose"; macW++; s.lost=noteVal(ev.note); macWon+=s.lost; }
+      } else if(ev.pick!==undefined && s.could.length){ s.v="one"; macW++; s.lost=missLoss(ev); macWon+=s.lost; lostT+=s.lost; }
+      else { s.v="lose"; macW++; s.lost=missLoss(ev); macWon+=s.lost; lostT+=s.lost; }
     }
     lastKs=ev.ks.slice(); roundSum=ev.sum; ev=null; showPop("res",5); ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H); 
   }
