@@ -459,7 +459,7 @@ const FEEDS=[
   {id:'CAM-08',name:'ARCHIVE.3D/2',   sub:'SPATIAL INDEX v2',       url:'portfolio-3d2.html', img:'DSCF6079'},
   {id:'CAM-09',name:'SET ∩ INCLUSION', sub:'교집합 · 두 실험이 함께 통과시킨 사진', img:'DSCF6085', act:'inter'},
   {id:'CAM-10',name:'ABOUT',          sub:'작업 설명 · STATEMENT',    act:'case',               img:'DSCF6087'},
-  {id:'CAM-11',name:'SIGNAL LOST',    sub:'NO CARRIER · 허탕',          lost:true, act:'lost'}
+  {id:'CAM-11',name:'SIGNAL LOST',    sub:'NO CARRIER · 어음',          lost:true, url:'test.html'}
 ];
 
 /* ══ ROOM ══ */
@@ -694,7 +694,7 @@ function drawOverlay(m,t,blink){
     }else if(f.lost||f.passive){
       ctx.fillStyle=A+'1)';ctx.font=big;ctx.fillText(f.lost?'UNREACHABLE':'REJECTED',W/2,by+96);
       ctx.fillStyle=G+'.9)';ctx.font=mid;ctx.fillText(f.lost?'timeout · no carrier':'5,659 frames rejected',W/2,by+150);
-      ctx.font=VT(38);ctx.fillStyle=blink?'rgba(230,255,236,1)':G+'.85)';ctx.fillText(isTouch?'▶ TAP AGAIN':(f.lost?'▶ LISTEN':'▶ VIEW ARCHIVE'),W/2,by+196);
+      ctx.font=VT(38);ctx.fillStyle=blink?'rgba(230,255,236,1)':G+'.85)';ctx.fillText(isTouch?'▶ TAP AGAIN':(f.lost?'▶ FORCE CONNECT':'▶ VIEW ARCHIVE'),W/2,by+196);
     }else{
       ctx.fillStyle=(p<1?G+'.85)':A+'1)');ctx.font=big;ctx.fillText(p<1?'DECRYPTING':'ACCESS GRANTED',W/2,by+86);
       const pw=bw-60;ctx.strokeStyle=G+'.8)';ctx.lineWidth=2;ctx.strokeRect(bx+30,by+124,pw,14);
