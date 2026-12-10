@@ -567,7 +567,7 @@
 .cash.bump{animation:cashbump .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes cashbump{0%{transform:scale(1.6);background:#39ff14}100%{transform:none}}
 /* YOU WIN — 작품 자기 언어로: 기계가 '당신의 승리'를 인식 박스로 잡는다 */
-#winfx{position:fixed;z-index:99999;pointer-events:none;overflow:hidden}
+#winfx{position:fixed;z-index:8;pointer-events:none;overflow:hidden}
 #winfx .wf-fr{position:absolute;inset:0;background:#fff}
 #winfx .wf-sc{position:absolute;left:0;right:0;height:1px;background:#00da40;box-shadow:0 0 0 1px rgba(0,218,64,.25)}
 #winfx .wf-bx{position:absolute;border:2px solid #00da40}
@@ -575,8 +575,8 @@
 #winfx .wf-bx.big{border-width:3px}
 #winfx .wf-bx.big>i{left:-3px;font:700 clamp(15px,1.5vw,20px) -apple-system,system-ui,sans-serif;padding:4px 10px}
 /* 실제 입금 알림처럼: macOS 알림 배너 (가상의 은행) */
-#paynote{position:fixed;top:14px;right:14px;z-index:100000;width:min(370px,calc(100vw - 28px));pointer-events:none;
-  background:rgba(246,246,246,.86);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);
+#paynote{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2147483647;width:min(370px,calc(100vw - 28px));pointer-events:none;
+  background:rgba(248,248,248,.97);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);
   border-radius:16px;box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 10px 32px rgba(0,0,0,.22);padding:11px 14px 12px 12px;display:grid;grid-template-columns:38px 1fr;gap:0 10px;
   font:13px/1.32 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased}
 #paynote .ic{width:38px;height:38px;border-radius:9px;background:linear-gradient(160deg,#3dff6b,#00b836);display:flex;align-items:center;justify-content:center;color:#fff;font:700 19px -apple-system,sans-serif;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
@@ -593,16 +593,16 @@
 <div id="intro">
 <div class="box" id="p2"><div class="lights"><i></i><i></i><i></i></div>
   <div class="kb">
-    <p>2025년 11월부터 2026년 1월까지, 이미지 생성 AI 나노바나나 프로에 쓰인 문장 96개가 공개되었다. 각 문장은 한 장의 이미지를 약속하는 어음이었지만, 그 대부분은 사진 한 장이 주어져야만 이행되는 약속이었다. 같은 석 달 동안, 서울에서 108장의 사진이 기록되었다. 기계는 그 안에서 자신이 아는 600개의 이름, 이를테면 나무와 창문과 얼굴과 바퀴에만 이름을 부여했다. 문장 하나가 도착하면 관객은 네 장의 사진 가운데 그 문장을 채울 한 장을 골랐다. 기계가 그 사진에서 문장이 요구한 이름을 불러내면 약속은 결제되었고, 이름 붙은 조각은 배당으로 환산되어 토큰이 지급된 뒤 화면 아래의 선으로 이어졌다. 이름을 불러내지 못한 문장은 미결제로 남았다. 결제된 판은 사람의 몫으로, 그렇지 않은 판은 기계의 몫으로 기록되었다. 타임라인에서 날짜와 시간을 고르면, 그때 쓰인 문장들만이 다시 흘렀다.</p>
+    <p>2025년 11월부터 석 달, 이미지 AI에 쓰인 문장 96개는 아직 결제되지 않은 어음이다. 같은 석 달 서울에서 찍힌 사진 108장 중 한 장을 골라 결제한다. 기계가 그 사진에서 문장이 요구한 이름을 불러내면 결제, 못 하면 기계의 몫.</p>
   </div>
   <div class="eb">
-    <p>Between November 2025 and January 2026, 96 sentences written for the image-generating AI Nano Banana Pro were made public. Each was a promissory note for an image, yet most were promises that could be kept only when a photograph was supplied. Over the same three months, one hundred and eight photographs were recorded in Seoul. Within them the machine granted names only to the six hundred it knew, trees, windows, faces, wheels. When a sentence arrived, the viewer chose, from four photographs, the one that would fulfil it. If the machine called out in that photograph the name the sentence required, the promise was settled; the named piece was converted into a dividend, paid out in tokens, and joined the line at the bottom of the screen. A sentence whose name was not called remained unsettled. Settled rounds were recorded as the viewer's; the rest, as the machine's. Choosing a date and an hour on the timeline let only the sentences written at that moment flow again.</p>
+    <p>Over three months from November 2025, 96 sentences written for an image AI stand as unpaid notes. Pay each with one of 108 photographs taken in Seoul in the same months. If the machine calls the required name in your photo, it is paid; if not, the machine keeps it.</p>
   </div>
   <button id="enter">ENTER</button>
 </div>
 </div>
 </div>
-<div id="rpop" hidden><div class="card" data-t="규칙"><div class="lights"><i></i><i></i><i></i></div><div class="doc"><ol><li>2025–26년 나노바나나 프로에 쓰인 문장 하나가 어음으로 도착한다. 이미지를 약속했지만 아직 결제되지 않았다.<span class="en">A prompt written for Nano Banana Pro in 2025–26 arrives. It is still unpaid.</span></li><li>어음이 발행된 그 주에 서울에서 찍힌 사진 네 장 중 그 어음을 결제할 사진 한 장을 고른다. 시간 제한은 없다.<span class="en">Pick, from four photographs taken in Seoul the same week the prompt was written, the one that can pay it. No time limit.</span></li><li>문장의 단어는 기계가 아는 이름으로 환산되어야 결제할 수 있다. “도시”는 building이 되고, 환산되지 않는 단어는 결제할 수 없다.<span class="en">A word in the prompt can be paid only once converted into a name the machine knows: “city” becomes building; what cannot be converted cannot be paid.</span></li><li>이름의 값은 희소성으로 정해진다. 108장 중 많은 사진에 있는 이름은 싸고, 드문 이름은 비싸다.<span class="en">A name is priced by scarcity: common in the 108 photographs, cheap; rare, dear.</span></li><li>기계(YOLO)가 사진 속 사물에 이름을 붙인다.<span class="en">The machine (YOLO) names the objects it sees.</span></li><li>어음이 요구한 이름이 고른 사진에 있으면 결제, 당신의 승. 이름 붙은 조각만큼 배당(토큰)이 지급되고 조각은 아래 선으로 이어진다.<span class="en">If your photo has the required name, the prompt is paid: you win, tokens are paid and the fragment joins the line.</span></li><li>다른 사진에만 있었다면 하나만 더. 어디에도 없으면 기계의 승.<span class="en">If only another photo had it: one more. If none did: the machine wins.</span></li><li>타임라인과 시간 막대를 누르면 그때 발행된 어음만 나온다.<span class="en">Click the timeline or an hour to play only prompts written then.</span></li><li>어음에는 만기가 있다. 처음 도착한 뒤 4판 안에 결제하지 못하면 부도 처리되어 장부에 빨간 줄로 남는다.<span class="en">Each prompt matures. Unpaid within 4 rounds of arrival, it is dishonored and struck through in red in the ledger.</span></li><li>결제할 수 있는 어음이 모두 결제되거나 부도나면 마지막 한 장이 지급된다.<span class="en">When every payable prompt is paid or dishonored, one last image is paid out.</span></li><li>SHARES는 배당이 어떤 이름에 몰렸는지, UNPAID는 결제된 사진에서 이름이 불리지 않은 나머지만, AUTO는 기계가 혼자 고르고 결제하는 전시 모드를 보여준다.<span class="en">SHARES shows which names took the dividends, UNPAID shows only the unnamed remainder of paid photographs, AUTO lets the machine pick and settle on its own (exhibition mode).</span></li></ol></div><div class="btns"><button id="rgo">START</button></div></div></div>
+<div id="rpop" hidden><div class="card" data-t="규칙"><div class="lights"><i></i><i></i><i></i></div><div class="doc"><ol><li>어음(문장)이 도착하면 네 장의 사진 중 그것을 결제할 한 장을 고른다.<span class="en">A note arrives. Pick, from four photographs, the one that pays it.</span></li><li>기계(YOLO)가 사진 속 사물에 이름을 붙인다. 문장의 단어는 기계가 아는 이름으로 바뀌어야 결제된다.<span class="en">The machine (YOLO) names what it sees. A word pays only once it becomes a name the machine knows.</span></li><li>이름이 있으면 결제, 당신의 승. 이름의 희소성만큼 배당금이 지급된다. 없으면 기계의 승.<span class="en">Name found: paid, you win, and you are paid by its scarcity. Not found: the machine wins.</span></li><li>4판 안에 결제하지 못한 어음은 부도 처리된다.<span class="en">Unpaid within 4 rounds, a note is dishonored.</span></li><li>타임라인을 누르면 그때 쓰인 어음만 나온다. AUTO는 기계 혼자 하는 전시 모드.<span class="en">Click the timeline to play only notes from then. AUTO lets the machine play alone.</span></li></ol></div><div class="btns"><button id="rgo">START</button></div></div></div>
 <div id="fpop" hidden><div id="fbox"><div class="txt" id="ftxt"><div class="kb"><p id="fko"></p></div><div class="eb"><p id="fen"></p></div><button id="fnx">이미지 보기 VIEW</button></div><div id="fimg"><canvas id="fcv" width="384" height="256"></canvas><div class="t2" id="ft2">지급 불가 · NOT PAYABLE (Cantor, 1891)</div><button id="fgo">다시 RESTART</button></div></div></div>
 <div id="xpop" hidden><div class="card" id="xcard"><div class="doc" id="xdoc"></div><div class="btns"><button id="xgo">닫기 CLOSE</button></div></div></div>
 <div id="npop" hidden><div class="card"><div class="meta" id="nmeta"></div><div class="ko" id="nko"></div><div class="en" id="nen"></div><div class="rq" id="nrq"></div><div class="btns"><button id="ngo">결제할 사진 고르기</button></div></div></div>
@@ -1080,11 +1080,11 @@ function winFX(pay){
 function payNote(pay){document.getElementById("paynote")?.remove();
   const won0=n=>Math.round((n||0)*10000).toLocaleString("ko-KR")+"원",R=window.LASTR||{};
   const e=document.createElement("div");e.id="paynote";
-  e.innerHTML=`<div class="ic">₩</div><div><div class="tp"><b>기계은행</b><span>지금</span></div>
+  e.innerHTML=`<div class="ic">₩</div><div><div class="tp"><b>은행</b><span>지금</span></div>
     <div class="bd">입금 <span class="am">${won0(pay)}</span> · 어음 배당금<small>${String(R.au||"발행인 미상").replace(/[<>&]/g,"")} 어음 결제 · 잔액 ${won0(won)}</small></div></div>`;
   document.body.appendChild(e);
-  e.animate([{transform:"translateX(calc(100% + 30px))"},{transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.9,.25,1.05)",fill:"both"});
-  setTimeout(()=>e.animate([{transform:"none",opacity:1},{transform:"translateX(calc(100% + 30px))",opacity:.6}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>e.remove()),5200)}
+  e.animate([{transform:"translate(-50%,-50%) scale(.86)",opacity:0},{transform:"translate(-50%,-50%) scale(1)",opacity:1}],{duration:360,easing:"cubic-bezier(.2,.9,.25,1.15)",fill:"both"});
+  setTimeout(()=>e.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(-50%,-50%) scale(.94)",opacity:0}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>e.remove()),5200)}
 function loseFX(v){document.getElementById("losefx")?.remove();const e=document.createElement("div");e.id="losefx";e.textContent="− "+CASH(v)+" → MACHINE";document.body.appendChild(e);
   e.animate([{opacity:0,transform:"translate(-50%,-30%)"},{opacity:1,transform:"translate(-50%,-50%)",offset:.2},{opacity:1,offset:.7},{opacity:0,transform:"translate(-50%,-80%)"}],{duration:1800,fill:"forwards"}).finished.then(()=>e.remove())}
 // 기계가 가져간 어음 값 = 어음이 요구한 이름들의 값 합
