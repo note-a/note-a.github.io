@@ -574,8 +574,18 @@
 #winfx .wf-bx>i{position:absolute;left:-2px;bottom:100%;background:#00da40;color:#000;font:600 12px -apple-system,system-ui,"Apple SD Gothic Neo",sans-serif;font-style:normal;padding:2px 7px;white-space:nowrap;letter-spacing:.2px}
 #winfx .wf-bx.big{border-width:3px}
 #winfx .wf-bx.big>i{left:-3px;font:700 clamp(15px,1.5vw,20px) -apple-system,system-ui,sans-serif;padding:4px 10px}
-#winfx .wf-amt{position:absolute;right:14px;bottom:12px;font:400 clamp(28px,4vw,56px)/1 Monaco,Menlo,monospace;letter-spacing:-1px;color:#000;font-variant-numeric:tabular-nums}
-#winfx .wf-amt small{display:block;text-align:right;font:11px Monaco,Menlo,monospace;letter-spacing:1px;color:#00a832;margin-bottom:6px}
+/* 실제 입금 알림처럼: macOS 알림 배너 (가상의 은행) */
+#paynote{position:fixed;top:14px;right:14px;z-index:100000;width:min(370px,calc(100vw - 28px));pointer-events:none;
+  background:rgba(246,246,246,.86);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);
+  border-radius:16px;box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 10px 32px rgba(0,0,0,.22);padding:11px 14px 12px 12px;display:grid;grid-template-columns:38px 1fr;gap:0 10px;
+  font:13px/1.32 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo",sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+#paynote .ic{width:38px;height:38px;border-radius:9px;background:linear-gradient(160deg,#3dff6b,#00b836);display:flex;align-items:center;justify-content:center;color:#fff;font:700 19px -apple-system,sans-serif;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
+#paynote .tp{display:flex;justify-content:space-between;align-items:baseline}
+#paynote .tp b{font-weight:600}
+#paynote .tp span{font-size:11.5px;color:#86868b}
+#paynote .bd{margin-top:1px}
+#paynote .bd .am{font-weight:600}
+#paynote .bd small{display:block;font-size:12px;color:#6e6e73;margin-top:1px}
 #losefx{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:99999;pointer-events:none;font:700 clamp(22px,3vw,40px) Monaco,Menlo,monospace;color:#eb5050;white-space:nowrap}
 </style>
 </head>
@@ -1063,12 +1073,18 @@ function winFX(pay){
     box(x,y,w,h,`paid ${(.6+Math.random()*.39).toFixed(2)}`,false,520+i*55)}
   // 화면 전체 = 하나의 인식: YOU WIN 1.00
   box(10,34,W-20,H-46,"YOU WIN 1.00",true,980);
-  const am=document.createElement("div");am.className="wf-amt";am.innerHTML=`<small>DIVIDEND · ROUND ${roundNo}</small><span>+₩0</span>`;o.appendChild(am);
-  am.animate([{opacity:0},{opacity:1}],{duration:200,delay:1100,fill:"both"});
-  const sp=am.querySelector("span"),t0=performance.now()+1100;
-  (function cu(){const k=Math.max(0,Math.min(1,(performance.now()-t0)/900));sp.textContent="+"+CASH(pay*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(cu)})();
+  // 금액: 실제 입금 알림처럼 오른쪽 위에서 배너가 내려온다
+  setTimeout(()=>payNote(pay),1250);
   document.querySelectorAll(".cash").forEach(c=>{c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")});
   setTimeout(()=>{o.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"}).finished.then(()=>o.remove())},3600)}
+function payNote(pay){document.getElementById("paynote")?.remove();
+  const won0=n=>Math.round((n||0)*10000).toLocaleString("ko-KR")+"원",R=window.LASTR||{};
+  const e=document.createElement("div");e.id="paynote";
+  e.innerHTML=`<div class="ic">₩</div><div><div class="tp"><b>기계은행</b><span>지금</span></div>
+    <div class="bd">입금 <span class="am">${won0(pay)}</span> · 어음 배당금<small>${String(R.au||"발행인 미상").replace(/[<>&]/g,"")} 어음 결제 · 잔액 ${won0(won)}</small></div></div>`;
+  document.body.appendChild(e);
+  e.animate([{transform:"translateX(calc(100% + 30px))"},{transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.9,.25,1.05)",fill:"both"});
+  setTimeout(()=>e.animate([{transform:"none",opacity:1},{transform:"translateX(calc(100% + 30px))",opacity:.6}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>e.remove()),5200)}
 function loseFX(v){document.getElementById("losefx")?.remove();const e=document.createElement("div");e.id="losefx";e.textContent="− "+CASH(v)+" → MACHINE";document.body.appendChild(e);
   e.animate([{opacity:0,transform:"translate(-50%,-30%)"},{opacity:1,transform:"translate(-50%,-50%)",offset:.2},{opacity:1,offset:.7},{opacity:0,transform:"translate(-50%,-80%)"}],{duration:1800,fill:"forwards"}).finished.then(()=>e.remove())}
 // 기계가 가져간 어음 값 = 어음이 요구한 이름들의 값 합
