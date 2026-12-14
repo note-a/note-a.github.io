@@ -928,7 +928,7 @@ function addLbl(html,cls,x,y,z){const d=document.createElement('div');d.classNam
 function angPos(th,y,r=W.R){return [Math.sin(th)*r,y,-Math.cos(th)*r]}
 function layout(){N=D.leaves.length;
   // 평평한 직사각형 벽: 화면 비율에 맞춘 거대한 밀착 인화지. 위→아래, 왼쪽→오른쪽으로 촬영일 순서대로 빈틈없이 채운다
-  W.rows=Math.max(6,Math.round(Math.sqrt(N*W.cw/(W.rh*1.7))));const cols=Math.ceil(N/W.rows);W.cols=cols;
+  W.rows=Math.max(6,Math.round(Math.sqrt(N*W.cw/(W.rh*(innerWidth/innerHeight)))));const cols=Math.ceil(N/W.rows);W.cols=cols;
   const ww=cols*W.cw,wh=W.rows*W.rh;W.ww=ww;W.wh=wh;W.R=Math.max(wh/2/Math.tan(30*Math.PI/180),ww/2/Math.tan(30*Math.PI/180)/1.7)*1.05;
   const xOf=c=>(c-(cols-1)/2)*W.cw,yOf=r=>((W.rows-1)/2-r)*W.rh;W.yOf=yOf;W.xOf=xOf;
   W.th=c=>Math.atan2(xOf(c),W.R);W.th0=Math.atan2(xOf(-.5),W.R);W.span=Math.atan2(xOf(cols-.5),W.R)-W.th0;
@@ -961,7 +961,7 @@ function layout(){N=D.leaves.length;
 const AT={k:24,cv:null,x:null,q:[],busy:0,done:new Uint8Array(0),o:null};
 function atlasInit(){const k=innerWidth<=820?16:AT.k;AT.k=k;const cv=document.createElement('canvas');cv.width=Math.ceil(W.ww*k);cv.height=Math.ceil(W.wh*k);cv.className='atlas';
   const x=cv.getContext('2d');AT.cv=cv;AT.x=x;AT.done=new Uint8Array(N);
-  const o=new CSS3DObject(cv);o.position.set(0,0,-W.R+.01);o.scale.setScalar(1/k);scene3.add(o);AT.o=o;atlasQueue();setInterval(atlasQueue,1200);for(let k2=0;k2<10;k2++)atlasNext()}
+  const o=new CSS3DObject(cv);o.position.set(0,0,-W.R+.01);o.scale.setScalar(1/k);scene3.add(o);AT.o=o;atlasQueue();setInterval(atlasQueue,1200);for(let k2=0;k2<24;k2++)atlasNext()}
 function atlasQueue(){camera.getWorldDirection(dir);const cx=Math.tan(ptz.pan)*W.R,cy=Math.tan(ptz.tilt)*W.R;AT.q=[];for(let i=0;i<N;i++)if(!AT.done[i])AT.q.push(i);
   AT.q.sort((a,b)=>{const pa=P.pos,da=Math.max(Math.abs(pa[a*3]-cx),Math.abs(pa[a*3+1]-cy)*1.6),db=Math.max(Math.abs(pa[b*3]-cx),Math.abs(pa[b*3+1]-cy)*1.6);return db-da})}
 function atlasNext(){const i=AT.q.pop();if(i==null){setTimeout(atlasNext,800);return}if(AT.done[i]){atlasNext();return}AT.done[i]=1;const p=D.leaves[i],im=new Image();
@@ -1000,13 +1000,14 @@ function syncPool(){camera.getWorldDirection(dir);own.forEach((it,i)=>{pv.fromAr
 /* ══ PTZ 카메라: 제자리에서 돌고(PAN), 숙이고(TILT), 당긴다(ZOOM) ══ */
 const ptz={pan:0,tilt:0,fov:64,tp:0,tt:0,tf:64,vp:0,vt:0,phase:'idle',af:0,afT:0};let presetName='WIDE';
 const dir=new THREE.Vector3();
-function aim(th,y,fov,name){ptz.user=false;ptz.vx=ptz.vy=0;ptz.tp=th;ptz.tt=Math.atan2(y,W.R);ptz.tf=Math.max(14,Math.min(72,fov));if(name){presetName=name;log('PTZ → '+name)}ptz.phase='pan'}
+function aim(th,y,fov,name){ptz.user=false;ptz.vx=ptz.vy=0;ptz.tp=th;ptz.tt=Math.atan2(y,W.R);ptz.tf=Math.max(14,Math.min(fitFov(),fov));if(name){presetName=name;log('PTZ → '+name)}ptz.phase='pan'}
 function frameSet(idx,name,pad_=1.18){if(!idx.length)return;let a0=1e9,a1=-1e9,y0=1e9,y1=-1e9;idx.forEach(i=>{const p=D.leaves[i];a0=Math.min(a0,p.th);a1=Math.max(a1,p.th);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});
   const vH=(y1-y0+1.4)/W.R,vW=(a1-a0)+1.7/W.R;const f=2*Math.atan(Math.max(vH,vW/camera.aspect)/2)*180/Math.PI*pad_;aim((a0+a1)/2,(y0+y1)/2,f,name)}
-function frameWide(){const v=Math.max((W.wh+8)/2/W.R,(W.ww+6)/2/W.R/camera.aspect);aim(0,0,Math.min(72,2*Math.atan(v)*180/Math.PI*1.04),'WIDE · ALL')}
+function fitFov(){return 2*Math.atan(Math.max(W.wh/2/W.R,W.ww/2/W.R/camera.aspect))*180/Math.PI}
+function frameWide(){aim(0,0,fitFov(),'WIDE · ALL')}
 function stepPTZ(dt){
   // 화면이 벽 밖으로 나가지 않게: 목표 위치를 벽 안쪽으로 묶는다
-  {const vh=Math.tan(ptz.tf*Math.PI/360)*W.R,vw=vh*camera.aspect,mx=Math.max(0,W.ww/2+1.5-vw),my=Math.max(0,W.wh/2+2.5-vh);
+  {const vh=Math.tan(ptz.tf*Math.PI/360)*W.R,vw=vh*camera.aspect,mx=Math.max(0,W.ww/2-vw),my=Math.max(0,W.wh/2-vh);
    const X=Math.max(-mx,Math.min(mx,Math.tan(ptz.tp)*W.R)),Y=Math.max(-my,Math.min(my,Math.tan(ptz.tt)*W.R));ptz.tp=Math.atan2(X,W.R);ptz.tt=Math.atan2(Y,W.R)}const sp={LOW:.55,MID:1,HIGH:1.7}[OPT.speed];
   if(ptz.user){if(!drag&&(ptz.vx||ptz.vy)){const [X,Y]=camXY();setXY(X+ptz.vx*dt,Y+ptz.vy*dt);const d=Math.exp(-dt*4.5);ptz.vx*=d;ptz.vy*=d;if(Math.hypot(ptz.vx,ptz.vy)<.05)ptz.vx=ptz.vy=0}
     const k=1-Math.exp(-dt*16);ptz.pan+=(ptz.tp-ptz.pan)*k;ptz.tilt+=(ptz.tt-ptz.tilt)*k;ptz.fov+=(ptz.tf-ptz.fov)*k;ptz.phase='idle';
@@ -1033,7 +1034,7 @@ const camXY=()=>[Math.tan(ptz.tp)*W.R,Math.tan(ptz.tt)*W.R];
 function setXY(x,y){ptz.tp=Math.atan2(x,W.R);ptz.tt=Math.atan2(y,W.R)}
 function userMode(){if(!ptz.user){ptz.user=true;ptz.tp=ptz.pan;ptz.tt=ptz.tilt;ptz.tf=ptz.fov}ptz.vx=ptz.vy=0;presetName='MANUAL'}
 function zoomAt(cx,cy,f){userMode();const nx=cx/innerWidth*2-1,ny=-(cy/innerHeight)*2+1,[X,Y]=camXY();const hv=Math.tan(ptz.tf*Math.PI/360)*W.R,hw=hv*camera.aspect;
-  const wx=X+nx*hw,wy=Y+ny*hv;ptz.tf=Math.max(ZMIN,Math.min(ZMAX,ptz.tf*f));const hv2=Math.tan(ptz.tf*Math.PI/360)*W.R,hw2=hv2*camera.aspect;setXY(wx-nx*hw2,wy-ny*hv2)}
+  const wx=X+nx*hw,wy=Y+ny*hv;ptz.tf=Math.max(ZMIN,Math.min(fitFov(),ptz.tf*f));const hv2=Math.tan(ptz.tf*Math.PI/360)*W.R,hw2=hv2*camera.aspect;setXY(wx-nx*hw2,wy-ny*hv2)}
 const onStage=e=>e.target===canvas||(e.target.closest&&e.target.closest('#c3'));
 addEventListener('pointerdown',e=>{if(!onStage(e))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};drag=null;dragMoved=true;return}
@@ -1129,7 +1130,7 @@ function miniView(){const box=$('mini'),w=box.clientWidth,vw=box.querySelector('
   const cx=Math.tan(ptz.pan)*W.R,hw=Math.tan(hf/2)*W.R,xx=v=>(v+W.ww/2)/W.ww*w,l=xx(cx-hw),r=xx(cx+hw);vw.style.left=Math.max(0,l)+'px';vw.style.width=Math.max(3,Math.min(w,r)-Math.max(0,l))+'px'}
 (()=>{const box=$('mini');let dn=false;const mv=e=>{const r=box.getBoundingClientRect(),k=(e.clientX-r.left)/r.width,ky=(e.clientY-r.top)/(r.height-12);userMode();setXY((k-.5)*W.ww,(.5-ky)*W.rows*W.rh)};
   box.addEventListener('pointerdown',e=>{dn=true;mv(e)});addEventListener('pointermove',e=>{if(dn)mv(e)});addEventListener('pointerup',()=>dn=false)})();
-addEventListener('resize',()=>{if(N)minimap()});
+addEventListener('resize',()=>{if(N){minimap();if(ptz.tf>fitFov()-.5)ptz.tf=fitFov()}});
 function timeline(){const tot=W.months.reduce((a,m)=>a+(m[2]-m[1]+1),0);$('tl').innerHTML=W.months.map(([M,a,b],k)=>`<div class="sg" style="flex:${b-a+1}" data-k="${k}">${esc(M.title)}</div>`).join('')+'<div class="ph" id="tlPh"></div>';
   $('tl').querySelectorAll('.sg').forEach(s=>s.onclick=()=>{const M=W.months[+s.dataset.k][0];frameSet(M.leaves.map(p=>p.gi),'MONTH · '+M.title)})}
 
@@ -1168,7 +1169,7 @@ function rel(){const p=I.pool[I.i];let L=[];
   stringify(L.slice(0,16).map(q=>[p.gi,q.gi]))}
 document.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{I.rel=b.dataset.rel;document.querySelectorAll('[data-rel]').forEach(x=>x.classList.toggle('on',x===b));if(I.pool.length)rel()});
 $('iPrev').onclick=()=>{I.i=(I.i-1+I.pool.length)%I.pool.length;showIns()};$('iNext').onclick=()=>{I.i=(I.i+1)%I.pool.length;showIns()};
-$('iX').onclick=()=>{$('ins').classList.remove('on');focusI=-1;stringify(fieldSel?[]:[]);if(fieldSel){$('fld').classList.add('on');fieldPick(fieldSel)}else{ptz.tf=Math.min(72,ptz.fov*2);presetName='MANUAL'}};
+$('iX').onclick=()=>{$('ins').classList.remove('on');focusI=-1;stringify(fieldSel?[]:[]);if(fieldSel){$('fld').classList.add('on');fieldPick(fieldSel)}else{ptz.tf=Math.min(fitFov(),ptz.fov*2);presetName='MANUAL'}};
 $('insImg').onclick=()=>proj();
 document.querySelectorAll('#itabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#itabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#ins .bd>.sec').forEach((s,k)=>s.classList.toggle('on',k===+b.dataset.it))});
 function proj(){const p=I.pool[I.i];if(!p)return;$('proj').classList.add('on');$('proj').querySelector('img').src=p.filename;
