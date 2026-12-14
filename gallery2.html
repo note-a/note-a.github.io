@@ -1046,9 +1046,15 @@ addEventListener('pointermove',e=>{const pp=ptrs.get(e.pointerId);if(pp){pp.x=e.
 addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
   if(drag){if(drag.m<5&&e.target===canvas){const i=pick(e);if(i>=0)inspect(D.leaves[i])}if(performance.now()-drag.lt>80){ptz.vx=ptz.vy=0}}drag=null;setTimeout(()=>dragMoved=false,0)});
 addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch=null;drag=null});
-addEventListener('wheel',e=>{if(!onStage(e))return;e.preventDefault();const d=e.deltaMode===1?e.deltaY*16:e.deltaY;zoomAt(e.clientX,e.clientY,Math.exp(d*(e.ctrlKey?.01:.0016)))},{passive:false});
+function panBy(px,py){userMode();const u=2*Math.tan(ptz.tf*Math.PI/360)*W.R/innerHeight,[X,Y]=camXY();setXY(X+px*u,Y-py*u)}
+addEventListener('wheel',e=>{if(!onStage(e))return;e.preventDefault();const m=e.deltaMode===1?16:1,dx=e.deltaX*m,dy=e.deltaY*m;
+  if(e.ctrlKey){zoomAt(e.clientX,e.clientY,Math.exp(dy*.01));return}                       // 트랙패드 핀치
+  if(e.shiftKey){panBy(dy||dx,0);return}                                                    // Shift+휠: 옆으로
+  const pad=dx!==0||(e.deltaMode===0&&Math.abs(dy)<40&&!Number.isInteger(dy/40));         // 트랙패드 두 손가락: 상하좌우 이동
+  if(pad)panBy(dx,dy);else zoomAt(e.clientX,e.clientY,Math.exp(dy*.0016))},{passive:false});
 addEventListener('dblclick',e=>{if(!onStage(e))return;zoomAt(e.clientX,e.clientY,e.shiftKey?2:.5)});
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='+'||e.key==='=')zoomAt(innerWidth/2,innerHeight/2,.8);if(e.key==='-'||e.key==='_')zoomAt(innerWidth/2,innerHeight/2,1.25);if(e.key==='0')frameWide()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='+'||e.key==='=')zoomAt(innerWidth/2,innerHeight/2,.8);if(e.key==='-'||e.key==='_')zoomAt(innerWidth/2,innerHeight/2,1.25);if(e.key==='0')frameWide();
+  if(!$('ins').classList.contains('on')&&!$('proj').classList.contains('on')){const s=innerHeight*.25;if(e.key==='ArrowLeft')panBy(-s,0);if(e.key==='ArrowRight')panBy(s,0);if(e.key==='ArrowUp')panBy(0,-s);if(e.key==='ArrowDown')panBy(0,s)}});
 function pick(e){mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(mv,camera);const h=ray.intersectObject(mesh);for(const x of h)if(shown(x.instanceId))return x.instanceId;return -1}
 let hvT=0;function hover(e){const n=performance.now();if(n-hvT<120||e.target!==canvas||!mesh)return;hvT=n;lockI=pick(e)}
 
