@@ -599,6 +599,19 @@
 #nchips #nbetgo{all:unset;cursor:pointer;border:1px solid #000;background:#000;color:#fff;font:12px var(--cd);padding:9px 14px}
 #nchips small{font-size:11px;color:#888;flex-basis:100%}
 #nchips small.bad{color:#d1242f}
+#nbet .stk{display:block;font-weight:400;color:#0000ee;margin-top:4px}
+#winfx .almost{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);background:#fff;border:3px solid #00da40;padding:14px 22px 18px;min-width:min(440px,80%);text-align:center;font:12px var(--cd);color:#000;overflow:hidden}
+#winfx .almost b{display:block;font:700 clamp(28px,4vw,52px)/1 -apple-system,system-ui,sans-serif;letter-spacing:.06em;color:#00da40;margin-bottom:8px}
+#winfx .almost span{display:block;font-size:15px} #winfx .almost em{display:block;font-style:normal;color:#888;font-size:11px;margin-top:4px}
+#winfx .almost i{position:absolute;left:0;bottom:0;height:6px;background:#00da40;width:0}
+#chase{all:unset!important;position:fixed!important;left:50%!important;bottom:28px!important;transform:translateX(-50%)!important;z-index:2147483646!important;cursor:pointer!important;background:#000!important;color:#fff!important;font:600 14px -apple-system,system-ui,"Apple SD Gothic Neo",sans-serif!important;padding:12px 22px!important;text-align:center!important;box-shadow:0 8px 26px rgba(0,0,0,.3)!important}
+#chase small{display:block;font:10px var(--cd);color:#aaa;margin-top:3px}
+#chase.on{background:#00da40!important;color:#000!important}
+#ticker{position:fixed;right:10px;bottom:10px;z-index:9;width:min(330px,40vw);pointer-events:none;font:11px/1.5 var(--cd)}
+#ticker div{background:rgba(255,255,255,.94);border:1px solid #000;padding:4px 8px;margin-top:4px}
+#ticker b{font-weight:600} #ticker span{color:#0a5c1f}
+#feed .p.mynote,#feed .p.mynote *{color:#d1242f!important}
+#loanno{all:revert!important;font:12px var(--F)!important;cursor:pointer}
 
 </style>
 </head>
@@ -615,7 +628,7 @@
 </div>
 </div>
 </div>
-<div id="rpop" hidden><div class="card" data-t="규칙"><div class="lights"><i></i><i></i><i></i></div><div class="doc"><ol><li>어음(나노바나나 프로에 쓰인 문장)이 하나씩 도착한다. 이미지를 약속했지만 아직 결제되지 않았다.<span class="en">A note (a prompt written for Nano Banana Pro) arrives, still unpaid.</span></li><li>어음이 도착하면 먼저 내 돈을 건다. 처음 잔고는 ₩100,000. 걸 금액은 잔고 안에서 직접 입력한다.<span class="en">When a note arrives, stake your own money first. You start with ₩100,000; type any amount up to your balance.</span></li><li>어음이 쓰인 그 주에 서울에서 찍힌 사진 네 장 중, 결제할 한 장을 고른다. 네 장은 어음이 요구한 이름·같은 종류의 이름이 있는 사진부터 나온다. 시간 제한은 없다.<span class="en">Pick, from four photographs taken in Seoul that same week, the one that pays it. Photos holding the required names, or names of the same kind, are dealt first. No time limit.</span></li><li>기계가 사진 속 사물에 이름을 붙인다. 문장의 단어는 기계가 아는 이름으로 환산돼야 결제할 수 있다. “도시”는 building이 되고, 환산되지 않는 단어는 결제할 수 없다.<span class="en">The machine names what it sees. A word pays only once converted into a name it knows: “city” becomes building.</span></li><li>이름의 값은 희소성으로 정해진다. 108장 중 흔한 이름은 싸고, 드문 이름은 비싸다.<span class="en">Names are priced by scarcity: common in the 108 photographs, cheap; rare, dear.</span></li><li>고른 사진에 요구한 이름이 있으면 결제, 당신의 승. 배당률은 1에 불러낸 이름값의 절반씩을 더한 것. 건 돈 × 배당률이 입금되고 조각은 화면 아래 선으로 이어진다.<span class="en">Name found: paid, you win. Odds are 1 plus half of each called name's price; stake × odds is deposited and the fragment joins the line below.</span></li><li>고른 사진엔 없고 다른 사진에 있었다면 ONE MORE. 건 돈의 절반이 기계에게 간다.<span class="en">Only another photo had it: ONE MORE. Half your stake goes to the machine.</span></li><li>어느 사진에도 없으면 기계의 승. 건 돈 전부가 기계의 몫이 된다. 잔고가 바닥나면 파산.<span class="en">None had it: the machine wins your whole stake. Balance at zero: bankrupt.</span></li><li>어음에는 만기가 있다. 도착 후 4판 안에 결제하지 못하면 부도 처리되어 장부에 남는다.<span class="en">Unpaid within 4 rounds, a note is dishonored and stays in the ledger.</span></li><li>결제할 수 있는 어음이 모두 결제되거나 부도나면 마지막 한 장이 지급된다.<span class="en">When every payable note is paid or dishonored, one last image is paid out.</span></li><li>타임라인과 시간 막대를 누르면 그때 쓰인 어음만 나온다. SHARES는 배당이 어떤 이름에 몰렸는지, UNPAID는 이름이 불리지 않은 나머지만, AUTO는 기계 혼자 고르고 결제하는 전시 모드.<span class="en">Click the timeline or an hour to play only notes from then. SHARES: who took the dividends. UNPAID: the unnamed remainder. AUTO: the machine plays alone.</span></li></ol></div><div class="btns"><button id="rgo">START</button></div></div></div>
+<div id="rpop" hidden><div class="card" data-t="규칙"><div class="lights"><i></i><i></i><i></i></div><div class="doc"><ol><li>어음(나노바나나 프로에 쓰인 문장)이 하나씩 도착한다. 이미지를 약속했지만 아직 결제되지 않았다.<span class="en">A note (a prompt written for Nano Banana Pro) arrives, still unpaid.</span></li><li>어음이 도착하면 먼저 내 돈을 건다. 처음 잔고는 ₩100,000. 걸 금액은 잔고 안에서 직접 입력한다.<span class="en">When a note arrives, stake your own money first. You start with ₩100,000; type any amount up to your balance.</span></li><li>어음이 쓰인 그 주에 서울에서 찍힌 사진 네 장 중, 결제할 한 장을 고른다. 네 장은 어음이 요구한 이름·같은 종류의 이름이 있는 사진부터 나온다. 시간 제한은 없다.<span class="en">Pick, from four photographs taken in Seoul that same week, the one that pays it. Photos holding the required names, or names of the same kind, are dealt first. No time limit.</span></li><li>기계가 사진 속 사물에 이름을 붙인다. 문장의 단어는 기계가 아는 이름으로 환산돼야 결제할 수 있다. “도시”는 building이 되고, 환산되지 않는 단어는 결제할 수 없다.<span class="en">The machine names what it sees. A word pays only once converted into a name it knows: “city” becomes building.</span></li><li>이름의 값은 희소성으로 정해진다. 108장 중 흔한 이름은 싸고, 드문 이름은 비싸다.<span class="en">Names are priced by scarcity: common in the 108 photographs, cheap; rare, dear.</span></li><li>고른 사진에 요구한 이름이 있으면 결제, 당신의 승. 배당률은 0.4에 불러낸 이름값의 절반씩을 더한 것. 건 돈 × 배당률이 입금되고 조각은 화면 아래 선으로 이어진다. 흔한 이름은 배당률이 1보다 작아, 이겨도 건 돈보다 적게 돌아온다. 연속으로 이기면 배당이 ×1.2, ×1.5, ×2, ×3으로 커지고 한 번 지면 처음으로 돌아간다.<span class="en">Name found: paid, you win. Odds are 0.4 plus half of each called name's price; stake × odds is deposited. Common names pay under 1: a win can still lose money. Winning streaks multiply payouts ×1.2, ×1.5, ×2, ×3; one loss resets them.</span></li><li>고른 사진엔 없고 다른 사진에 있었다면 ONE MORE. 건 돈의 절반이 기계에게 간다.<span class="en">Only another photo had it: ONE MORE. Half your stake goes to the machine.</span></li><li>어느 사진에도 없으면 기계의 승. 건 돈 전부가 기계의 몫이 된다. 지고 나면 잃은 돈의 두 배를 다음 판에 거는 버튼이 뜬다. 잔고가 바닥나면 기계가 ₩100,000을 먼저 내주고, 당신은 ₩120,000을 갚겠다는 어음을 쓴다. 배당의 30%가 자동으로 빚을 갚는다.<span class="en">None had it: the machine wins your whole stake. After a loss you are offered to double your next stake. At zero the machine advances ₩100,000 and you write a note promising ₩120,000; 30% of each dividend repays it.</span></li><li>어음에는 만기가 있다. 도착 후 4판 안에 결제하지 못하면 부도 처리되어 장부에 남는다.<span class="en">Unpaid within 4 rounds, a note is dishonored and stays in the ledger.</span></li><li>결제할 수 있는 어음이 모두 결제되거나 부도나면 마지막 한 장이 지급된다.<span class="en">When every payable note is paid or dishonored, one last image is paid out.</span></li><li>타임라인과 시간 막대를 누르면 그때 쓰인 어음만 나온다. SHARES는 배당이 어떤 이름에 몰렸는지, UNPAID는 이름이 불리지 않은 나머지만, AUTO는 기계 혼자 고르고 결제하는 전시 모드.<span class="en">Click the timeline or an hour to play only notes from then. SHARES: who took the dividends. UNPAID: the unnamed remainder. AUTO: the machine plays alone.</span></li></ol></div><div class="btns"><button id="rgo">START</button></div></div></div>
 <div id="fpop" hidden><div id="fbox"><div class="txt" id="ftxt"><div class="kb"><p id="fko"></p></div><div class="eb"><p id="fen"></p></div><button id="fnx">이미지 보기 VIEW</button></div><div id="fimg"><canvas id="fcv" width="384" height="256"></canvas><div class="t2" id="ft2">지급 불가 · NOT PAYABLE (Cantor, 1891)</div><button id="fgo">다시 RESTART</button></div></div></div>
 <div id="xpop" hidden><div class="card" id="xcard"><div class="doc" id="xdoc"></div><div class="btns"><button id="xgo">닫기 CLOSE</button></div></div></div>
 <div id="npop" hidden><div class="card"><div class="meta" id="nmeta"></div><div class="ko" id="nko"></div><div class="en" id="nen"></div><div class="rq" id="nrq"></div><div id="nbet"><div id="nodds"></div><div id="nchips"></div></div><div class="btns"><button id="ngo">기본 ₩10,000 걸기</button></div></div></div>
@@ -755,7 +768,13 @@ let lostT=0;const START=10;let bank=START;const bal=()=>bank;
 // 베팅: 판마다 내 돈을 건다. 배당률 = 1 + (불러낸 이름들의 희소 값 합)/2
 const STAKES=[1,3,5,'ALL'];
 const mult=l=>1+val(l)/2;
-const oddsTxt=i=>(P[i][6]||[]).filter(l=>MC[l]).map(l=>`${esc(l)} +${(val(l)/2).toFixed(1)}`).join(' · ')||'지급 수단 없음';
+// 사행 장치 상태
+let streak=0, debt=0, loans=0, lastStake=1, chaseStake=0, loanOpen=false;
+const BASE=.4;                                   // 배당률 = 0.4 + 이름값/2 (흔한 이름은 1 미만 → 이겨도 손해)
+const STREAKX=[1,1.2,1.5,2,3];                    // 연승 보너스
+const sx=()=>STREAKX[Math.min(streak,STREAKX.length-1)];
+const W0=n=>Math.round((n||0)*10000).toLocaleString("ko-KR");
+const oddsTxt=i=>(P[i][6]||[]).filter(l=>MC[l]).map(l=>`${esc(l)} ×${(BASE+val(l)/2).toFixed(1)}`).join(' · ')||'지급 수단 없음';
 const stakeOf=v=>Math.min(+v||0,Math.max(0,bank));
 const CASH=v=>{const n=Math.round((v||0)*10000);return (n<0?"−":"")+"₩"+Math.abs(n).toLocaleString("ko-KR")};
 const cashH=v=>`<span class="cash${(v||0)<0?" neg":""}">${CASH(v)}</span>`;
@@ -772,13 +791,13 @@ function drawZ(){ const c=document.getElementById("zc"); if(!c) return; const x=
 function drawSlip(){
   const s4=document.getElementById("s4"), s5=document.getElementById("s5"), s6=document.getElementById("s6"), sb=document.getElementById("sbar");
   const payable=P.filter(p=>p[6]&&p[6].length).length;
-  s4.innerHTML=`<span>나 : 기계<b>${cashH(bal())} : ${cashH(macWon)}</b></span><span>잔고<b>${cashH(bal())}</b></span><span>베팅<b>${ev&&ev.stake!==undefined?cashH(stakeOf(ev.stake)):"—"}</b></span><span>결제<b>${settled.size}<small style="font-size:10px;color:#888"> / ${payable}</small></b></span><span>연속체 길이<b>${lineCols.toLocaleString()}</b></span>`;
+  s4.innerHTML=`<span>나 : 기계<b>${cashH(bal())} : ${cashH(macWon)}</b></span><span>잔고<b>${cashH(bal())}</b></span><span>베팅<b>${ev&&ev.stake!==undefined?cashH(stakeOf(ev.stake)):"—"}</b></span><span>연승<b>${streak} · ×${sx()}</b></span>${debt>0?`<span>빚<b>₩${W0(debt)}</b></span>`:""}<span>결제<b>${settled.size}<small style="font-size:10px;color:#888"> / ${payable}</small></b></span><span>연속체 길이<b>${lineCols.toLocaleString()}</b></span>`;
   if(ev && ev.note!==undefined){ const p=P[ev.note], et=t-ev.t0;
     s1.textContent=p[1]; s5.innerHTML=`${esc(p[7]||p[4])}<span class="en">${esc(p[4])}</span>`;
     const m=ev.match||[]; s6.innerHTML=`REQUIRES `+p[6].map(l=>`<span class="${m.includes(l)?"ok":""}">${esc(l)}</span>`).join("");
     if(et<HOLD){ slip.className="armed"; s2.textContent="미결제 · 왼쪽에서 이 문장을 채울 사진을 고르세요"; s3.textContent=""; sb.style.width=(100*et/HOLD)+"%"; }
     else if(et<E0){ slip.className="armed"; s2.textContent="machine is naming …"; s3.textContent=""; sb.style.width="100%"; }
-    else if(m.length){ slip.className="paid"; s2.textContent=`결제 완료 · +${CASH(ev.sum.won||0)}`; s3.textContent="PAID"; sb.style.width="100%"; }
+    else if(m.length){ slip.className="paid"; s2.textContent=`결제 완료 · 입금 +${CASH(ev.sum.gross||0)}`; s3.textContent="PAID"; sb.style.width="100%"; }
     else { slip.className="dis"; s2.textContent= ev.pick===undefined?"사진을 고르지 않음 · 미결제":"일치하는 이름 없음 · 미결제"; s3.textContent="UNPAID"; sb.style.width="100%"; }
   } else { slip.className=""; s1.textContent="문장"; s2.textContent="next prompt incoming"; s3.textContent=""; s5.textContent=""; s6.innerHTML=""; sb.style.width="0"; }
   { const p2=n=>String(n).padStart(2,"0"), payable=P.filter(q=>q[6].length).length;
@@ -804,7 +823,7 @@ function drawSlip(){
         ev.ks.forEach((k,i)=>{ const mm=DATA.mine[k]; const nm=et<E0?"—":([...new Set(mm.boxes.map(b=>b[4]))].join(", ")||"nothing");
           h+=`<tr class="ph ${i===ev.pick?"pk":""}"><td>${"ABCD"[i]} ${esc(G(mm,"FILE").replace(".RAF",""))}<br><span class="s">${esc(G(mm,"DATE").slice(5,16))} · ${esc(G(mm,"SHUTTER"))} · ISO ${esc(G(mm,"ISO"))}</span></td><td>${esc(nm)}</td></tr>`; });
       } else h+=r("ROUND",`${roundNo} done, waiting`);
-      h+=`<tr class="gap"><td></td><td></td></tr>`+r("YOU : MACHINE",`${cashH(bal())} : ${cashH(macWon)}`)+r("잔고 BALANCE",`${cashH(bal())} <span class="s">/ 처음 ${CASH(START)}</span>`)+r("배당 DIVIDEND",cashH(won))+r("잃은 돈",cashH(-lostT))+r("결제된 어음",`${settled.size} / ${payable}`)+r("CONTINUUM",`${lineCols.toLocaleString()} px`)+`</table>`;
+      h+=`<tr class="gap"><td></td><td></td></tr>`+r("YOU : MACHINE",`${cashH(bal())} : ${cashH(macWon)}`)+r("잔고 BALANCE",`${cashH(bal())} <span class="s">/ 처음 ${CASH(START)}</span>`)+r("연승 STREAK",`${streak} · 보너스 ×${sx()}`)+r("빚 DEBT",debt>0?`₩${W0(debt)} · 내 어음 ${loans}장`:"—")+r("배당 DIVIDEND",cashH(won))+r("잃은 돈",cashH(-lostT))+r("결제된 어음",`${settled.size} / ${payable}`)+r("CONTINUUM",`${lineCols.toLocaleString()} px`)+`</table>`;
       if(V.innerHTML!==h) V.innerHTML=h; }
   }
 
@@ -1124,16 +1143,16 @@ function winFX(pay){
   setTimeout(()=>payNote(pay),1250);
   document.querySelectorAll(".cash").forEach(c=>{c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")});
   setTimeout(()=>{o.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"}).finished.then(()=>o.remove())},3600)}
-function payNote(pay){document.getElementById("paynote")?.remove();
+function payNote(pay,lbl){document.getElementById("paynote")?.remove();
   const out=pay<0,amt=Math.abs(pay),won0=n=>Math.round((n||0)*10000).toLocaleString("ko-KR")+"원",sgn=n=>(n<0?"−":"")+won0(Math.abs(n)),R=window.LASTR||{},au=String(R.au||"발행인 미상").replace(/[<>&]/g,"");
   const e=document.createElement("div");e.id="paynote";if(out)e.className="out";
   e.innerHTML=out
     ?`<div class="ic">₩</div><div><div class="tp"><b>은행</b><span>지금</span></div><div class="bd">출금 <span class="am">−${won0(amt)}</span> · 미결제 어음<small>${au} 어음 → 기계 · 잔액 ${sgn(bal())}</small></div></div>`
-    :`<div class="ic">₩</div><div><div class="tp"><b>은행</b><span>지금</span></div><div class="bd">입금 <span class="am">+${won0(amt)}</span> · 어음 배당금<small>${au} 어음 결제 · 잔액 ${sgn(bal())}</small></div></div>`;
+    :`<div class="ic">₩</div><div><div class="tp"><b>은행</b><span>지금</span></div><div class="bd">입금 <span class="am">+${won0(amt)}</span> · ${lbl?lbl[0]:"어음 배당금"}<small>${lbl?lbl[1]:au+" 어음 결제"} · 잔액 ${sgn(bal())}</small></div></div>`;
   document.body.appendChild(e);
   e.animate([{transform:"translate(-50%,-50%) scale(.86)",opacity:0},{transform:"translate(-50%,-50%) scale(1)",opacity:1}],{duration:360,easing:"cubic-bezier(.2,.9,.25,1.15)",fill:"both"});
-  setTimeout(()=>e.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(-50%,-50%) scale(.94)",opacity:0}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>e.remove()),5200)}
-function loseFX(v,kind){
+  setTimeout(()=>e.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(-50%,-50%) scale(.94)",opacity:0}],{duration:380,easing:"cubic-bezier(.5,0,.8,.4)",fill:"forwards"}).finished.then(()=>e.remove()),2300)}
+function loseFX(v,kind,near){
   document.getElementById("winfx")?.remove();
   const L=document.getElementById("left").getBoundingClientRect();
   const o=document.createElement("div");o.id="winfx";o.className="lose";Object.assign(o.style,{left:L.left+"px",top:L.top+"px",width:L.width+"px",height:L.height+"px"});document.body.appendChild(o);
@@ -1152,7 +1171,11 @@ function loseFX(v,kind){
     sv.innerHTML='<line x1="0" y1="0" x2="100" y2="100" stroke="#00da40" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="100" y1="0" x2="0" y2="100" stroke="#00da40" stroke-width="1" vector-effect="non-scaling-stroke"/>';
     b.appendChild(sv);sv.animate([{opacity:0},{opacity:1}],{duration:100,delay:780+i*60,fill:"both"})}
   box(10,34,W-20,H-46,kind==="one"?"ONE MORE 0.50":"MACHINE WINS 1.00",true,1050);
-  setTimeout(()=>payNote(-v),1250);
+  if(near){ const nb=document.createElement("div"); nb.className="almost"; o.appendChild(nb);
+    nb.innerHTML=`<b>ALMOST</b><span>${esc(near.a)}</span><em>${esc(near.b)}</em>`;
+    nb.animate([{opacity:0,transform:"translate(-50%,-50%) scale(1.25)"},{opacity:1,transform:"translate(-50%,-50%) scale(1)"}],{duration:900,delay:500,easing:"cubic-bezier(.2,.9,.25,1)",fill:"both"});
+    const bar=document.createElement("i"); nb.appendChild(bar); bar.animate([{width:"0%"},{width:(near.p*100)+"%"}],{duration:1600,delay:900,easing:"cubic-bezier(.1,.9,.1,1)",fill:"forwards"}); }
+  setTimeout(()=>payNote(-v),near?2100:1250);
   setTimeout(()=>{o.animate([{opacity:1},{opacity:0}],{duration:350,fill:"forwards"}).finished.then(()=>o.remove())},3600)}
 
 // 손실 밸런스 (모의 2만 판: 아무거나 고르면 판당 약 −2만원, 잘 고르면 약 +2.5만원)
@@ -1214,7 +1237,7 @@ function showPop(kind,dur){
   { const p0=P[r.note], m0=r.match||[], ko=(p0[7]||p0[4]); const F4=k=>(DATA.mine[k].meta.find(x=>x[0]==="FILE")||[,""])[1].replace(".RAF","");
     const vv= r.v==="win"?"YOU WIN":r.v==="one"?"ONE MORE":"MACHINE WINS";
     const ln=document.createElement("div"); ln.className="p"+(m0.length?" ok":"");
-    ln.innerHTML=`<span class="in"><i class="shp ${r.v==="win"?"win":r.v==="one"?"one":"lose"}"></i>ROUND ${roundNo} · ${vv}</span>${esc(ko.length>60?ko.slice(0,60)+"…":ko)}<span class="sub">${esc(p0[1])} · ${conv(r.note)} → ${r.pick===undefined?"no pick":esc(F4(r.ks[r.pick]))+(m0.length?" · 결제, 베팅 "+CASH(r.stake||0)+" → +"+CASH(r.won||0):" · 미결제 "+CASH(-(r.lost||0)))}</span>`;
+    ln.innerHTML=`<span class="in"><i class="shp ${r.v==="win"?"win":r.v==="one"?"one":"lose"}"></i>ROUND ${roundNo} · ${vv}</span>${esc(ko.length>60?ko.slice(0,60)+"…":ko)}<span class="sub">${esc(p0[1])} · ${conv(r.note)} → ${r.pick===undefined?"no pick":esc(F4(r.ks[r.pick]))+(m0.length?" · 결제, 베팅 "+CASH(r.stake||0)+" → 입금 +"+CASH(r.gross||0):" · 미결제 "+CASH(-(r.lost||0)))}</span>`;
     window.LASTR={v:vv,au:p0[1],ko:ko}; conAdd(ln); trim(); const e0=feed.querySelector(".empty"); if(e0) e0.remove(); }
   const p=P[r.note], m=r.match||[];
   const F=k=>(DATA.mine[k].meta.find(x=>x[0]==="FILE")||[,""])[1];
@@ -1232,17 +1255,20 @@ function showPop(kind,dur){
 발행      ${md(p[0])} · 사진 ${spanT(r.span)} 서울
 PICKED    ${r.pick===undefined?"none":esc(F3(r.ks[r.pick]))}
 NAMED     ${r.pick===undefined?"none":esc([...new Set(DATA.mine[r.ks[r.pick]].boxes.map(b=>b[4]))].join(", ")||"nothing")}
-베팅      ${CASH(r.stake||0)}${r.v==="win"?` × ${(r.mult||1).toFixed(1)}`:""}
-${r.v==="win"?`배당      +${CASH(r.won)}`:r.v==="one"?`절반 손실 ${CASH(-(r.lost||0))}`:`전부 손실 ${CASH(-(r.lost||0))}`} (잔고 ${CASH(bal())})
+베팅      ${CASH(r.stake||0)}${r.v==="win"?` × ${(r.mult||1).toFixed(2)}${r.sx>1?` (연승 ×${r.sx})`:""}`:""}
+${r.v==="win"?`입금      +${CASH(r.gross)}`:r.v==="one"?`절반 손실 ${CASH(-(r.lost||0))}`:`전부 손실 ${CASH(-(r.lost||0))}`} (잔고 ${CASH(bal())})${r.v==="win"?`
+<span style="color:#aaa!important">실제 손익 ${r.won<0?"−":"+"}₩${W0(Math.abs(r.won))}${r.repay?` · 빚 상환 ₩${W0(r.repay)}`:""}</span>`:r.lostStreak?`
+연승 ${r.lostStreak} 끊김 · 보너스 ×1`:""}
 SCORE     YOU ${CASH(bal())} : ${CASH(macWon)} MACHINE</div>`;
   beep(v);
-  if(v==="win") winFX(r.won||0); else loseFX(r.lost||0,r.v);
+  if(v==="win") winFX(r.gross||0); else loseFX(r.lost||0,r.v,r.near);
+  if(v!=="win" && !AUTO) chaseBtn(r); else document.getElementById("chase")?.remove();
   gp.hidden=false; gpUntil=t+dur;
 }
 function tickPop(){
   if(!gp.hidden && t>=gpUntil) gp.hidden=true;
   if(tagOn){ const left=Math.max(0,nextEv-t); gtag.innerHTML=`ROUND ${roundNo+1} · next prompt in <b>${left>2?3:left>1?2:1}</b>`; if(ev||left<=0){tagOn=false;gtag.hidden=true;} }
-  if(!ev && nextEv-t<=3 && preShown!==roundNo && t>2){ preShown=roundNo; showPop("pre"); }
+  if(loanOpen && xpop.hidden) offerLoan();
 }
 let roundNo=0, youW=0, macW=0;
 const F0=k=>(DATA.mine[k].meta.find(x=>x[0]==="FILE")||[,""])[1];
@@ -1309,19 +1335,21 @@ function frame(){
       if(s.match.length){ s.v="win"; youW++;
         const k=ev.ks[ev.pick], m=DATA.mine[k]; let pay=0;
         const _seen=new Set(); for(const b of m.boxes){ if(!s.match.includes(b[4])) continue; if(!_seen.has(b[4])){_seen.add(b[4]); pay+=val(b[4]);} { const sh=shares.get(b[4])||{n:0,tok:0}; sh.n++; sh.tok+=val(b[4]); shares.set(b[4],sh); } paidK.set(k,(paidK.get(k)||0)+1); const [x1,y1,x2,y2]=b; s.res.push([k,x1,y1,x2-x1,y2-y1]); unroll(mineImgs[k],x1,y1,x2-x1,y2-y1); paidFr.push([k,x1,y1,x2-x1,y2-y1]); }
-        s.mult=1+pay/2; s.won=stake*(s.mult-1); won+=s.won; bank+=s.won; rescued++;
+        s.sx=sx(); s.mult=(BASE+pay/2)*s.sx; s.gross=stake*s.mult; s.won=s.gross-stake; won+=s.gross; bank+=s.won; rescued++; streak++;
+        if(s.won>0 && debt>0){ const rp=Math.min(debt,s.won*.3); debt-=rp; bank-=rp; s.repay=rp; }
         const html=`<div class="s paid"><span class="x">결제 완료</span> ${esc((m.meta.find(r=>r[0]==="FILE")||[,""])[1])} · ${esc(s.match.join(", "))}</div>`;
         settled.set(ev.note,html); const el=[...feed.querySelectorAll(".p")].find(e=>+e.dataset.i===ev.note); if(el){ const sE=el.querySelector(".s"); if(sE) sE.outerHTML=html; const b=el.querySelector(".st"); if(b){b.className="st ok";b.textContent="PAID";} } drawCount();
         if(allPaid()) setTimeout(showFinal,5600);
-      } else if(ev.pick!==undefined && s.could.length){ s.v="one"; macW++; s.lost=stake/2; macWon+=s.lost; lostT+=s.lost; bank-=s.lost; }
-      else { s.v="lose"; macW++; s.lost=stake; macWon+=s.lost; lostT+=s.lost; bank-=s.lost; }
+      } else if(ev.pick!==undefined && s.could.length){ s.v="one"; macW++; s.lost=stake/2; macWon+=s.lost; lostT+=s.lost; bank-=s.lost; s.lostStreak=streak; streak=0; s.near=nearMiss(ev,"one"); }
+      else { s.v="lose"; macW++; s.lost=stake; macWon+=s.lost; lostT+=s.lost; bank-=s.lost; s.lostStreak=streak; streak=0; s.near=nearMiss(ev,"lose"); }
+      lastStake=stake; chaseStake=0; if(AUTO && s.v!=="win" && Math.random()<.6) chaseStake=s.lost*2;
     }
     lastKs=ev.ks.slice(); roundSum=ev.sum; ev=null; showPop("res",5); ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H); 
   }
   if(t>=nextEv){
     if(AUTO && roundNo>0 && roundNo%6===0 && interAt!==roundNo){ interAt=roundNo; ((roundNo/6)%2?showShares:showUnpaid)(); setTimeout(()=>{ if(AUTO) xpop.hidden=true; },9000); nextEv=t+10; return; }
     checkDue(); if(roundNo>0 && allPaid()){ showFinal(); nextEv=1e9; return; }
-    if(bank<=0.0001){ if(AUTO){ bank=START; } else { broke(); nextEv=1e9; return; } }
+    if(bank<=0.0001){ if(AUTO){ takeLoan(); } else { offerLoan(); nextEv=1e9; return; } }
     // pick an unpaid note that at least one photograph could pay, then deal 4 photographs including one payer
     const labs=new Set(DATA.mine.flatMap(m=>m.boxes.map(b=>b[4])));
     let cand=P.map((p,i)=>i).filter(i=>!settled.has(i)&&P[i][6].some(l=>labs.has(l))); cand=cand.filter(i=>!dishon.has(i)); { const vc=cand.filter(i=>view.includes(i)); if(vc.length) cand=vc; } { const op=cand.filter(i=>due.has(i)); if(op.length&&Math.random()<.5) cand=op; }
@@ -1342,7 +1370,7 @@ function frame(){
     const pts=pool.map(i=>DATA.mine[i].ts);
     ks.sort(()=>Math.random()-.5);
     FADET=0.8; SHOW=E0+FADET; pinsLeft=4+extraPins(); ev={ks,t0:t,note,span:[Math.min(...pts),Math.max(...pts)],st:ks.map(()=>({sold:new Set(),res:[],pins:[]})),sum:{res:[],sold:[],won:0,pts:0,dead:[]}}; roundNo++; if(!due.has(note)) due.set(note,roundNo); gp.hidden=true; gtag.hidden=true; tagOn=false; showNote();
-    nextEv=t+SHOW+rnd(7,8);
+    nextEv=t+SHOW+rnd(1.6,2.2);   // 쉬는 시간 없음: 결과가 끝나기 전에 다음 어음
     pushMeta(ks.map(k=>DATA.mine[k]),ks); drawPhoto(0); return;
   }
   for(let i=poisson(1.7);i>0;i--) spawn();
@@ -1375,8 +1403,8 @@ function showNote(){ if(!ev||ev.note===undefined) return; const p=P[ev.note], d=
   document.getElementById("nmeta").textContent=`${p[1]} · ${d.getUTCFullYear()}-${p2(d.getUTCMonth()+1)}-${p2(d.getUTCDate())} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())} UTC · 어음 #${ev.note+1} · ROUND ${roundNo}`;
   document.getElementById("nko").textContent=p[7]||p[4]; document.getElementById("nen").textContent=p[4];
   document.getElementById("nrq").innerHTML=`환산 ${conv(ev.note)}<br>가격 ${prices(ev.note)}<br>발행 ${md(p[0])} · 결제 수단은 같은 주 서울에서 찍힌 사진 ${spanT(ev.span)}<br>문장의 단어는 기계의 이름으로만 결제된다. <b>${esc(p[6].join(", "))}</b>이 있는 사진을 고르세요<br>만기 ROUND ${due.get(ev.note)+DUE-1} · ${Math.max(0,due.get(ev.note)+DUE-1-roundNo)}판 남음`;
-  document.getElementById("nodds").innerHTML=`잔고 ${CASH(bal())} · 배당률 ×1 ${oddsTxt(ev.note)}<span>걸 금액을 직접 입력하고 사진을 고른다. 불러낸 이름의 배당률을 더한 만큼 건 돈이 불어나고, 다른 사진에만 있었으면 절반, 어디에도 없으면 전부 기계에게 간다.<br>Type your stake first. Paid: stake × odds. Only another photo had it: lose half. None: lose it all.</span>`; drawChips();
-  document.getElementById("npop").hidden=false; if(AUTO) setTimeout(()=>{ if(ev&&ev.stake===undefined) ev.stake=pick([1,2,3,5]); document.getElementById("npop").hidden=true; },2200); }
+  document.getElementById("nodds").innerHTML=`잔고 ${CASH(bal())}${debt>0?` · 빚 ₩${W0(debt)}`:""} · 배당률 ${oddsTxt(ev.note)}${streak?`<b class="stk">${streak}연승 · 보너스 ×${sx()} · 지면 0으로</b>`:`<b class="stk">이기면 연승 보너스 ×1.2부터</b>`}<span>걸 금액을 직접 입력하고 사진을 고른다. 맞히면 건 돈 × 배당률이 입금되고, 다른 사진에만 있었으면 절반, 어디에도 없으면 전부 기계에게 간다.<br>Type your stake. Paid: stake × odds is deposited. Only another photo had it: lose half. None: lose it all.</span>`; drawChips();
+  document.getElementById("npop").hidden=false; if(AUTO) setTimeout(()=>{ if(ev&&ev.stake===undefined) ev.stake=chaseStake?Math.min(chaseStake,bank):pick([1,2,3,5]); chaseStake=0; document.getElementById("npop").hidden=true; },2200); }
 function closeNote(v){ if(ev&&ev.note!==undefined&&ev.stake===undefined) ev.stake=v===undefined?1:v; document.getElementById("npop").hidden=true; drawSlip(); }
 document.getElementById("ngo").onclick=()=>closeNote(Math.min(1,bank));
 document.getElementById("npop").addEventListener("click",e=>{ if(e.target.id==="npop") document.getElementById("nstake")?.focus(); });
@@ -1385,12 +1413,38 @@ function drawChips(){ const c=document.getElementById("nchips"); if(!c) return;
   c.innerHTML=`<label>₩<input id="nstake" type="text" inputmode="numeric" autocomplete="off" placeholder="걸 금액 입력"></label><button id="nbetgo">걸기 BET</button><small id="nwarn">최대 ${max.toLocaleString("ko-KR")}원</small>`;
   const inp=document.getElementById("nstake"), w=document.getElementById("nwarn");
   const parse=()=>+String(inp.value).replace(/[^\d]/g,"");
-  inp.oninput=()=>{ const v=parse(); inp.value=v?v.toLocaleString("ko-KR"):""; w.textContent=v>max?`잔고 초과 · 최대 ${max.toLocaleString("ko-KR")}원`:v?`배당 시 최대 +${Math.round(v*(P[ev.note][6]||[]).filter(l=>MC[l]).reduce((a,l)=>a+val(l)/2,0)).toLocaleString("ko-KR")}원`:`최대 ${max.toLocaleString("ko-KR")}원`; w.className=v>max?"bad":""; };
-  const go=()=>{ const v=parse(); if(!v||v>max){ w.className="bad"; inp.focus(); return; } if(ev) ev.stake=v/10000; closeNote(v/10000); };
+  inp.oninput=()=>{ const v=parse(); inp.value=v?v.toLocaleString("ko-KR"):""; if(ev) chaseStake=0; w.textContent=v>max?`잔고 초과 · 최대 ${max.toLocaleString("ko-KR")}원`:v?`맞히면 최대 ₩${Math.round(v*(BASE+(P[ev.note][6]||[]).filter(l=>MC[l]).reduce((a,l)=>a+val(l)/2,0))*sx()).toLocaleString("ko-KR")} 입금`:`최대 ${max.toLocaleString("ko-KR")}원`; w.className=v>max?"bad":""; };
+  const go=()=>{ document.getElementById("chase")?.remove(); const v=parse(); if(!v||v>max){ w.className="bad"; inp.focus(); return; } if(ev) ev.stake=v/10000; closeNote(v/10000); };
   document.getElementById("nbetgo").onclick=go;
   inp.onkeydown=e=>{ e.stopPropagation(); if(e.key==="Enter") go(); };
-  setTimeout(()=>inp.focus(),50); }
-function broke(){ openX(`파산 · 잔고가 바닥났다<span class="en">BANKRUPT · your balance is gone</span><div class="sum">${roundNo}판 동안 건 돈은 모두 결제되지 않은 어음에 묶였다. 기계가 가져간 돈 ${CASH(macWon)}, 당신이 받은 배당 ${CASH(won)}. 처음 가진 돈은 ${CASH(START)}였다.<span class="en">Over ${roundNo} rounds your money went into notes that were never paid. The machine took ${CASH(macWon)}; you were paid ${CASH(won)}. You started with ${CASH(START)}.</span></div>`); document.getElementById("xgo").textContent="다시 RESTART"; document.getElementById("xgo").onclick=()=>location.reload(); }
+  { const ch=chaseStake, pre=Math.min(ch||lastStake,Math.max(0,bank)); if(pre>0){ inp.value=W0(pre); inp.oninput(); } chaseStake=ch; if(ch){ w.textContent="손실 만회 베팅 · "+w.textContent; } }
+  setTimeout(()=>{ inp.focus(); inp.select(); },50); }
+function nearMiss(e,kind){ const nl=P[e.note][6]||[], FL=k=>(DATA.mine[k].meta.find(x=>x[0]==="FILE")||[,""])[1].replace(".RAF","");
+  if(kind==="one"){ const i=(e.could||[])[0]; if(i===undefined) return null; const b=DATA.mine[e.ks[i]].boxes.filter(b=>nl.includes(b[4])).sort((a,c)=>c[5]-a[5])[0];
+    return {a:`${b[4]} — 바로 옆 사진 ${FL(e.ks[i])}에 있었다`, b:`the name was one photo away · conf ${b[5].toFixed(2)}`, p:.97}; }
+  if(e.pick===undefined) return null;
+  const L=[...new Set(DATA.mine[e.ks[e.pick]].boxes.map(b=>b[4]))];
+  for(const r of nl) for(const l of L) if((CAT[r]||[]).some(c=>(CAT[l]||[]).includes(c))) return {a:`${l} ≈ ${r}`, b:`same kind, wrong name · ${l} is not ${r}`, p:.88};
+  return null; }
+function chaseBtn(r){ document.getElementById("chase")?.remove(); const amt=Math.min(r.lost*2,Math.max(0,bank)); if(amt<=0) return;
+  const b=document.createElement("button"); b.id="chase"; b.innerHTML=`잃은 ₩${W0(r.lost)} 되찾기 · 다음 판 ₩${W0(amt)} (×2) 걸기<small>CHASE YOUR LOSS · DOUBLE NEXT STAKE</small>`;
+  b.onclick=()=>{ chaseStake=amt; b.classList.add("on"); b.firstChild.textContent=`다음 판 ₩${W0(amt)} 예약됨`; };
+  document.body.appendChild(b); b.animate([{transform:"translateY(30px)",opacity:0},{transform:"none",opacity:1}],{duration:300,delay:1800,fill:"both"}); }
+function offerLoan(){ loanOpen=true;
+  openX(`잔고 ₩0 · 선지급 가능<span class="en">BALANCE ZERO · ADVANCE AVAILABLE</span><div class="sum">기계가 ₩100,000을 먼저 내준다. 대신 당신이 어음을 쓴다: 다음에 ₩120,000(이자 20%)을 갚겠다는 약속. 배당이 들어올 때마다 그중 30%가 자동으로 상환된다.<span class="en">The machine advances ₩100,000. In return you write a note: a promise to repay ₩120,000 (20% interest). 30% of every dividend goes to repayment.</span>
+  현재 빚 ₩${W0(debt)} · 발행한 어음 ${loans}장<br><br><button id="loanno">파산 선언 · 그만두기</button></div>`);
+  const x=document.getElementById("xgo"); x.textContent=`선지급 받기 +₩100,000`; x.onclick=()=>{ takeLoan(); xpop.hidden=true; x.textContent="닫기 CLOSE"; x.onclick=()=>{ xpop.hidden=true; }; nextEv=t+.8; };
+  document.getElementById("loanno").onclick=()=>{ loanOpen=false; broke(); }; }
+function takeLoan(){ loanOpen=false; loans++; debt+=12; bank+=10; const ln=document.createElement("div"); ln.className="p mynote";
+  ln.innerHTML=`<span class="in">내가 발행한 어음 #${loans} · ROUND ${roundNo}</span>₩100,000을 받고 ₩120,000을 갚겠다고 약속한다.<span class="sub">I promise to pay ₩120,000 · 미상환 · 누적 빚 ₩${W0(debt)}</span>`; conAdd(ln); payNote(10,["기계 선지급",`내 어음 #${loans} 발행 · 상환액 ₩120,000`]); }
+// 남들은 따고 있다: 익명 플레이어 당첨 알림 (작품 안의 가상 참가자)
+(function ticker(){ const tk=document.createElement("div"); tk.id="ticker"; document.body.appendChild(tk);
+  const one=()=>{ const n=P[Math.floor(Math.random()*P.length)], amt=Math.round((Math.random()<.18?20+Math.random()*80:2+Math.random()*14)*10000/1000)*1000;
+    const d=document.createElement("div"); d.innerHTML=`<b>익명 #${String(Math.floor(Math.random()*9000)+1000)}</b> 님이 어음 #${P.indexOf(n)+1}로 <span>+₩${amt.toLocaleString("ko-KR")}</span> 배당`;
+    tk.prepend(d); d.animate([{opacity:0,transform:"translateY(-8px)"},{opacity:1,transform:"none"}],{duration:300,fill:"both"}); while(tk.children.length>3) tk.lastChild.remove();
+    setTimeout(one,4000+Math.random()*7000); };
+  setTimeout(one,6000); })();
+function broke(){ openX(`파산 · 잔고가 바닥났다<span class="en">BANKRUPT · your balance is gone</span><div class="sum">${roundNo}판 동안 건 돈은 모두 결제되지 않은 어음에 묶였다. 기계가 가져간 돈 ${CASH(macWon)}, 당신이 받은 배당 ${CASH(won)}. 처음 가진 돈은 ${CASH(START)}였고, 갚지 못한 빚 ₩${W0(debt)}(어음 ${loans}장)이 남았다.<span class="en">Over ${roundNo} rounds your money went into notes that were never paid. The machine took ${CASH(macWon)}; you were paid ${CASH(won)}. You started with ${CASH(START)} and leave ₩${W0(debt)} unpaid on ${loans} notes of your own.</span></div>`); document.getElementById("xgo").textContent="다시 RESTART"; document.getElementById("xgo").onclick=()=>location.reload(); xpop.onclick=null; }
 function showRules(first){ const rp=document.getElementById("rpop"); rp.hidden=false;
   document.getElementById("fgo").onclick=()=>location.reload();
   if(location.hash==="#final"){ setTimeout(()=>{ for(let q=0;q<40;q++){ const k=Math.floor(Math.random()*DATA.mine.length), m=DATA.mine[k], b=m.boxes[0]; if(b) paidFr.push([k,b[0],b[1],b[2]-b[0],b[3]-b[1]]); } showFinal(); },1500); }
