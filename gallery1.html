@@ -999,19 +999,22 @@ function syncPool(){camera.getWorldDirection(dir);own.forEach((it,i)=>{pv.fromAr
 /* ══ PTZ 카메라: 제자리에서 돌고(PAN), 숙이고(TILT), 당긴다(ZOOM) ══ */
 const ptz={pan:0,tilt:0,fov:64,tp:0,tt:0,tf:64,vp:0,vt:0,phase:'idle',af:0,afT:0};let presetName='WIDE';
 const dir=new THREE.Vector3();
-function aim(th,y,fov,name){ptz.tp=th;ptz.tt=Math.atan2(y,W.R);ptz.tf=Math.max(2.5,Math.min(72,fov));if(name){presetName=name;log('PTZ → '+name)}ptz.phase='pan'}
+function aim(th,y,fov,name){ptz.tp=th;ptz.tt=Math.atan2(y,W.R);ptz.tf=Math.max(14,Math.min(72,fov));if(name){presetName=name;log('PTZ → '+name)}ptz.phase='pan'}
 function frameSet(idx,name,pad_=1.18){if(!idx.length)return;let a0=1e9,a1=-1e9,y0=1e9,y1=-1e9;idx.forEach(i=>{const p=D.leaves[i];a0=Math.min(a0,p.th);a1=Math.max(a1,p.th);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});
   const vH=(y1-y0+1.4)/W.R,vW=(a1-a0)+1.7/W.R;const f=2*Math.atan(Math.max(vH,vW/camera.aspect)/2)*180/Math.PI*pad_;aim((a0+a1)/2,(y0+y1)/2,f,name)}
 function frameWide(){const v=Math.max((W.wh+8)/2/W.R,(W.ww+6)/2/W.R/camera.aspect);aim(0,0,Math.min(72,2*Math.atan(v)*180/Math.PI*1.04),'WIDE · ALL')}
-function stepPTZ(dt){const sp={LOW:.55,MID:1,HIGH:1.7}[OPT.speed];
+function stepPTZ(dt){
+  // 화면이 벽 밖으로 나가지 않게: 목표 위치를 벽 안쪽으로 묶는다
+  {const vh=Math.tan(ptz.tf*Math.PI/360)*W.R,vw=vh*camera.aspect,mx=Math.max(0,W.ww/2+1.5-vw),my=Math.max(0,W.wh/2+2.5-vh);
+   const X=Math.max(-mx,Math.min(mx,Math.tan(ptz.tp)*W.R)),Y=Math.max(-my,Math.min(my,Math.tan(ptz.tt)*W.R));ptz.tp=Math.atan2(X,W.R);ptz.tt=Math.atan2(Y,W.R)}const sp={LOW:.55,MID:1,HIGH:1.7}[OPT.speed];
   // 실제 PTZ처럼: 먼저 돌리고 멈춘 다음 줌
   const dp=ptz.tp-ptz.pan,dtl=ptz.tt-ptz.tilt;const mx=1.1*sp*dt,acc=2.4*sp*dt;
   const go=(d,v)=>{const want=Math.sign(d)*Math.min(Math.abs(d)*3.2,1.1*sp);return v+Math.max(-acc,Math.min(acc,want-v))};
   ptz.vp=go(dp,ptz.vp);ptz.vt=go(dtl,ptz.vt);ptz.pan+=Math.abs(ptz.vp*dt)>Math.abs(dp)?dp:ptz.vp*dt;ptz.tilt+=Math.abs(ptz.vt*dt)>Math.abs(dtl)?dtl:ptz.vt*dt;
   const panning=Math.abs(dp)>.004||Math.abs(dtl)>.004;
-  if(!panning||Math.abs(ptz.tf-ptz.fov)<6){const df=ptz.tf-ptz.fov;if(Math.abs(df)>.05){ptz.fov+=df*Math.min(1,dt*2.2*sp);if(ptz.phase!=='zoom'){ptz.phase='zoom'}}else if(ptz.phase==='zoom'){ptz.phase='af';ptz.afT=performance.now()}}
+  if(!panning||Math.abs(ptz.tf-ptz.fov)<6){const df=ptz.tf-ptz.fov;if(Math.abs(df)>.05){ptz.fov+=df*Math.min(1,dt*1.3*sp);if(ptz.phase!=='zoom'){ptz.phase='zoom'}}else if(ptz.phase==='zoom'){ptz.phase='af';ptz.afT=performance.now()}}
   // 초점 맞추기: 흐렸다가 두어 번 헤매고 잡힌다
-  let blur=0;if(ptz.phase==='zoom')blur=1.2;if(ptz.phase==='af'){const e=(performance.now()-ptz.afT)/1000;blur=Math.abs(Math.sin(e*11))*Math.exp(-e*3.2)*3+Math.max(0,.8-e*2);if(e>1.3){ptz.phase='idle';blur=0}}
+  let blur=0;if(ptz.phase==='zoom')blur=.5;if(ptz.phase==='af'){const e=(performance.now()-ptz.afT)/1000;blur=Math.abs(Math.sin(e*9))*Math.exp(-e*3.5)*1.1+Math.max(0,.4-e*1.5);if(e>1.3){ptz.phase='idle';blur=0}}
   if(panning)blur=Math.max(blur,Math.min(2,Math.abs(ptz.vp)*1.6));
   film.uniforms.blur.value=blur;$('c3').style.filter=blur>.15?`blur(${(blur*.9).toFixed(2)}px)`:'';
   camera.position.set(Math.tan(ptz.pan)*W.R,Math.tan(ptz.tilt)*W.R,0);camera.rotation.set(0,0,0);camera.fov=ptz.fov;camera.updateProjectionMatrix();
@@ -1023,7 +1026,7 @@ addEventListener('pointerdown',e=>{if(e.target!==canvas&&!e.target.closest('#c3'
 addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));if(drag.m>5)dragMoved=true;
     const k=camera.fov*Math.PI/180/innerHeight;ptz.tp=Math.max(W.th0,Math.min(-W.th0,drag.p-dx*k));ptz.tt=Math.max(-Math.atan(W.wh/2/W.R),Math.min(Math.atan(W.wh/2/W.R),drag.t+dy*k));ptz.phase='pan';presetName='MANUAL'}else hover(e)});
 addEventListener('pointerup',e=>{if(drag&&drag.m<5&&e.target===canvas){const i=pick(e);if(i>=0)inspect(D.leaves[i])}drag=null;setTimeout(()=>dragMoved=false,0)});
-addEventListener('wheel',e=>{if(e.target!==canvas&&!e.target.closest('#c3'))return;e.preventDefault();ptz.tf=Math.max(2.5,Math.min(72,ptz.tf*(e.deltaY>0?1.12:.89)));presetName='MANUAL'},{passive:false});
+addEventListener('wheel',e=>{if(e.target!==canvas&&!e.target.closest('#c3'))return;e.preventDefault();ptz.tf=Math.max(14,Math.min(72,ptz.tf*(e.deltaY>0?1.05:.95)));presetName='MANUAL'},{passive:false});
 function pick(e){mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(mv,camera);const h=ray.intersectObject(mesh);for(const x of h)if(shown(x.instanceId))return x.instanceId;return -1}
 let hvT=0;function hover(e){const n=performance.now();if(n-hvT<120||e.target!==canvas||!mesh)return;hvT=n;lockI=pick(e)}
 
@@ -1117,7 +1120,7 @@ function fieldPick(code){fieldSel=code;const L=D.leaves.filter(p=>p.codes.includ
 const I={pool:[],i:0,rel:'SEQ'};let scT=0;
 function inspect(p,pool){if(!p)return;I.pool=pool||(p.batch?p.batch.leaves:[p]);I.i=Math.max(0,I.pool.indexOf(p));clicks[p.id]=(clicks[p.id]||0)+1;saveClicks();showIns()}
 function showIns(){const p=I.pool[I.i];focusI=p.gi;lastAssign=0;$('ins').classList.add('on');$('fld').classList.remove('on');
-  const off=innerWidth>820?(190/innerWidth)*2*Math.atan(Math.tan(10*Math.PI/360)*camera.aspect):0;aim(p.th+off,p.y-(innerWidth>820?0:.6),10,'LOCK · '+p.id);
+  const off=innerWidth>820?(190/innerWidth)*2*Math.atan(Math.tan(24*Math.PI/360)*camera.aspect):0;aim(p.th+off,p.y-(innerWidth>820?0:.6),24,'LOCK · '+p.id);
   $('insId').textContent=p.id;$('insPos').textContent=`${I.i+1}/${I.pool.length}`;
   const img=$('insImg').querySelector('img');img.classList.remove('dv');img.style.opacity=0;img._f=0;img.onload=()=>{void img.offsetWidth;img.classList.add('dv')};img.onerror=()=>{if(!img._f){img._f=1;img.src=p.filename}};img.src=thumb(p.filename);
   const h=[...p.id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const fo=(.7+(h%30)/100).toFixed(2),ex=['-0.3','0.0','+0.3','+0.7','-0.7'][h%5],ed=40+h%55,no=5+(h>>3)%28;let pc=0;clearInterval(scT);
@@ -1137,7 +1140,7 @@ function rel(){const p=I.pool[I.i];let L=[];
   stringify(L.slice(0,16).map(q=>[p.gi,q.gi]))}
 document.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{I.rel=b.dataset.rel;document.querySelectorAll('[data-rel]').forEach(x=>x.classList.toggle('on',x===b));if(I.pool.length)rel()});
 $('iPrev').onclick=()=>{I.i=(I.i-1+I.pool.length)%I.pool.length;showIns()};$('iNext').onclick=()=>{I.i=(I.i+1)%I.pool.length;showIns()};
-$('iX').onclick=()=>{$('ins').classList.remove('on');focusI=-1;stringify(fieldSel?[]:[]);if(fieldSel){$('fld').classList.add('on');fieldPick(fieldSel)}else{ptz.tf=Math.min(72,ptz.fov*3.5);presetName='MANUAL'}};
+$('iX').onclick=()=>{$('ins').classList.remove('on');focusI=-1;stringify(fieldSel?[]:[]);if(fieldSel){$('fld').classList.add('on');fieldPick(fieldSel)}else{ptz.tf=Math.min(72,ptz.fov*2);presetName='MANUAL'}};
 $('insImg').onclick=()=>proj();
 document.querySelectorAll('#itabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#itabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#ins .bd>.sec').forEach((s,k)=>s.classList.toggle('on',k===+b.dataset.it))});
 function proj(){const p=I.pool[I.i];if(!p)return;$('proj').classList.add('on');$('proj').querySelector('img').src=p.filename;
@@ -1226,7 +1229,7 @@ load().then(d=>bootMin.then(()=>d)).then(d=>{build(d);layout();poolInit();tree()
   $('boot').insertAdjacentHTML('beforeend',`  <span class="k">${'█'.repeat(18)}</span> ${N.toLocaleString()} PRINTS ON WALL\n<span class="d">> open feed</span> <span class="cur"></span>`);
   $('sRec').innerHTML=`${N.toLocaleString()}<i>REC</i>`;$('sSel').innerHTML=`${(D.core.length+D.sup.length).toLocaleString()}<i>SEL</i>`;$('sDir').innerHTML=`${Object.keys(D.dir).length}<i>DIR</i>`;
   // 처음엔 벽 한쪽 끝을 꽉 당겨 보다가 천천히 빠진다
-  ptz.pan=ptz.tp=0;ptz.tilt=ptz.tt=0;ptz.fov=ptz.tf=5;
+  ptz.pan=ptz.tp=0;ptz.tilt=ptz.tt=0;ptz.fov=ptz.tf=40;
   $('boot').animate([{opacity:1},{opacity:0}],{duration:600,delay:700,fill:'forwards'});setTimeout(()=>{cut();card('feed established',`ptz-0${CFG.cam} · ${N.toLocaleString()} prints · ${D.months.length} months`);frameWide()},1200);
   log(`ROOM ONLINE · ${N.toLocaleString()} PRINTS`);idleT=setTimeout(startTour,14000)})
  .catch(e=>{$('boot').insertAdjacentHTML('beforeend','<span class="a">  ! LOAD ERROR · 아카이브를 불러오지 못했다</span>');console.error(e)});
