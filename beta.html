@@ -1,0 +1,713 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스크린샷 1-3458번지 유적.pdf</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#525659;font:13px/1.4 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;color:#f1f1f1;display:flex;flex-direction:column;overflow:hidden}
+.bar{flex:none;background:#323639;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;height:52px;box-shadow:0 1px 4px rgba(0,0,0,.4);z-index:3}
+.bar .l,.bar .c,.bar .r{display:flex;align-items:center;gap:4px}
+.bar .t{font-size:14px;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26vw}
+.ib{background:none;border:0;color:#f1f1f1;min-width:40px;height:40px;border-radius:20px;cursor:pointer;font-size:17px;display:grid;place-items:center}
+.ib:hover,.ib.on{background:#4a4e51}
+.pin{width:40px;background:#191b1c;border:0;color:#fff;text-align:center;font:13px system-ui;padding:4px;border-radius:2px}
+.zm{background:#191b1c;padding:4px 8px;border-radius:2px;min-width:52px;text-align:center}
+.sep{width:1px;height:20px;background:#5f6368;margin:0 6px}
+.find{position:absolute;right:14px;top:58px;background:#323639;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.5);padding:6px;display:flex;gap:4px;align-items:center;z-index:5}
+.find input{background:#191b1c;border:0;color:#fff;font:13px system-ui;padding:6px 8px;width:180px;border-radius:2px}
+.find span{font-size:12px;color:#bbb;min-width:44px;text-align:center}
+@media(max-width:680px){.bar .t,.hide{display:none}}
+.main{flex:1;display:flex;min-height:0;position:relative}
+.side{flex:none;width:200px;display:flex;flex-direction:column;background:#323639;transition:margin .2s}
+.side.off{margin-left:-200px}
+@media(max-width:760px){.side{display:none}}
+.stabs{display:flex;border-bottom:1px solid #4a4e51}
+.stabs button{flex:1;background:none;border:0;color:#bbb;padding:10px 0;font:12px system-ui;cursor:pointer;border-bottom:2px solid transparent}
+.stabs button.on{color:#fff;border-bottom-color:#8ab4f8}
+.slist{flex:1;overflow-y:auto;padding:12px 0}
+.th{display:block;margin:0 auto 14px;width:96px;cursor:pointer;background:none;border:0;padding:0;color:#ccc;font-size:11px;text-align:center}
+.th .pv{background:#fff;aspect-ratio:210/297;margin-bottom:4px;outline:3px solid transparent;position:relative;overflow:hidden}
+.th.on .pv{outline-color:#8ab4f8}
+.th .pv i{position:absolute;left:14%;right:14%;height:2px;background:#c9c9c9}
+.th .pv b{position:absolute;left:14%;right:30%;height:4px;background:#444}
+.th .pv u{position:absolute;left:14%;right:14%;background:#d7d7d7;text-decoration:none}
+.ol a{display:block;color:#ddd;text-decoration:none;padding:5px 14px;font-size:12.5px;cursor:pointer}
+.ol a.s{padding-left:28px;color:#bbb;font-size:12px}
+.ol a:hover{background:#4a4e51}
+.view{flex:1;overflow:auto;padding:16px 0 60px}
+.pgw{margin:0 auto 14px;width:calc(794px * var(--z))}
+.pg{background:#fff;color:#111;width:794px;height:1123px;transform:scale(var(--z));transform-origin:0 0;box-shadow:0 2px 8px rgba(0,0,0,.45);position:relative;font:13.5px/1.85 "Noto Serif KR","Nanum Myeongjo",Batang,serif;padding:100px 92px 90px;word-break:keep-all;overflow:hidden}
+.rh{position:absolute;top:46px;left:92px;right:92px;display:flex;justify-content:space-between;font-size:10px;border-bottom:.6px solid #111;padding-bottom:3px;color:#333}
+.no{position:absolute;bottom:42px;left:0;right:0;text-align:center;font-size:10.5px}
+.pg h2{font-size:21px;font-weight:900;margin:0 0 18px;letter-spacing:-.01em}
+.pg h3{font-size:15px;font-weight:700;margin:18px 0 8px}
+.pg h4{font-size:13.5px;font-weight:700;margin:14px 0 4px}
+.pg p{margin:0 0 9px;text-indent:1em;text-align:justify}
+.pg table{border-collapse:collapse;width:100%;font-size:11.5px;line-height:1.55;margin:6px 0 4px}
+.pg th,.pg td{border:.6px solid #111;padding:4px 7px;text-align:left;vertical-align:top;font-weight:400}
+.pg thead th{background:#ececec;text-align:center;border-top:1.4px solid #111}
+.pg tbody th{background:#f4f4f4;width:7.5em}
+.tc td{text-align:center}.tc td.l{text-align:left}
+.cap{font-size:10.5px;text-align:center;margin:4px 0 12px}
+.tn{font-size:10.5px;margin:0 0 12px}
+.note{font-size:10.5px;color:#555}
+.toc{padding:0;margin:0;list-style:none}.toc li{display:flex;gap:6px;margin:4px 0}.toc li span:nth-child(2){flex:1;border-bottom:1px dotted #777;transform:translateY(-5px)}
+.toc .sub{padding-left:1.6em;font-size:12.5px}
+.toc2{columns:2;column-gap:28px;font-size:11.5px;padding:0;margin:0;list-style:none}.toc2 li{display:flex;gap:4px;break-inside:avoid}.toc2 li span:nth-child(2){flex:1;border-bottom:1px dotted #999;transform:translateY(-4px)}
+.plg{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.pl{aspect-ratio:3/4;background:#d4d4d4;display:grid;place-items:center;font-size:11px;color:#555;position:relative}
+.pl.w{aspect-ratio:4/3}
+.pl.dsh::after{content:"";position:absolute;inset:10% 6%;border:1.2px dashed #111}
+.pl.ph{background:#8a8a8a;color:#fff}
+.pl.ph::before{content:"";position:absolute;left:8%;bottom:6%;width:34%;height:6px;background:linear-gradient(90deg,#fff 50%,#111 50%);outline:1px solid #111}
+.pl.bk{background:#0c0c0c;color:#777}
+.pl .tag{position:absolute;right:6%;top:4%;background:#fff;color:#111;font-size:9.5px;padding:1px 5px;border:.6px solid #111}
+.stamp{display:inline-block;border:2px solid #b3241b;color:#b3241b;font-weight:900;padding:2px 12px;transform:rotate(-4deg);font-size:15px}
+.cover{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:130px}
+.cover .ser{font-size:13.5px;letter-spacing:.05em}
+.cover h1{font:900 44px/1.25 "Noto Serif KR",serif;margin:26px 0 0;letter-spacing:-.02em}
+.cover .en{font-size:13.5px;margin-top:14px;color:#333;font-style:italic}
+.cover .org{margin-top:auto;font-size:18px;font-weight:700}
+.cover .yr{font-size:13.5px;margin-bottom:8px}
+.cover .ln{width:60px;height:1px;background:#111;margin:30px auto 0}
+.colo{position:absolute;left:92px;right:92px;bottom:120px;font-size:11px}
+.colo table th{width:7em}
+.abs p{text-indent:0;font-size:12.5px;line-height:1.75;font-family:Georgia,"Times New Roman",serif}
+.sig{text-align:right;text-indent:0!important;margin-top:24px}
+[hidden]{display:none!important}
+.nbn{position:absolute;left:50%;top:10px;transform:translate(-50%,-140%);width:min(380px,80%);background:rgba(245,245,247,.97);color:#111;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.35);padding:10px 14px;font:13px/1.4 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;z-index:8;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s;cursor:pointer}
+.nbn:not(.on){opacity:0;pointer-events:none}
+.nbn.on{transform:translate(-50%,0);opacity:1}
+.nbn b{display:block;font-size:12px;color:#555;font-weight:500}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+.flash.go{animation:fl .5s ease-out}@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+.shots{position:absolute;right:14px;bottom:14px;z-index:7;display:flex;flex-direction:column-reverse;gap:6px;max-height:70%;overflow:hidden}
+.shot{width:120px;background:#fff;color:#111;border-radius:6px;box-shadow:0 3px 12px rgba(0,0,0,.45);padding:5px;font:10px/1.35 system-ui;cursor:pointer;animation:sin .35s ease-out}
+.shot i{display:block;height:58px;background:#eee;margin-bottom:4px;position:relative}
+.shot i::before{content:"";position:absolute;left:6px;right:6px;top:4px;height:3px;background:#111}
+.shot i::after{content:attr(data-p);position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:9px;color:#666}
+@keyframes sin{from{transform:translateX(140px)}}
+.drm ::selection,.drm::selection{background:#111;color:#111}
+td.res{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+td.res:hover{background:#fff1ee}
+td.ed{outline:1px dashed #b3241b;outline-offset:-3px;cursor:text}
+td.ed:focus{background:#fffbea;outline-style:solid}
+.gut{position:absolute;top:60px;bottom:60px;left:50%;width:28px;margin-left:-14px;z-index:4;cursor:ew-resize;display:none}
+.view.spread~.gut{display:block}
+.gut::after{content:"";position:absolute;left:13px;top:45%;height:10%;width:2px;background:rgba(255,255,255,.25)}
+.view.spread .pgw{transition:transform .35s ease}
+.view.spread.open .pgw.L{transform:translateX(-70px)}
+.view.spread.open .pgw.sh:not(.L){transform:translateX(70px)}
+.gapt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);writing-mode:vertical-rl;font:12px "Noto Serif KR",serif;color:#bbb;letter-spacing:.3em;opacity:0;transition:opacity .3s;pointer-events:none;z-index:1}
+.view.spread.open~.gapt{opacity:1}
+.cmp .ly .bars{position:absolute;left:0;right:0;top:0}
+.cmp .ly .bars div{height:18px;background:#fff;border-bottom:1px solid #111;font:10px/18px system-ui;padding:0 8px;display:flex;justify-content:space-between;color:#111}
+.ref{border-bottom:1px solid #111;cursor:zoom-in}
+.ref:hover{background:#111;color:#fff}
+#tip .pv{display:block;width:120px;height:160px;margin:6px 0 2px;position:relative;background:#d4d4d4}
+#tip .pv.k{background:#0c0c0c}
+#tip .pv::before{content:attr(data-t);position:absolute;left:6px;top:4px;font-size:9px;color:#333}
+#tip .pv.k::before{color:#888}
+#tip .pv::after{content:"";position:absolute;left:8px;right:8px;top:16px;height:18px;border:1px solid #111;border-radius:4px;background:#fff}
+#tip .pv.k::after{display:none}
+.gap{display:inline-block;min-width:5.5em;background:repeating-linear-gradient(90deg,#111 0 2px,#bbb 2px 4px);color:transparent;cursor:pointer;vertical-align:-1px;line-height:1.1;user-select:none}
+.gap.rs{background:none;color:#111;border-bottom:1.5px dashed #b3241b;min-width:0}
+.gap.rs::after{content:" 복원";font-size:9px;color:#b3241b;vertical-align:super}
+.rc{font-size:10px;color:#b3241b;margin-left:6px;white-space:nowrap}
+.trs{display:block;border:1px solid #111;padding:8px 12px;margin:8px 0 10px;font-size:12.5px;line-height:1.8;text-indent:0!important;background:#fafafa}
+.trs b{font-size:10.5px;display:block;letter-spacing:.06em}
+.bdr{display:flex;align-items:center;gap:10px;font:11px system-ui,sans-serif;margin:2px 0 4px}
+.bdr input{flex:1;accent-color:#111}
+.bdr output{min-width:7.5em;text-align:right}
+#tip{position:fixed;z-index:20;max-width:260px;background:#111;color:#fff;font:12px/1.5 "Noto Serif KR",serif;padding:7px 10px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#tip b{display:block;font-size:12.5px;margin-bottom:2px}
+.gl{border-bottom:1px dotted #111;cursor:help}
+[data-tip]{cursor:help}[data-go]{cursor:pointer}
+svg [data-tip]:hover,svg .hl{stroke:#c4241a!important;stroke-width:2.2!important}
+svg rect.cell{fill:transparent;stroke:none}svg rect.cell:hover{fill:rgba(196,36,26,.12)}
+tr[data-k]{cursor:pointer}tr[data-k]:hover td,tr.hl td{background:#fff1ee}
+.tools{display:flex;gap:6px;margin:8px 0 0;font:11px system-ui,sans-serif}
+.tools button{border:1px solid #111;background:#fff;padding:3px 9px;cursor:pointer;font:11px system-ui,sans-serif}
+.tools button.on{background:#111;color:#fff}
+.plg .pl{cursor:zoom-in}
+.view.spread .pgw.sh .pg::after{content:"";position:absolute;bottom:0;width:0;height:0;transition:all .2s;pointer-events:none}
+.view.spread .pgw.sh:not(.L) .pg::after{right:0;background:linear-gradient(135deg,transparent 50%,#e4e4e4 50%,#bdbdbd);box-shadow:-2px -2px 4px rgba(0,0,0,.15)}
+.view.spread .pgw.L .pg::after{left:0;background:linear-gradient(225deg,transparent 50%,#e4e4e4 50%,#bdbdbd)}
+.view.spread .pgw.sh:hover .pg::after{width:46px;height:46px}
+.cmp{position:fixed;inset:0;background:rgba(20,20,22,.94);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#eee}
+.cmp .stage{position:relative;width:min(70vw,460px);aspect-ratio:3/4;user-select:none}
+.cmp .ly{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;font:12px "Noto Serif KR",serif}
+#cl2{justify-content:flex-end;text-align:right}
+.cmp .ly.a{background:#d4d4d4;color:#555}
+.cmp .ly.b{background:#e9e9e9;color:#555}.cmp .ly.b::after{content:"";position:absolute;inset:10% 6%;border:1.5px dashed #111}
+.cmp .ly.c{background:#8a8a8a;color:#fff}
+.cmp .ly.k{background:#0c0c0c;color:#777}
+.cmp .div{position:absolute;top:0;bottom:0;width:2px;background:#c4241a;pointer-events:none}
+.cmp .div::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#c4241a;color:#fff;font-size:14px;padding:4px 6px;border-radius:12px}
+.cmp input[type=range]{width:min(70vw,460px);accent-color:#c4241a}
+.cmp .tb{display:flex;gap:6px}.cmp .tb button{background:#333;color:#ddd;border:0;padding:8px 14px;font:13px system-ui;cursor:pointer;min-height:36px}.cmp .tb button.on{background:#fff;color:#111}
+.cmp .x{position:absolute;top:14px;right:16px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;min-width:44px;min-height:44px}
+#cst{cursor:crosshair}
+.mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#b3241b;color:#fff;font:700 11px/22px system-ui;text-align:center;z-index:2;pointer-events:none;box-shadow:0 0 0 2px #fff}
+.cmp .pins{display:flex;gap:10px;align-items:center;font:12px system-ui}.cmp .pins button{background:#333;color:#ddd;border:0;padding:6px 12px;cursor:pointer}
+.cmp .cp{font:12px "Noto Serif KR",serif;color:#bbb;max-width:460px;text-align:center}
+mark{background:#ffe25c;color:inherit}mark.cur{background:#ff9632}
+svg text{font-family:"Noto Serif KR",serif}
+.c2{column-count:2;column-gap:28px}.c2 p{break-inside:avoid-column}
+.pq{margin:18px 0;padding:14px 0;border-top:2px solid #111;border-bottom:.6px solid #111;font:700 19px/1.55 "Noto Serif KR",serif;text-align:left;text-indent:0!important}
+.pq small{display:block;font:400 10.5px/1.4 "Noto Serif KR",serif;margin-top:6px}
+.op{padding:0}
+.op .big{position:absolute;left:70px;top:60px;font:900 240px/1 "Noto Serif KR",serif;color:#111;letter-spacing:-.04em}
+.op .ttl{position:absolute;left:76px;top:340px;font:900 30px/1.3 "Noto Serif KR",serif}
+.op .dek{position:absolute;left:78px;right:300px;top:440px;font-size:13.5px;line-height:1.85}
+.op .img{position:absolute;right:0;bottom:0;width:62%;height:48%;background:#c9c9c9;display:grid;place-items:center;color:#555;font-size:11px}
+.op .img.k{background:#8a8a8a;color:#fff}
+.op .cp{position:absolute;left:78px;bottom:60px;font-size:10.5px;width:26%}
+.cover .plate{width:100%;height:330px;background:#d4d4d4;margin:36px 0 0;position:relative;display:grid;place-items:center;font-size:11px;color:#555}
+.cover .plate::after{content:"";position:absolute;inset:16px 80px;border:1.2px dashed #111}
+.cover .iss{position:absolute;top:56px;left:92px;right:92px;display:flex;justify-content:space-between;font-size:11px;border-bottom:1.4px solid #111;padding-bottom:6px}
+.view.spread{display:flex;align-items:center;justify-content:center;padding:20px 0;overflow:hidden;perspective:2400px}
+.view.spread .pgw{display:none;margin:0}
+.view.spread .pgw.sh{display:block}
+.view.spread .pgw.sh+.pgw.sh .pg{box-shadow:6px 2px 10px rgba(0,0,0,.45)}
+.view.spread .pgw.sh:first-child .pg,.view.spread .pgw.L .pg{box-shadow:-4px 2px 10px rgba(0,0,0,.45)}
+.view.spread .pgw.L{background:linear-gradient(90deg,transparent 92%,rgba(0,0,0,.18))}
+.flipN{animation:flipN .55s cubic-bezier(.3,.6,.2,1)}@keyframes flipN{from{transform:rotateY(-80deg);transform-origin:left center;opacity:.4}to{transform:none;transform-origin:left center}}
+.flipP{animation:flipP .55s cubic-bezier(.3,.6,.2,1)}@keyframes flipP{from{transform:rotateY(80deg);transform-origin:right center;opacity:.4}to{transform:none;transform-origin:right center}}
+.edge{position:absolute;top:0;bottom:0;width:70px;z-index:2;cursor:pointer;background:none;border:0;color:#fff;font-size:30px;opacity:.35}
+.edge:hover{opacity:.9}.edge.l{left:0}.edge.r{right:0}
+.view:not(.spread)~.edge{display:none}
+</style></head><body>
+<div class="bar">
+  <div class="l"><button class="ib" id="tg" aria-label="사이드바">☰</button><span class="t">스크린샷 1-3458번지 유적.pdf</span></div>
+  <div class="c"><input class="pin" id="pin" value="1" aria-label="쪽 번호"><span>/ <span id="pt"></span></span><span class="sep"></span><button class="ib" id="zo" aria-label="축소">−</button><span class="zm" id="zv">100%</span><button class="ib" id="zi" aria-label="확대">+</button><span class="sep hide"></span><button class="ib hide" id="fit" aria-label="폭에 맞춤">⇔</button><button class="ib on" id="sp" aria-label="양면 보기" title="양면 보기 (웹진)">▯▯</button></div>
+  <div class="r"><button class="ib" id="cam" aria-label="이 쪽 캡처하기" title="이 쪽 캡처하기">◱</button><button class="ib" id="fb" aria-label="찾기">⌕</button><button class="ib hide" aria-label="다운로드">⤓</button><button class="ib hide" aria-label="인쇄">⎙</button><button class="ib" aria-label="더보기">⋮</button></div>
+</div>
+<div class="main">
+<div class="find" id="find" hidden><input id="fq" placeholder="문서에서 찾기" aria-label="문서에서 찾기"><span id="fc"></span><button class="ib" id="fp" aria-label="이전">∧</button><button class="ib" id="fn" aria-label="다음">∨</button><button class="ib" id="fx" aria-label="닫기">✕</button></div>
+<div id="tip" hidden></div>
+<div class="cmp" id="cmp" hidden><button class="x" id="cx" aria-label="닫기">✕</button><div class="tb" id="ctb"></div><div class="stage" id="cst"><div class="ly" id="cl1"></div><div class="ly" id="cl2"></div><div class="div" id="cdv"></div></div><input type="range" id="crg" min="0" max="100" value="50" aria-label="대조 위치"><div class="pins"><span id="cpn">이미지를 눌러 어긋난 곳을 표시한다</span><button id="cpc">표시 지우기</button><button id="rcp">다시 캡처</button><span id="rcn"></span></div><div class="cp" id="ccp"></div></div>
+<nav class="side" id="side"><div class="stabs"><button class="on" data-t="th">미리보기</button><button data-t="ol">목차</button></div><div class="slist" id="sl"></div></nav>
+<div class="view spread" id="view" style="--z:1">
+
+<!-- 1 표지 -->
+<div class="pgw" data-o="표지"><div class="pg cover">
+  <div class="iss"><span>학술조사보고 제1집</span><span>2027 · 출토 · 복원 · 고증</span></div>
+  <div class="ser" style="margin-top:-40px">(재)화면유적조사연구원 학술조사보고 제1집</div>
+  <h1>스크린샷 1-3458번지 유적</h1>
+  <div class="en">Screenshot No. 1–3458 Site</div>
+  <div class="plate">표지 도판 — 유물 12 복원도</div>
+  <div class="org">(재)화면유적조사연구원</div><div class="yr">2027</div>
+</div></div>
+
+<!-- 2 발간사 -->
+<div class="pgw" data-o="발간사"><div class="pg"><div class="rh"><span>발간사</span><span></span></div>
+  <h2>발 간 사</h2>
+  <p>휴대폰 사진첩의 스크린샷 앨범은 누구나 가지고 있지만 누구도 다시 열어 보지 않는 장소입니다. 그곳에는 한때 기억하려고 남겨 둔 화면들이 날짜순으로 쌓여 있습니다.</p>
+  <p>본 연구원은 이 앨범을 하나의 유적으로 보고, 발굴조사보고서의 절차에 따라 조사하였습니다. 캡처를 유물로 출토하고, 잘리고 가려진 부분을 복원하고, 그 장소를 찾아가 고증하였습니다.</p>
+  <p>조사 과정에서 세 가지 이미지는 끝내 서로 들어맞지 않았습니다. 본 보고서는 그 어긋남을 감추지 않고 ‘고증 불가’라는 이름으로 남겨 두었습니다. 이 기록이 오늘의 이미지가 어디서 세어지기 시작하고 어디서 끊기는지를 살피는 데 작은 자료가 되기를 바랍니다.</p>
+  <p class="sig">2027년<br>(재)화면유적조사연구원</p>
+<div class="no">- i -</div></div></div>
+
+<!-- 3 일러두기 -->
+<div class="pgw" data-o="일러두기"><div class="pg"><div class="rh"><span>일러두기</span><span></span></div>
+  <h2>일러두기</h2>
+  <ol style="padding-left:1.2em;font-size:13px">
+    <li>이 보고서는 (재)화면유적조사연구원이 휴대폰 사진첩의 스크린샷 앨범을 대상으로 실시한 발굴조사의 결과를 정리한 것이다.</li>
+    <li>유적명은 발굴조사보고서의 지번 표기 관례를 따라, 앨범에 쌓인 캡처의 번호 범위로 정하였다.</li>
+    <li>유물번호는 캡처의 파일 이름을 따랐으며, 출토 시각은 파일 생성 시각을 그대로 옮겼다.</li>
+    <li>캡처 상단의 시계와 배터리 표시, 화면을 덮은 알림 배너와 앱의 화면 틀은 <span class="gl" data-tip="유구|집터나 무덤처럼 옮길 수 없는 구조물. 이 조사에서는 캡처에서 떼어 낼 수 없는 화면 틀을 말한다.">유구</span>로, 화면 안의 내용은 <span class="gl" data-tip="유물|옮길 수 있는 물건. 이 조사에서는 캡처 화면 안의 내용을 말한다.">유물</span>로 구분하였다.</li>
+    <li>조사구역은 캡처의 픽셀 격자를 기준으로 나누었으며, 조사면적은 출토 캡처의 해상도를 모두 더한 값(px²)으로 나타내었다.</li>
+    <li><span class="gl" data-tip="결실부|없어지거나 가려져 남지 않은 부분. 캡처에서는 화면 밖과 알림에 가려진 자리.">결실부</span>는 AI 이미지 생성으로 복원하였다. 복원부는 도면과 도판에서 점선으로 표시하였고, 복원에 사용한 문장은 유물 카드의 ‘복원 근거’ 항목에 원문 그대로 실었다.</li>
+    <li>고증 사진은 조사자가 직접 촬영하였다. 화면 안에 스케일 바, 방위 표시, 유물번호 표찰을 함께 두었으며, 보정과 연출은 하지 않았다.</li>
+    <li>고증 결과는 일치, 부분 일치, 불일치, <span class="gl" data-tip="고증 불가|캡처 시점의 상태를 캡처·복원도·현장 사진 어느 것으로도 확인할 수 없는 경우.">고증 불가</span>의 네 가지로 분류하였다.</li>
+    <li>도면의 축척은 모식이며, 실제 거리와 대응하지 않는다.</li>
+    <li>본문의 수치와 기록 일부는 예시이며, 조사가 끝난 뒤 실제 기록으로 바꾼다.</li>
+  </ol>
+<div class="no">- ii -</div></div></div>
+
+<!-- 4 목차 -->
+<div class="pgw" data-o="목차"><div class="pg"><div class="rh"><span>목차</span><span></span></div>
+  <h2>목 차</h2>
+  <ul class="toc">
+    <li><span>Ⅰ. 조사개요</span><span></span><span>1</span></li>
+    <li class="sub"><span>1. 조사 경위</span><span></span><span>1</span></li>
+    <li class="sub"><span>2. 조사단 구성</span><span></span><span>1</span></li>
+    <li class="sub"><span>3. 조사 방법</span><span></span><span>2</span></li>
+    <li><span>Ⅱ. 유적의 환경</span><span></span><span>3</span></li>
+    <li><span>Ⅲ. 조사내용</span><span></span><span>4</span></li>
+    <li class="sub"><span>1. 층위</span><span></span><span>4</span></li>
+    <li class="sub"><span>2. 조사구역과 유구</span><span></span><span>5</span></li>
+    <li class="sub"><span>3. 유물</span><span></span><span>6</span></li>
+    <li><span>Ⅳ. 고찰</span><span></span><span>9</span></li>
+    <li><span>Ⅴ. 맺음말</span><span></span><span>10</span></li>
+    <li><span>부록 1. 연대 측정</span><span></span><span>11</span></li>
+    <li><span>부록 2. 유물 목록</span><span></span><span>11</span></li>
+    <li><span>영문 초록</span><span></span><span>12</span></li>
+    <li><span>도판</span><span></span><span>13</span></li>
+  </ul>
+  <h3 style="margin-top:26px">표 목차</h3>
+  <ul class="toc2"><li><span>표 1. 조사 개요</span><span></span><span>1</span></li><li><span>표 2. 조사단 구성</span><span></span><span>1</span></li><li><span>표 3. 출토 기준</span><span></span><span>2</span></li><li><span>표 4. 고증 결과 분류</span><span></span><span>2</span></li><li><span>표 5. 층별 현황</span><span></span><span>4</span></li><li><span>표 6. 유구 현황</span><span></span><span>5</span></li><li><span>표 7. 유물 12 고증 결과</span><span></span><span>7</span></li><li><span>표 8. 연대 측정</span><span></span><span>11</span></li></ul>
+  <h3>도면 목차</h3>
+  <ul class="toc2"><li><span>도면 1. 유적 위치도</span><span></span><span>3</span></li><li><span>도면 2. 유적 단면도</span><span></span><span>4</span></li><li><span>도면 3. 조사구역 배치도</span><span></span><span>5</span></li><li><span>도면 4. 유물 12 실측도</span><span></span><span>6</span></li></ul>
+  <h3>도판 목차</h3>
+  <ul class="toc2"><li><span>도판 1. 유물 12</span><span></span><span>13</span></li><li><span>도판 2. 유물 03 · 07</span><span></span><span>14</span></li></ul>
+<div class="no">- iii -</div></div></div>
+
+<div class="pgw"><div class="pg"><p style="position:absolute;top:50%;left:0;right:0;text-align:center;text-indent:0;font-size:11px;color:#777">이 면은 비워 두었습니다.</p></div></div>
+<!-- 5 Ⅰ -->
+<div class="pgw" data-o="Ⅰ. 조사개요"><div class="pg"><div class="rh"><span>Ⅰ. 조사개요</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h2>Ⅰ. 조사개요</h2>
+  <table><tbody>
+    <tr><th>유 적 명</th><td>스크린샷 1-3458번지 유적</td></tr>
+    <tr><th>위 치</th><td>휴대폰 사진첩 › 앨범 › 스크린샷 (1~3458번)</td></tr>
+    <tr><th>조사 기관</th><td>(재)화면유적조사연구원</td></tr>
+    <tr><th>조사 기간</th><td>2026년 12월 ~</td></tr>
+    <tr><th>조사 면적</th><td>45,203,040 px² (출토 캡처 15건)</td></tr>
+    <tr><th>조사 방법</th><td>출토 · 복원 · 고증</td></tr>
+    <tr><th>조사 결과</th><td>유물 15점 출토, 복원 1점, 고증 1점, 고증 불가 4곳</td></tr>
+  </tbody></table>
+  <p class="tn">표 1. 조사 개요</p>
+  <h3>1. 조사 경위</h3>
+  <p>휴대폰 사진첩에는 스크린샷만 따로 모이는 앨범이 있다. 다시 보지 않으리라는 것을 알면서도 남겨 둔 캡처들이 그 안에 날짜순으로 쌓여 있다. 본 조사는 이 앨범을 하나의 유적으로 보고, 발굴조사보고서의 절차를 그대로 따랐다.</p>
+  <p>앨범에 쌓인 캡처는 모두 3,458건이다. 대부분은 한 번 남겨진 뒤 다시 열리지 않았다. 기기 교체나 용량 정리가 이루어지면 이 캡처들은 한꺼번에 지워진다. 조사는 그 이전에 앨범의 현재 상태를 기록하기 위해 시작되었다.</p>
+  <h3>2. 조사단 구성</h3>
+  <table><thead><tr><th>구분</th><th>성명 · 도구</th><th>담당</th></tr></thead><tbody class="tc">
+    <tr><td>책임조사원</td><td>김혜지</td><td class="l">조사 총괄, 출토, 고증 촬영, 보고서 작성</td></tr>
+    <tr><td>복원</td><td>AI 이미지 생성 도구</td><td class="l">결실부 복원 (복원 근거는 유물 카드에 수록)</td></tr>
+    <tr><td>촬영 장비</td><td>디지털카메라</td><td class="l">고증 사진 촬영</td></tr>
+  </tbody></table>
+  <p class="tn">표 2. 조사단 구성</p>
+<div class="no">- 1 -</div></div></div>
+
+<!-- 6 Ⅰ-3 -->
+<div class="pgw"><div class="pg"><div class="rh"><span>Ⅰ. 조사개요</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h3 style="margin-top:0">3. 조사 방법</h3>
+  <p>조사는 출토, 복원, 고증의 세 단계로 진행하였다. 먼저 출토 기준에 맞는 캡처를 앨범에서 골라 유물 카드를 작성하였다. 이어 잘리거나 가려진 결실부를 AI로 복원하였다. 끝으로 캡처가 가리키는 장소를 찾아가 같은 위치, 같은 구도로 촬영하여 복원 내용을 고증하였다.</p>
+  <table><thead><tr><th>구분</th><th>기준</th></tr></thead><tbody class="tc">
+    <tr><td>대상</td><td class="l">현실에 실제로 있는 장소·물건·간판을 가리키는 캡처</td></tr>
+    <tr><td>퇴적 기간</td><td class="l">캡처 후 1년 이상 경과</td></tr>
+    <tr><td>상태</td><td class="l">잘리거나 가려진 결실부가 있을 것</td></tr>
+    <tr><td>지역</td><td class="l">고증 가능한 서울 일원</td></tr>
+    <tr><td>제외</td><td class="l">대화 캡처, 인물의 얼굴이 중심인 캡처</td></tr>
+  </tbody></table>
+  <p class="tn">표 3. 출토 기준</p>
+  <table><thead><tr><th>분류</th><th>기준</th></tr></thead><tbody class="tc">
+    <tr><td>일치</td><td class="l">복원도와 현장이 맞음</td></tr>
+    <tr><td>부분 일치</td><td class="l">일부만 맞음. 어긋난 지점마다 번호를 붙여 기재</td></tr>
+    <tr><td>불일치</td><td class="l">복원도와 현장이 다름</td></tr>
+    <tr><td>고증 불가</td><td class="l">캡처 시점의 상태를 어떤 기록으로도 확인할 수 없음</td></tr>
+  </tbody></table>
+  <p class="tn">표 4. 고증 결과 분류</p>
+  <h4>조사 일정</h4>
+  <svg viewBox="0 0 610 90" width="100%" font-size="10.5">
+    <line x1="20" y1="40" x2="590" y2="40" stroke="#111"/>
+    <g fill="#fff" stroke="#111"><circle cx="40" cy="40" r="5"/><circle cx="200" cy="40" r="5"/><circle cx="360" cy="40" r="5"/><circle cx="520" cy="40" r="5"/></g>
+    <g text-anchor="middle"><text x="40" y="24">2026. 12.</text><text x="200" y="24">2027. 1.</text><text x="360" y="24">2027. 2.</text><text x="520" y="24">2027.</text>
+    <text x="40" y="62">예비조사</text><text x="40" y="76">출토 기준 수립</text><text x="200" y="62">출토</text><text x="200" y="76">유물 카드 작성</text><text x="360" y="62">복원 · 고증</text><text x="360" y="76">서울 일원 촬영</text><text x="520" y="62">보고서</text><text x="520" y="76">발간</text></g>
+  </svg>
+<div class="no">- 2 -</div></div></div>
+
+<!-- 7 Ⅱ -->
+<div class="pgw" data-o="Ⅱ. 유적의 환경"><div class="pg"><div class="rh"><span>Ⅱ. 유적의 환경</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h2>Ⅱ. 유적의 환경</h2>
+  <div class="c2"><p>유적은 휴대폰 사진첩 안에 자리한다. 사진첩에는 카메라로 찍은 사진과 화면을 캡처한 이미지가 함께 저장되지만, 스크린샷은 별도의 앨범으로 자동 분류된다.</p>
+  <p>캡처는 만들어지는 순간 파일 이름에 날짜와 시각이 붙는다. 그래서 앨범 안에서는 시간 순서대로 퇴적이 이루어지며, 오래된 캡처일수록 깊은 층에 놓인다.</p>
+  <p>캡처는 빛을 받아 만들어지는 이미지가 아니다. 화면에 떠 있던 값을 그대로 복사한 것이므로 화면 밖의 내용은 처음부터 담기지 않는다. 이 유적의 모든 유물에 나타나는 결실은 여기에서 비롯된다.</p></div>
+  <svg viewBox="0 0 610 330" width="100%" font-size="10.5" style="margin-top:6px">
+    <rect x="1" y="1" width="608" height="328" fill="none" stroke="#111" stroke-width="1.4"/>
+    <rect x="8" y="8" width="594" height="314" fill="none" stroke="#111" stroke-width=".5"/>
+    <g fill="none" stroke="#111" stroke-width=".7">
+      <rect x="40" y="40" width="160" height="250"/><rect x="230" y="70" width="150" height="200"/><rect x="410" y="100" width="160" height="150" stroke-width="1.8"/>
+      <line x1="200" y1="165" x2="230" y2="165" stroke-dasharray="3 3"/><line x1="380" y1="175" x2="410" y2="175" stroke-dasharray="3 3"/>
+    </g>
+    <g font-size="11"><text x="48" y="58">휴대폰</text><text x="238" y="88">사진첩</text><text x="418" y="118" font-weight="700">앨범 › 스크린샷</text></g>
+    <g fill="#ccc"><rect x="60" y="80" width="120" height="16"/><rect x="60" y="104" width="120" height="16"/><rect x="60" y="128" width="120" height="16"/></g>
+    <g font-size="9.5"><text x="64" y="92">메시지</text><text x="64" y="116">지도</text><text x="64" y="140">사진첩</text>
+    <text x="240" y="112">최근 항목</text><text x="240" y="132">즐겨찾는 항목</text><text x="240" y="152">카메라</text><text x="240" y="172" font-weight="700">스크린샷</text><text x="240" y="192">동영상</text></g>
+    <g fill="#e3e3e3" stroke="#111" stroke-width=".4">
+      <rect x="425" y="132" width="22" height="34"/><rect x="452" y="132" width="22" height="34"/><rect x="479" y="132" width="22" height="34"/><rect x="506" y="132" width="22" height="34"/><rect x="533" y="132" width="22" height="34"/>
+      <rect x="425" y="172" width="22" height="34"/><rect x="452" y="172" width="22" height="34"/><rect x="479" y="172" width="22" height="34" fill="#111"/><rect x="506" y="172" width="22" height="34"/><rect x="533" y="172" width="22" height="34"/>
+      <rect x="425" y="212" width="22" height="30"/><rect x="452" y="212" width="22" height="30"/>
+    </g>
+    <text x="425" y="262" font-size="9.5">1 ~ 3458</text>
+    <path d="M560 290 l8 -22 l8 22 z" fill="#111"/><text x="564" y="304" font-size="10">N</text>
+    <text x="40" y="312" font-size="9.5">축척: 모식</text>
+  </svg>
+  <p class="cap">도면 1. 유적 위치도</p>
+<div class="no">- 3 -</div></div></div>
+
+<div class="pgw"><div class="pg op">
+  <div class="big">Ⅲ</div><div class="ttl">조사내용</div>
+  <div class="dek">층위, 조사구역과 유구, 그리고 유물. 캡처는 번호와 시각을 지닌 채 출토되었고, 화면 밖은 처음부터 담겨 있지 않았다.</div>
+  <div class="img">유물 12 출토 캡처 (전면)</div><div class="cp">유물 12 출토 상태. 상단의 알림 배너가 간판을 덮고 있다.</div>
+</div></div>
+<!-- 8 Ⅲ-1 -->
+<div class="pgw" data-o="Ⅲ. 조사내용"><div class="pg"><div class="rh"><span>Ⅲ. 조사내용</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h2>Ⅲ. 조사내용</h2>
+  <h3>1. 층위</h3>
+  <p>층위는 캡처가 생성된 연도에 따라 네 개의 층으로 나누었다. 층의 경계는 해가 바뀌는 시점에 그었다. 다만 실제 퇴적은 끊김 없이 이어지므로, 이 경계는 조사자의 해석에 따른 것이다.</p>
+  <svg viewBox="0 0 610 270" width="100%" style="display:block;margin:6px 0" font-size="11">
+    <defs><pattern id="d1" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".8" fill="#111"/></pattern><pattern id="d2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#111" stroke-width=".6"/></pattern><pattern id="d3" width="8" height="5" patternUnits="userSpaceOnUse"><line x1="0" y1="2.5" x2="8" y2="2.5" stroke="#111" stroke-width=".5"/></pattern><pattern id="d4" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#111" stroke-width=".45"/></pattern></defs>
+    <path d="M40 30 Q200 22 330 34 T570 30 L570 82 Q420 90 300 78 T40 84Z" fill="url(#d1)" stroke="#111" stroke-width=".8"/>
+    <path d="M40 84 Q180 74 300 78 T570 82 L570 140 Q430 150 280 136 T40 144Z" fill="url(#d2)" stroke="#111" stroke-width=".8"/>
+    <path d="M40 144 Q200 132 280 136 T570 140 L570 196 Q400 206 260 192 T40 200Z" fill="url(#d3)" stroke="#111" stroke-width=".8"/>
+    <path d="M40 200 Q190 188 260 192 T570 196 L570 238 L40 238Z" fill="url(#d4)" stroke="#111" stroke-width=".8"/>
+    <g fill="#fff" stroke="#111" stroke-width=".8"><rect x="150" y="44" width="14" height="24"/><rect x="430" y="48" width="14" height="24"/><rect x="90" y="100" width="14" height="24"/><rect x="250" y="96" width="14" height="24"/><rect x="380" y="106" width="14" height="24" stroke-width="1.8"/><rect x="500" y="104" width="14" height="24"/><rect x="200" y="158" width="14" height="24"/><rect x="330" y="160" width="14" height="24" fill="#111"/><rect x="460" y="164" width="14" height="24"/><rect x="140" y="208" width="14" height="24"/></g>
+    <text x="374" y="100" font-size="9.5">유물 12</text><text x="324" y="154" font-size="9.5">유물 03</text>
+    <g><text x="8" y="60">Ⅰ</text><text x="8" y="116">Ⅱ</text><text x="8" y="174">Ⅲ</text><text x="8" y="222">Ⅳ</text><text x="578" y="60">2025</text><text x="578" y="116">2024</text><text x="578" y="174">2023</text><text x="578" y="222">2022</text></g>
+    <line x1="40" y1="256" x2="160" y2="256" stroke="#111"/><text x="40" y="268" font-size="9">0</text><text x="148" y="268" font-size="9">1년</text>
+  </svg>
+  <p class="cap">도면 2. 유적 단면도 (모식)</p>
+  <div class="bdr"><span>층 경계</span><input type="range" id="bnd" min="1" max="12" value="1" aria-label="층 경계 월"><output id="bndo">매년 1월 1일</output></div>
+  <table><thead><tr><th>층</th><th>퇴적 시기</th><th>캡처 수</th><th>출토 유물</th><th>특징</th></tr></thead><tbody class="tc">
+    <tr><td>Ⅰ</td><td id="lp0">2025년</td><td id="lc0">1,204</td><td>2</td><td class="l">출토 기준(1년 경과) 경계에 걸침</td></tr>
+    <tr><td>Ⅱ</td><td id="lp1">2024년</td><td id="lc1">1,087</td><td>6</td><td class="l">지도·장소 화면 집중</td></tr>
+    <tr><td>Ⅲ</td><td id="lp2">2023년</td><td id="lc2">812</td><td>5</td><td class="l">흑색 유물 1점(유물 03) 포함</td></tr>
+    <tr><td>Ⅳ</td><td id="lp3">2022년</td><td id="lc3">355</td><td>2</td><td class="l">해상도 낮은 캡처 다수</td></tr>
+    <tr><td colspan="2">계</td><td>3,458</td><td>15</td><td></td></tr>
+  </tbody></table>
+  <p class="tn">표 5. 층별 현황 (예시 수치) — 위 막대로 경계를 옮기면 층별 캡처 수가 바뀐다. 경계는 조사자가 정한다.</p>
+<div class="no">- 4 -</div></div></div>
+
+<!-- 9 Ⅲ-2 -->
+<div class="pgw"><div class="pg"><div class="rh"><span>Ⅲ. 조사내용</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h3 style="margin-top:0">2. 조사구역과 유구</h3>
+  <p>조사구역은 캡처의 픽셀 격자를 기준으로 나누었다. 화면을 가로 4칸, 세로 8칸의 구역으로 나누고 왼쪽 위에서부터 A1, A2 … D8로 이름을 붙였다. 유물과 유구의 위치는 이 구역 이름과 픽셀 좌표로 함께 기록하였다.</p>
+  <div style="display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start">
+    <div><svg viewBox="0 0 220 420" width="220" font-size="9">
+      <rect x="10" y="10" width="200" height="400" rx="14" fill="none" stroke="#111" stroke-width="1.4"/>
+      <g stroke="#111" stroke-width=".4" stroke-dasharray="2 2"><line x1="60" y1="10" x2="60" y2="410"/><line x1="110" y1="10" x2="110" y2="410"/><line x1="160" y1="10" x2="160" y2="410"/>
+      <line x1="10" y1="60" x2="210" y2="60"/><line x1="10" y1="110" x2="210" y2="110"/><line x1="10" y1="160" x2="210" y2="160"/><line x1="10" y1="210" x2="210" y2="210"/><line x1="10" y1="260" x2="210" y2="260"/><line x1="10" y1="310" x2="210" y2="310"/><line x1="10" y1="360" x2="210" y2="360"/></g>
+      <rect x="12" y="12" width="196" height="16" fill="#ddd"/><text x="18" y="24">14:21</text><text x="176" y="24">▮▮▯</text>
+      <rect x="18" y="34" width="184" height="34" rx="8" fill="#eee" stroke="#111" stroke-width=".6"/><text x="26" y="54">알림 배너</text>
+      <g fill="#555"><text x="14" y="48">A1</text><text x="64" y="98">B2</text><text x="114" y="148">C3</text><text x="164" y="198">D4</text><text x="14" y="398">A8</text><text x="164" y="398">D8</text></g>
+    </svg><p class="cap">도면 3. 조사구역 배치도</p></div>
+    <div>
+      <table><thead><tr><th>유구</th><th>구역</th><th>확인 수</th></tr></thead><tbody class="tc">
+        <tr><td class="l">상단 시계</td><td>A1</td><td>15</td></tr>
+        <tr><td class="l">배터리 표시</td><td>D1</td><td>15</td></tr>
+        <tr><td class="l">신호·와이파이 표시</td><td>C1–D1</td><td>15</td></tr>
+        <tr><td class="l">알림 배너</td><td>A1–D2</td><td>4</td></tr>
+        <tr><td class="l">앱 화면 틀(상단 바·하단 탭)</td><td>A1–D1, A8–D8</td><td>13</td></tr>
+        <tr><td class="l">재생 정지 표시</td><td>B4–C5</td><td>1</td></tr>
+      </tbody></table>
+      <p class="tn">표 6. 유구 현황 (예시)</p>
+      <p>모든 캡처의 상단에서 시계와 배터리 표시가 함께 확인되었다. 화면에서 떼어 낼 수 없는 구조물이므로 유구로 분류하였다. 알림 배너는 캡처 순간 도착한 다른 화면의 일부로, 유물의 일부를 덮은 채 출토되었다.</p>
+    </div>
+  </div>
+<div class="no">- 5 -</div></div></div>
+
+<!-- 10 유물 12 -->
+<div class="pgw" data-o="유물 12"><div class="pg"><div class="rh"><span>Ⅲ. 조사내용</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h3 style="margin-top:0">3. 유물</h3>
+  <h4>유물 12 (<span class="ref" data-ref="IMG_2412.PNG" data-tip="유물 12 · IMG_2412.PNG|2024-03-09 14:21:07 출토 · 지도 앱 장소 화면">IMG_2412.PNG</span>)</h4>
+  <table><tbody>
+    <tr><th>출토 시각</th><td>2024. 3. 9. 14:21:07</td><th>크기</th><td>1179 × 2556 px</td></tr>
+    <tr><th>출토 층위</th><td>Ⅱ층</td><th>출토 맥락</th><td>지도 앱 장소 화면</td></tr>
+    <tr><th>유구</th><td colspan="3">상단 시계(14:21), 배터리 표시, 메시지 알림 배너(A1–D2)</td></tr>
+    <tr><th>상태</th><td colspan="3">좌우 잘림. 알림 배너가 간판 상단을 덮음.</td></tr>
+    <tr><th>결실부</th><td colspan="3">화면 밖 건물 양쪽, 알림 아래 간판 상단</td></tr>
+    <tr><th>복원 근거</th><td colspan="3" class="ed" id="prm" contenteditable="true" spellcheck="false" title="문장을 고쳐 쓰면 복원도가 다시 그려진다">“잘린 양쪽과 가려진 부분을 같은 거리 풍경으로 이어 그려줘”</td></tr>
+  </tbody></table>
+  <svg viewBox="0 0 610 300" width="100%" style="display:block;margin:12px 0 0" font-size="10">
+    <rect x="16" y="16" width="578" height="268" fill="none" stroke="#111" stroke-width=".8" stroke-dasharray="5 4" class="rs"/>
+    <rect x="215" y="16" width="180" height="268" fill="#fff" stroke="#111" stroke-width="1.4"/>
+    <path d="M16 110H594M16 124H594" stroke="#111" stroke-width=".8"/>
+    <rect x="236" y="70" width="138" height="30" fill="none" stroke="#111" data-k="1" data-tip="1. 간판|캡처: ‘잔 커피’ 일부 · 복원: 잔 커피 로스터스 · 현장: 임대 문의"/><text x="305" y="90" text-anchor="middle" font-size="12">잔 커피</text>
+    <rect x="223" y="26" width="164" height="30" rx="8" fill="#fff" stroke="#111" stroke-dasharray="3 3" data-tip="유구 · 알림 배너|캡처 순간 도착한 메시지. 간판 상단을 덮고 있다."/><text x="232" y="45">알림 배너</text>
+    <rect x="248" y="150" width="40" height="80" fill="none" stroke="#111" data-k="4" data-tip="4. 출입문|세 이미지에서 모두 확인됨 · 일치"/><rect x="306" y="150" width="56" height="44" fill="none" stroke="#111"/>
+    <rect x="50" y="150" width="96" height="56" fill="none" stroke="#111" stroke-dasharray="4 3" class="rs" data-tip="왼쪽 건물 (복원부)|복원도에만 근거 없이 그려진 창"/><rect x="450" y="150" width="96" height="56" fill="none" stroke="#111" stroke-dasharray="4 3" class="rs" data-k="2" data-tip="2. 오른쪽 건물 (복원부)|복원: 낮은 창 · 현장: 높은 셔터 · 불일치"/>
+    <circle cx="540" cy="70" r="30" fill="none" stroke="#111" stroke-dasharray="4 3" class="rs" data-k="3" data-tip="3. 가로수 (복원부)|복원도에만 있음 · 불일치"/>
+    <path d="M16 250H594" stroke="#111" stroke-width=".8"/>
+    <text x="22" y="30" font-size="9" class="rs">복원부(점선)</text><text x="221" y="278" font-size="9">출토 범위</text>
+  </svg>
+  <div class="tools"><button class="on" id="trs">복원부 보기</button><button id="tex">출토 범위만</button><button id="tre">다시 복원</button><span id="trn" style="align-self:center;color:#b3241b"></span></div><p class="cap">도면 4. 유물 12 실측도 — 실선은 출토 범위, 점선은 복원부. 표 7의 행을 누르면 해당 지점이 표시된다.</p>
+  <p>지도 앱에서 한 카페의 장소 화면을 캡처한 것이다. 화면 중앙에 가게 정면과 간판 일부가 남아 있고, 상단은 메시지 알림 배너에 덮여 있다. 배너에는 이 장소를 함께 가 보자는 짧은 메시지가 남아 있어, 캡처의 목적이 기억에 있었음을 짐작하게 한다.</p>
+  <p class="trs"><b>알림 배너 판독문</b>“여기 가보자 저번에 말한 데 <span class="gap" data-set="msg" role="button" tabindex="0" title="눌러서 복원">잘림</span>” <span class="rc" data-c="msg"></span><br><span class="note">배너의 끝은 화면 폭에서 잘렸다. 잘린 부분을 누르면 AI가 복원한다. 누를 때마다 다른 문장이 나온다.</span></p>
+<div class="no">- 6 -</div></div></div>
+
+<!-- 11 유물 12 고증 -->
+<div class="pgw"><div class="pg"><div class="rh"><span>Ⅲ. 조사내용</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h4 style="margin-top:0">유물 12의 복원과 고증</h4>
+  <p>잘리거나 가려진 부분은 AI로 복원하였다. 복원도는 화면 밖 양쪽에 건물과 가로수를 그려 넣고, 알림 배너 아래의 간판을 ‘잔 커피 로스터스’로 이어 그렸다. 복원도는 매끄럽게 이어지지만 근거가 없으므로, 복원한 자리는 다시 생성하여 덮지 않고 점선으로 구별하였다.</p>
+  <p>2026년 12월, 지도 앱에 남은 주소를 따라 현장을 찾아 같은 위치와 구도로 촬영하였다. 가게는 영업을 마친 상태였고 간판 자리에는 ‘임대 문의’가 붙어 있었다.</p>
+  <table><thead><tr><th>번호</th><th>지점</th><th>캡처</th><th>복원도</th><th>현장</th><th>결과</th></tr></thead><tbody class="tc">
+    <tr data-k="1"><td>1</td><td>간판</td><td>‘잔 커피’ 일부</td><td>잔 커피 로스터스</td><td>임대 문의</td><td class="res">불일치</td></tr>
+    <tr data-k="2"><td>2</td><td>오른쪽 건물</td><td>없음(화면 밖)</td><td>낮은 창</td><td>높은 셔터</td><td class="res">불일치</td></tr>
+    <tr data-k="3"><td>3</td><td>가로수</td><td>없음(화면 밖)</td><td>있음</td><td>없음</td><td class="res">불일치</td></tr>
+    <tr data-k="4"><td>4</td><td>출입문</td><td>있음</td><td>있음</td><td>있음</td><td class="res">일치</td></tr>
+    <tr><td>5</td><td>2024. 3. 9. 14:21의 거리</td><td>화면 안만</td><td>—</td><td>—</td><td class="res">고증 불가</td></tr>
+  </tbody></table>
+  <p class="tn">표 7. 유물 12 고증 결과 (예시) — 결과 칸을 누르면 판정을 바꿀 수 있다. 바꾼 판정은 맺음말에 반영된다.</p>
+  <p class="pq">세 이미지에서 모두 확인된 것은 출입문 하나였다.</p>
+  <p>출입문 한 곳만 세 이미지에서 모두 확인되었다. 간판, 건물, 가로수는 복원도와 현장이 서로 달랐다. 캡처된 그 시각의 거리는 캡처에는 화면 안만큼만, 사진에는 지금의 모습으로만 남아 있어 어느 쪽으로도 확인할 수 없었다.</p>
+<div class="no">- 7 -</div></div></div>
+
+<!-- 12 유물 03 07 -->
+<div class="pgw" data-o="유물 03 · 07"><div class="pg"><div class="rh"><span>Ⅲ. 조사내용</span><span>스크린샷 1-3458번지 유적</span></div>
+  <div class="drm"><h4 style="margin-top:0">유물 03 (<span class="ref" data-ref="IMG_1402.PNG" data-tip="유물 03 · IMG_1402.PNG|2023-06-21 22:07:41 출토 · 영상 재생 화면 · 검게 출토">IMG_1402.PNG</span>)</h4>
+  <table><tbody>
+    <tr><th>출토 시각</th><td>2023. 6. 21. 22:07:41</td><th>출토 층위</th><td>Ⅲ층</td></tr>
+    <tr><th>출토 맥락</th><td colspan="3">영상 스트리밍 앱 재생 화면</td></tr>
+    <tr><th>상태</th><td colspan="3">화면 전체가 검게 출토됨. 상단 시계와 배터리, 재생 정지 표시만 남음.</td></tr>
+  </tbody></table>
+  <p>재생 중이던 영상을 캡처한 것이다. 캡처 당시 화면에는 영상이 분명히 보였으나, 보호된 영상은 화면의 값이 복사되지 않아 검게 남았다. 유구는 모두 출토되었고 유물만 비어 있다. 본 보고서는 이 유물을 비어 있는 유물이 아니라 ‘보였으나 남지 않은 유물’로 기록한다. 복원은 근거가 전혀 없으므로 실시하지 않았다.</p>
+  </div>
+  <h4>유물 07 (<span class="ref" data-ref="IMG_1790.PNG" data-tip="유물 07 · IMG_1790.PNG|2023-09-02 12:44:19 출토 · SNS 메뉴판 · 둘째 줄 가림">IMG_1790.PNG</span>)</h4>
+  <table><tbody>
+    <tr><th>출토 시각</th><td>2023. 9. 2. 12:44:19</td><th>출토 층위</th><td>Ⅲ층</td></tr>
+    <tr><th>출토 맥락</th><td colspan="3">SNS 게시물 속 식당 메뉴판 사진</td></tr>
+    <tr><th>상태</th><td colspan="3">메뉴판 둘째 줄이 알림 배너에 가려짐. 게시물 사진이 이미 한 번 압축된 상태로 출토됨.</td></tr>
+  </tbody></table>
+  <p>다른 사람이 찍어 올린 사진을 다시 캡처한 것으로, 사진과 캡처가 한 유물 안에 겹쳐 있다. 가려진 둘째 줄은 AI가 그럴듯한 메뉴 이름으로 채웠으나 근거가 없다.</p>
+  <p class="trs"><b>메뉴판 판독문</b>1. 아메리카노<br>2. <span class="gap" data-set="menu" role="button" tabindex="0" title="눌러서 복원">가림</span> <span class="rc" data-c="menu"></span><br>3. 바닐라 라떼</p>
+  <p> 현장의 메뉴판은 이미 바뀌어 있어 원래의 둘째 줄을 확인할 수 없었다. 고증 불가로 분류하였다.</p>
+  <p class="note">유물 03·07의 기록은 예시이다.</p>
+<div class="no">- 8 -</div></div></div>
+
+<div class="pgw"><div class="pg op">
+  <div class="big">Ⅳ</div><div class="ttl">고찰</div>
+  <div class="dek">세 이미지는 서로를 보완하지 못한 채 끝내 어긋났다.</div>
+  <div class="img k">유물 12 고증 사진 (전면)</div><div class="cp">2026년 12월 현장. 간판 자리에 ‘임대 문의’가 붙어 있다.</div>
+</div></div>
+<!-- 13 Ⅳ -->
+<div class="pgw" data-o="Ⅳ. 고찰"><div class="pg"><div class="rh"><span>Ⅳ. 고찰</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h2>Ⅳ. 고찰</h2>
+  <p class="pq">“이미지가 언제 셀 수 있는 것이 되었는지를 직접 확인할 수 있는 유물은 캡처뿐이었다.”<small>— 본문에서</small></p>
+  <div class="c2"><p>본 조사에서 캡처는 단순한 조사 대상이 아니라 세 이미지를 하나의 절차로 잇는 기준이었다. 사진에서 번호가 붙는 순간은 센서 안에서, 촬영이 끝난 뒤에 일어나 사진 어디에도 드러나지 않는다. AI 이미지는 문장에서 시작하므로 그런 순간 자체가 없다. 캡처는 화면 위의 시각과 파일 이름을 이미지 안팎에 그대로 지닌 채 출토되었다. 이미지가 언제 셀 수 있는 것이 되었는지를 직접 확인할 수 있는 유물은 캡처뿐이었다.</p>
+  <p>캡처는 원본에 묶여 있다는 점에서 사진과 닮았고, 빛 없이 만들어진다는 점에서 AI 이미지와 닮았다. 그리고 언제나 자기 바깥을 가리키는 불완전한 이미지였다. 그 바깥을 채우려 하자 복원이 필요해졌고, 그 바깥을 확인하려 하자 고증이 필요해졌다.</p>
+  <p>복원도는 결실부를 매끄럽게 채웠지만 어느 지점도 근거를 갖지 못했다. 고증 사진은 현장에 실제로 닿은 유일한 이미지였으나, 증언할 수 있는 것은 촬영한 그때뿐이었다. 유물 12에서 세 이미지가 모두 일치한 곳은 출입문 하나였다. 유물 03은 보였으나 남지 않았고, 유물 07은 이미 사라진 메뉴판을 가리키고 있었다.</p>
+  <p>세 이미지는 서로를 보완하지 못한 채 끝내 어긋났다. 본 보고서는 그 어긋남을 하나의 결과로 보고 ‘고증 불가’라는 이름으로 기록하였다.</p></div>
+  <p class="note" style="text-indent:0">※ 고찰은 조사 완료 후 보완한다.</p>
+<div class="no">- 9 -</div></div></div>
+
+<!-- 14 Ⅴ -->
+<div class="pgw" data-o="Ⅴ. 맺음말"><div class="pg"><div class="rh"><span>Ⅴ. 맺음말</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h2>Ⅴ. 맺음말</h2>
+  <p>본 조사는 스크린샷 1-3458번지 유적에서 유물 15점을 출토하고, 그중 1점을 복원하고 고증하였다. 고증 결과 일치 <b id="k1">1</b>곳, 부분 일치 <b id="k2">0</b>곳, 불일치 <b id="k3">3</b>곳, 고증 불가 <b id="k4">4</b>곳이 확인되었다.</p>
+  <p>발굴조사는 이어진 것을 격자와 층과 번호로 나누어 셀 수 있게 만드는 일이다. 그 절차를 끝까지 따라갔을 때 번호가 닿지 않고 남는 자리가 있다. 이 보고서가 발굴한 것은 그 자리이다.</p>
+  <p>남은 캡처 3,443건은 아직 앨범 안에 묻혀 있다.</p>
+  <p style="text-align:right;text-indent:0;margin-top:40px"><span class="stamp">고증 불가</span></p>
+<div class="no">- 10 -</div></div></div>
+
+<!-- 15 부록 -->
+<div class="pgw" data-o="부록"><div class="pg"><div class="rh"><span>부록</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h2>부록 1. 연대 측정</h2>
+  <p>일반적인 발굴조사에서 방사성탄소연대측정이 맡는 역할을 이 조사에서는 파일 메타데이터 분석이 대신하였다.</p>
+  <table><thead><tr><th>시료</th><th>생성 시각</th><th>기기</th><th>해상도</th><th>오차</th></tr></thead><tbody class="tc">
+    <tr><td>유물 12 캡처</td><td>2024-03-09 14:21:07</td><td>휴대폰</td><td>1179×2556</td><td>±0초</td></tr>
+    <tr><td>유물 12 복원도</td><td>생성일만 기록</td><td>—</td><td>2048×1536</td><td>측정 불가</td></tr>
+    <tr><td>유물 12 고증 사진</td><td>2026-12 (촬영일)</td><td>디지털카메라</td><td>6240×4160</td><td>촬영 시점만</td></tr>
+    <tr><td>유물 03 캡처</td><td>2023-06-21 22:07:41</td><td>휴대폰</td><td>1179×2556</td><td>±0초</td></tr>
+  </tbody></table>
+  <p class="tn">표 8. 연대 측정</p>
+  <p class="trs"><b>유물 12 출토 이후 경과</b><span id="ela" style="font-size:16px;font-weight:700;font-variant-numeric:tabular-nums"></span><br><span class="note">캡처는 2024년 3월 9일 14시 21분 07초에 멈춰 있고, 그 뒤의 시간은 지금도 흐르고 있다.</span></p>
+  <h2 style="margin-top:24px">부록 2. 유물 목록</h2>
+  <table><thead><tr><th>번호</th><th>파일</th><th>출토 맥락</th><th>층</th><th>상태</th></tr></thead><tbody class="tc" id="list"></tbody></table>
+  <p class="note">예시 목록</p>
+<div class="no">- 11 -</div></div></div>
+
+<!-- 16 초록 -->
+<div class="pgw" data-o="영문 초록"><div class="pg abs"><div class="rh"><span>Abstract</span><span>Screenshot No. 1–3458 Site</span></div>
+  <h2 style="font-family:Georgia,serif">Abstract</h2>
+  <p>The screenshot album of a mobile phone gathers images that were kept in order to be remembered, yet are seldom opened again. This survey treats the album as an archaeological site and follows the procedure of an excavation report.</p>
+  <p>Screenshots were excavated as artifacts. Each carries its file name as an excavation number and its creation time to the second; the clock and battery indicator at the top of the screen were recorded as fixed features. Missing parts were restored with AI image generation and marked with dotted lines, without being regenerated over. The sites the screenshots pointed to were then visited and photographed to verify the restorations.</p>
+  <p>The screenshot, the restoration and the photograph did not agree. The photograph reached the site, but could only testify to the moment it was taken. This report records the discrepancy as “unverifiable.” An excavation divides what is continuous into grids, layers and numbers so that it can be counted. What remains where the numbers do not reach is what this report has excavated.</p>
+<div class="no">- 12 -</div></div></div>
+
+<!-- 17 도판 1 -->
+<div class="pgw" data-o="도판"><div class="pg"><div class="rh"><span>도판</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h2>도판 1</h2>
+  <div class="plg">
+    <div><div class="pl"><span class="tag">12-1</span>출토 캡처</div><div class="cap">1. 유물 12 출토 상태</div></div>
+    <div><div class="pl dsh"><span class="tag">12-2</span>AI 복원도</div><div class="cap">2. 유물 12 복원도 (점선 안 복원부)</div></div>
+    <div><div class="pl ph"><span class="tag">12-3</span>고증 사진</div><div class="cap">3. 유물 12 고증 (정면)</div></div>
+    <div><div class="pl ph"><span class="tag">12-4</span>고증 사진</div><div class="cap">4. 유물 12 고증 (측면)</div></div>
+  </div>
+<div class="no">- 13 -</div></div></div>
+
+<!-- 18 도판 2 -->
+<div class="pgw"><div class="pg"><div class="rh"><span>도판</span><span>스크린샷 1-3458번지 유적</span></div>
+  <h2>도판 2</h2>
+  <div class="plg">
+    <div><div class="pl bk"><span class="tag">03-1</span>14:21 ▮▮▯<br><br>▶ ❚❚</div><div class="cap">1. 유물 03 출토 상태 (보였으나 남지 않은 유물)</div></div>
+    <div><div class="pl"><span class="tag">07-1</span>출토 캡처</div><div class="cap">2. 유물 07 출토 상태</div></div>
+    <div><div class="pl dsh"><span class="tag">07-2</span>AI 복원도</div><div class="cap">3. 유물 07 복원도 (둘째 줄)</div></div>
+    <div><div class="pl ph"><span class="tag">07-3</span>고증 사진</div><div class="cap">4. 유물 07 고증 (현재 메뉴판)</div></div>
+  </div>
+<div class="no">- 14 -</div></div></div>
+
+<!-- 19 판권지 -->
+<div class="pgw" data-o="판권지"><div class="pg"><div class="rh"><span></span><span></span></div>
+  <div class="colo"><table><tbody>
+    <tr><th>보고서명</th><td>스크린샷 1-3458번지 유적</td></tr>
+    <tr><th>총서</th><td>(재)화면유적조사연구원 학술조사보고 제1집</td></tr>
+    <tr><th>발행일</th><td>2027년</td></tr>
+    <tr><th>발행처</th><td>(재)화면유적조사연구원</td></tr>
+    <tr><th>조사·집필</th><td>김혜지</td></tr>
+    <tr><th>비고</th><td>본 연구원은 사진 작업 「Capitalism, Shoot, Continuum」의 일부로 설정된 가상 기관이다.</td></tr>
+    <tr><th>열람 시작</th><td id="vo"></td></tr><tr><th>머문 시간</th><td id="vd"></td></tr><tr><th>열람 기록</th><td id="vh"></td></tr>
+  </tbody></table></div>
+</div></div>
+
+</div><button class="edge l" id="el" aria-label="이전 쪽">‹</button><button class="edge r" id="er" aria-label="다음 쪽">›</button><div class="gut" id="gut" title="끌어서 벌리기"></div><div class="gapt">이 사이는 기록되지 않았다</div><div class="nbn" id="nbn" role="status"></div><div class="flash" id="flash"></div><div class="shots" id="shots"></div></div>
+<script>{
+const L=[['01','IMG_0981.PNG','쇼핑 앱','Ⅳ','미고증'],['03','IMG_1402.PNG','영상 재생 화면','Ⅲ','보였으나 남지 않음'],['05','IMG_1533.PNG','숏폼','Ⅲ','미고증'],['07','IMG_1790.PNG','SNS 메뉴판','Ⅲ','고증 불가'],['09','IMG_2201.PNG','전시 공지','Ⅱ','미고증'],['11','IMG_2380.PNG','부동산 앱','Ⅱ','미고증'],['12','IMG_2412.PNG','지도 앱','Ⅱ','고증 불가'],['15','IMG_3317.PNG','길 안내','Ⅰ','미고증']];
+document.getElementById('list').innerHTML=L.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const $=id=>document.getElementById(id),view=$('view'),ws=[...document.querySelectorAll('.pgw')],sl=$('sl'),pin=$('pin');
+$('pt').textContent=ws.length;
+const thumbs=()=>ws.map((w,i)=>{const t=w.querySelector('h2,h1,h4');let inner='';
+  if(i===0)inner='<b style="top:30%;right:20%;height:7px"></b><i style="top:22%;right:40%"></i><b style="top:82%;left:30%;right:30%"></b>';
+  else{inner=(t?'<b style="top:12%"></b>':'');const pics=w.querySelectorAll('.pl,svg').length;let y=t?20:12;for(let k=0;k<9&&y<86;k++){if(k===3&&pics){inner+=`<u style="top:${y}%;height:22%"></u>`;y+=26}else{inner+=`<i style="top:${y}%"></i>`;y+=6}}}
+  return `<button class="th" data-i="${i}"><div class="pv">${inner}</div>${i+1}</button>`}).join('');
+const outline=()=>ws.map((w,i)=>w.dataset.o?`<a data-i="${i}" class="${/^유물|^도판|^부록|^영문|^판권/.test(w.dataset.o)&&!/^도판$/.test(w.dataset.o)?'s':''}">${w.dataset.o}</a>`:'').join('');
+let tab='th';
+const drawSide=()=>{sl.className='slist'+(tab==='ol'?' ol':'');sl.innerHTML=tab==='th'?thumbs():outline();sl.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(+b.dataset.i));upd()};
+document.querySelectorAll('.stabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.stabs button').forEach(x=>x.classList.toggle('on',x===b));drawSide()});
+const go=i=>{i=Math.max(0,Math.min(ws.length-1,i));if(typeof spread!=='undefined'&&spread){showSpread(i,i>cur?1:i<cur?-1:0);return}ws[i].scrollIntoView({behavior:'smooth'})};
+let cur=0;function upd(){if(view.classList.contains('spread'))return;let k=0;const vt=view.getBoundingClientRect().top;ws.forEach((w,i)=>{if(w.getBoundingClientRect().top-vt<view.clientHeight*.4)k=i});cur=k;if(document.activeElement!==pin)pin.value=k+1;sl.querySelectorAll('.th').forEach((b,i)=>b.classList.toggle('on',i===k))}
+view.addEventListener('scroll',()=>{if(!spread)upd()});
+pin.addEventListener('change',()=>go((+pin.value||1)-1));
+let z=1;const setZ=v=>{z=Math.max(.3,Math.min(2,v));view.style.setProperty('--z',z);ws.forEach(w=>w.style.height=1123*z+'px');$('zv').textContent=Math.round(z*100)+'%'};
+let spread=true,sp=0;
+const pair=i=>i===0?[0]:(i%2?[i,i+1]:[i-1,i]).filter(k=>k<ws.length);
+const fitSpread=()=>setZ(Math.min((view.clientWidth-160)/(794*2),(view.clientHeight-40)/1123));
+function showSpread(i,dir){sp=i;const pr=pair(i);ws.forEach((w,k)=>{w.classList.toggle('sh',pr.includes(k));w.classList.toggle('L',pr.length===2&&k===pr[0]);w.classList.remove('flipN','flipP')});
+  if(dir){const el=ws[dir>0?pr[pr.length-1]:pr[0]];void el.offsetWidth;el.classList.add(dir>0?'flipN':'flipP')}
+  cur=pr[0];pin.value=pr[0]+1;sl.querySelectorAll('.th').forEach((b,k)=>b.classList.toggle('on',pr.includes(k)))}
+function setMode(on){spread=on;view.classList.toggle('spread',on);$('sp').classList.toggle('on',on);if(on){fitSpread();showSpread(cur)}else{ws.forEach(w=>w.classList.remove('sh','L','flipN','flipP'));setZ(Math.min(1,(view.clientWidth-40)/794));go(cur)}}
+$('sp').onclick=()=>setMode(!spread);
+const next=()=>{const pr=pair(sp);const n=pr[pr.length-1]+1;if(n<ws.length)showSpread(n,1)};
+const prev=()=>{const pr=pair(sp);const n=pr[0]-1;if(n>=0)showSpread(n,-1)};
+$('el').onclick=prev;$('er').onclick=next;
+addEventListener('resize',()=>{if(spread)fitSpread()});
+$('zi').onclick=()=>setZ(z+.1);$('zo').onclick=()=>setZ(z-.1);$('fit').onclick=()=>setZ((view.clientWidth-40)/794);
+$('tg').onclick=()=>$('side').classList.toggle('off');
+drawSide();setMode(true);
+// 찾기
+const orig=ws.map(w=>w.querySelector('.pg').innerHTML);let hits=[],hi=0;
+function clearMarks(){document.querySelectorAll('.pg mark').forEach(m=>m.replaceWith(m.textContent));ws.forEach(w=>w.querySelector('.pg').normalize())}
+function search(q){clearMarks();hits=[];hi=0;if(!q){$('fc').textContent='';return}
+  ws.forEach(w=>{const tw=document.createTreeWalker(w.querySelector('.pg'),NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+    ns.forEach(n=>{const t=n.nodeValue;let idx=t.indexOf(q);if(idx<0||n.parentNode.closest('svg,.drm'))return;const f=document.createDocumentFragment();let last=0;
+      while(idx>=0){f.append(t.slice(last,idx));const m=document.createElement('mark');m.textContent=q;f.append(m);hits.push(m);last=idx+q.length;idx=t.indexOf(q,last)}
+      f.append(t.slice(last));n.replaceWith(f)})});
+  showHit()}
+function showHit(){$('fc').textContent=hits.length?`${hi+1}/${hits.length}`:'0/0';hits.forEach((m,i)=>m.classList.toggle('cur',i===hi));const h=hits[hi];if(!h)return;if(spread){const k=ws.findIndex(w=>w.contains(h));showSpread(k,0)}else h.scrollIntoView({block:'center'})}
+$('fb').onclick=()=>{$('find').hidden=!$('find').hidden;if(!$('find').hidden)$('fq').focus()};
+$('fq').addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.value&&hits.length&&hits[0].textContent===e.target.value){hi=(hi+1)%hits.length;showHit()}else search(e.target.value)}if(e.key==='Escape'){$('find').hidden=true;clearMarks()}});
+$('fn').onclick=()=>{if(hits.length){hi=(hi+1)%hits.length;showHit()}};$('fp').onclick=()=>{if(hits.length){hi=(hi-1+hits.length)%hits.length;showHit()}};
+$('fx').onclick=()=>{$('find').hidden=true;clearMarks();$('fc').textContent=''};
+// 툴팁
+const tip=$('tip');
+document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.hidden=true;return}const [h,b]=t.dataset.tip.split('|');tip.innerHTML='';const bb=document.createElement('b');bb.textContent=h;tip.append(bb,b||'');tip.hidden=false});
+document.addEventListener('mousemove',e=>{if(!tip.hidden){tip.style.left=Math.min(innerWidth-270,e.clientX+14)+'px';tip.style.top=(e.clientY+16)+'px'}});
+// 단면도 유물 상자
+const pageOf=n=>ws.findIndex(w=>w.dataset.o===n);
+const capPage=t=>ws.find(w=>[...w.querySelectorAll('.cap')].some(c=>c.textContent.includes(t)));
+const secSvg=capPage('도면 2. 유적 단면도').querySelectorAll('svg g[fill="#fff"] rect');
+const secInfo=[['15','IMG_3317.PNG · 길 안내 · 미고증'],['14','미출토'],['09','IMG_2201.PNG · 전시 공지 · 미고증'],['11','IMG_2380.PNG · 부동산 앱 · 미고증'],['12','IMG_2412.PNG · 지도 앱 · 고증 불가','유물 12'],['10','미출토'],['05','IMG_1533.PNG · 숏폼 · 미고증'],['03','IMG_1402.PNG · 영상 재생 화면 · 보였으나 남지 않음','유물 03 · 07'],['07','IMG_1790.PNG · SNS 메뉴판 · 고증 불가','유물 03 · 07'],['01','IMG_0981.PNG · 쇼핑 앱 · 미고증']];
+secSvg.forEach((r,i)=>{const d=secInfo[i];if(!d)return;r.dataset.tip='유물 '+d[0]+'|'+d[1]+(d[2]?' · 눌러서 이동':'');if(d[2]){r.dataset.go=d[2];r.addEventListener('click',()=>go(pageOf(d[2])))}});
+// 조사구역 격자
+const gsvg=capPage('도면 3. 조사구역 배치도').querySelector('svg');
+const NS='http://www.w3.org/2000/svg';const items={A1:'상단 시계 · 알림 배너',B1:'알림 배너',C1:'알림 배너 · 신호 표시',D1:'배터리 표시 · 알림 배너',A8:'앱 하단 탭',B8:'앱 하단 탭',C8:'앱 하단 탭',D8:'앱 하단 탭'};
+for(let c=0;c<4;c++)for(let r=0;r<8;r++){const el=document.createElementNS(NS,'rect');const id='ABCD'[c]+(r+1);el.setAttribute('x',10+c*50);el.setAttribute('y',10+r*50);el.setAttribute('width',50);el.setAttribute('height',50);el.setAttribute('class','cell');
+  el.dataset.tip=`구역 ${id}|x ${Math.round(c*1179/4)}–${Math.round((c+1)*1179/4)} px · y ${Math.round(r*2556/8)}–${Math.round((r+1)*2556/8)} px`+(items[id]?' · '+items[id]:'');gsvg.append(el)}
+// 실측도 ↔ 표 7
+const msvg=capPage('도면 4. 유물 12 실측도').querySelector('svg');
+const hl=k=>{msvg.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('hl',x.dataset.k===k));document.querySelectorAll('tr[data-k]').forEach(x=>x.classList.toggle('hl',x.dataset.k===k))};
+document.querySelectorAll('tr[data-k]').forEach(tr=>{tr.addEventListener('mouseenter',()=>hl(tr.dataset.k));tr.addEventListener('mouseleave',()=>hl(''));tr.addEventListener('click',()=>{go(pageOf('유물 12'));setTimeout(()=>hl(tr.dataset.k),400);setTimeout(()=>hl(''),2600)})});
+const rsBtn=$('trs'),exBtn=$('tex');
+rsBtn.onclick=()=>{msvg.querySelectorAll('.rs').forEach(x=>x.style.display='');rsBtn.classList.add('on');exBtn.classList.remove('on')};
+exBtn.onclick=()=>{msvg.querySelectorAll('.rs').forEach(x=>x.style.display='none');exBtn.classList.add('on');rsBtn.classList.remove('on')};
+// 본문: 유물번호 호출
+const tipEl=$('tip');
+document.addEventListener('mouseover',e=>{const r=e.target.closest('.ref');if(!r)return;const t=document.createElement('span');t.className='pv'+(r.dataset.ref==='IMG_1402.PNG'?' k':'');t.dataset.t=r.dataset.ref;setTimeout(()=>{if(!tipEl.hidden&&!tipEl.querySelector('.pv'))tipEl.append(t)},0)});
+document.addEventListener('click',e=>{const r=e.target.closest('.ref');if(!r)return;const m={'IMG_2412.PNG':'유물 12','IMG_1402.PNG':'유물 03 · 07','IMG_1790.PNG':'유물 03 · 07'}[r.dataset.ref];if(m)go(pageOf(m))});
+// 본문: 결실부 복원
+const GAP={msg:['다음 주 토요일 어때?','사진 찍기 좋대','거기 아직 하나?','커피 맛있다던 데','오후에 시간 돼?','기억나?'],menu:['카페 라떼','시그니처 크림 라떼','콜드브루','흑임자 라떼','아인슈페너','오늘의 커피']};
+const gc={msg:0,menu:0};
+document.querySelectorAll('.gap').forEach(g=>{const act=()=>{const k=g.dataset.set,L=GAP[k];let v;do{v=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&v===g.textContent);g.textContent=v;g.classList.add('rs');gc[k]++;const c=document.querySelector(`.rc[data-c="${k}"]`);c.textContent=`복원 ${gc[k]}회 · 매번 다름 · 근거 없음`};g.addEventListener('click',e=>{e.stopPropagation();act()});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
+// 본문: 층 경계 옮기기
+const MON=[[22,25,24,28,31,30,27,33,35,38,30,12],[60,70,82,95,88,90,96,101,99,110,95,100],[85,92,98,104,95,108,100,105,96,101,99,104],[94,102,98,110,99,106,101,104,96,98,101,95]];// 2022..2025 월별 캡처 수 (예시)
+const bnd=$('bnd');
+if(bnd)bnd.addEventListener('input',()=>{const m=+bnd.value-1;const yrs=[2022,2023,2024,2025];const cnt=[0,0,0,0];
+  yrs.forEach((y,yi)=>MON[yi].forEach((c,mi)=>{let li=yi;if(mi<m)li=yi-1;if(li>=0)cnt[li]+=c;else cnt[0]+=c}));
+  const tot=cnt.reduce((a,b)=>a+b,0);const sc=3458/tot;
+  for(let i=0;i<4;i++){const li=3-i;$('lc'+i).textContent=Math.round(cnt[li]*sc).toLocaleString();$('lp'+i).textContent=m?`${yrs[li]}.${m+1} ~ ${li===3?'현재':(yrs[li]+1)+'.'+m}`:`${yrs[li]}년`}
+  $('bndo').textContent=m?`매년 ${m+1}월 1일`:'매년 1월 1일'});
+// 도판 대조
+const cmp=$('cmp'),sets={'12':[['출토','a','유물 12 출토 캡처'],['복원','b','유물 12 AI 복원도 (점선 안 복원부)'],['고증','c','유물 12 고증 사진']],'03':[['출토','k','유물 03 · 14:21 ▮▮▯ — 보였으나 남지 않음'],['복원','b','복원하지 않음 — 근거 없음'],['고증','c','고증 불가']],'07':[['출토','a','유물 07 출토 캡처'],['복원','b','유물 07 복원도 (둘째 줄)'],['고증','c','유물 07 현재 메뉴판']]};
+let cs='12',cb=1;
+function drawCmp(){setTimeout(()=>{drawPins();drawRc()},0);const L=sets[cs];$('cl1').className='ly '+L[0][1];$('cl1').textContent=L[0][2];$('cl2').className='ly '+L[cb][1];$('cl2').textContent=L[cb][2];
+  $('ctb').innerHTML=L.slice(1).map((x,i)=>`<button data-b="${i+1}" class="${i+1===cb?'on':''}">출토 ⟷ ${x[0]}</button>`).join('');
+  $('ctb').querySelectorAll('button').forEach(b=>b.onclick=()=>{cb=+b.dataset.b;drawCmp()});
+  $('ccp').textContent='막대를 움직여 출토 캡처와 '+L[cb][0]+' 이미지를 대조한다. 두 이미지는 같은 자리를 가리키지만 같지 않다.';wipe()}
+function wipe(){const v=$('crg').value;$('cl2').style.clipPath=`inset(0 0 0 ${v}%)`;$('cdv').style.left=v+'%'}
+$('crg').oninput=wipe;
+$('cst').addEventListener('pointermove',e=>{if(e.buttons){const r=$('cst').getBoundingClientRect();$('crg').value=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));wipe()}});
+document.querySelectorAll('.plg .pl').forEach(pl=>pl.addEventListener('click',e=>{e.stopPropagation();const t=pl.querySelector('.tag')?.textContent||'12';cs=t.slice(0,2);cb=t.endsWith('-3')||t.endsWith('-4')?2:1;$('crg').value=50;drawCmp();cmp.hidden=false}));
+$('cx').onclick=()=>cmp.hidden=true;cmp.addEventListener('click',e=>{if(e.target===cmp)cmp.hidden=true});
+// 다시 복원: 매번 다른 복원도
+let rn=0;const rnd=(a,b)=>a+Math.random()*(b-a);
+$('tre').onclick=()=>{rn++;const L=msvg.querySelector('rect.rs[data-tip^="왼쪽"]'),Rr=msvg.querySelector('rect[data-k="2"]'),T=msvg.querySelector('circle[data-k="3"]');
+  const w=rnd(50,150),h=rnd(30,90);L.setAttribute('x',rnd(24,205-w));L.setAttribute('y',rnd(130,240-h));L.setAttribute('width',w);L.setAttribute('height',h);
+  const w2=rnd(50,150),h2=rnd(30,90);Rr.setAttribute('x',rnd(400,590-w2));Rr.setAttribute('y',rnd(130,240-h2));Rr.setAttribute('width',w2);Rr.setAttribute('height',h2);
+  if(Math.random()<.35){T.style.display='none'}else{T.style.display='';T.setAttribute('cx',rnd(420,570));T.setAttribute('cy',rnd(40,95));T.setAttribute('r',rnd(16,34))}
+  rsBtn.click();$('trn').textContent=`${rn}회차 복원 · 매번 다름`};
+// 고증 표시: 대조 화면에 핀 꽂기
+const pins={};let pdown=null;
+$('cst').addEventListener('pointerdown',e=>{pdown=[e.clientX,e.clientY]});
+$('cst').addEventListener('pointerup',e=>{if(!pdown||Math.hypot(e.clientX-pdown[0],e.clientY-pdown[1])>5)return;const r=$('cst').getBoundingClientRect();(pins[cs+cb]=pins[cs+cb]||[]).push([(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]);drawPins()});
+function drawPins(){$('cst').querySelectorAll('.mk').forEach(x=>x.remove());const P=pins[cs+cb]||[];P.forEach((p,i)=>{const d=document.createElement('div');d.className='mk';d.style.left=p[0]+'%';d.style.top=p[1]+'%';d.textContent=i+1;$('cst').append(d)});$('cpn').textContent=P.length?`불일치 표시 ${P.length}곳`:'이미지를 눌러 어긋난 곳을 표시한다'}
+$('cpc').onclick=()=>{pins[cs+cb]=[];drawPins()};
+// 경과 시간
+const T0=new Date(2024,2,9,14,21,7);const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{const el=$('ela');if(!el)return;let d=Math.floor((Date.now()-T0)/1000);const dd=Math.floor(d/86400);d%=86400;el.textContent=`${dd.toLocaleString()}일 ${pad(Math.floor(d/3600))}:${pad(Math.floor(d%3600/60))}:${pad(d%60)}`};tick();setInterval(tick,1000);
+// 1. 검은 유물: 찾기·복사 안 됨
+document.addEventListener('copy',e=>{const sel=getSelection();if(!sel.rangeCount)return;const a=sel.anchorNode,f=sel.focusNode;const inD=n=>n&&(n.nodeType===1?n:n.parentNode).closest('.drm');if(inD(a)||inD(f)){e.preventDefault();e.clipboardData.setData('text/plain','보였으나 남지 않음')}});
+// 2. 알림 배너 끼어들기
+const NB=[['메시지 · 지금','여기 가보자 저번에 말한 데'],['사진 · 지금','새로운 추억이 있습니다'],['배터리 · 지금','배터리 20% 남음'],['지도 · 지금','저장한 장소 근처에 있습니다'],['메시지 · 지금','그 캡처 아직 있어?']];
+const nbn=$('nbn');let nbt;
+const notify=()=>{const m=NB[Math.floor(Math.random()*NB.length)];nbn.innerHTML='';const b=document.createElement('b');b.textContent=m[0];nbn.append(b,m[1]);nbn.classList.add('on');clearTimeout(nbt);nbt=setTimeout(()=>nbn.classList.remove('on'),5000);setTimeout(notify,60000+Math.random()*50000)};
+nbn.onclick=()=>nbn.classList.remove('on');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(notify,20000);
+// 3. 보고서 캡처하기: 유적이 늘어난다
+let NSH=3458;try{NSH=+localStorage.getItem('sh-n')||3458}catch(e){}
+const siteName=()=>{const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode())if(/1-\d{4}번지/.test(tw.currentNode.nodeValue))ns.push(tw.currentNode);ns.forEach(n=>n.nodeValue=n.nodeValue.replace(/1-\d{4}번지/g,'1-'+NSH+'번지'));document.querySelector('.bar .t').textContent=`스크린샷 1-${NSH}번지 유적.pdf`};
+if(NSH!==3458)siteName();
+$('cam').onclick=()=>{NSH++;try{localStorage.setItem('sh-n',NSH)}catch(e){}const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  const now=new Date(),pad2=n=>String(n).padStart(2,'0');const pg=pair(sp)[0]+1;const d=document.createElement('div');d.className='shot';d.innerHTML=`<i data-p="${pg}쪽"></i>IMG_${NSH}.PNG<br>${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;d.onclick=()=>go(pg-1);$('shots').append(d);while($('shots').children.length>5)$('shots').firstChild.remove();siteName()};
+// 4. 고증 판정 바꾸기
+const RES=['일치','부분 일치','불일치','고증 불가'];
+const recount=()=>{const c=[0,0,0,0];document.querySelectorAll('td.res').forEach(t=>c[RES.indexOf(t.textContent)]++);c[3]+=3;['k1','k2','k3','k4'].forEach((id,i)=>$(id).textContent=c[i])};
+document.querySelectorAll('td.res').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();t.textContent=RES[(RES.indexOf(t.textContent)+1)%4];t.style.color=t.textContent==='고증 불가'?'#b3241b':'';recount()}));
+// 5. 복원 근거 고쳐 쓰기: 같은 문장은 같은 복원도
+const seeded=str=>{let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+function redraw(rng,label){const r=(a,b)=>a+rng()*(b-a);const L=msvg.querySelector('rect.rs[data-tip^="왼쪽"]'),Rr=msvg.querySelector('rect[data-k="2"]'),T=msvg.querySelector('circle[data-k="3"]');
+  const w=r(50,150),h=r(30,90);L.setAttribute('x',r(24,205-w));L.setAttribute('y',r(130,240-h));L.setAttribute('width',w);L.setAttribute('height',h);
+  const w2=r(50,150),h2=r(30,90);Rr.setAttribute('x',r(400,590-w2));Rr.setAttribute('y',r(130,240-h2));Rr.setAttribute('width',w2);Rr.setAttribute('height',h2);
+  if(rng()<.35)T.style.display='none';else{T.style.display='';T.setAttribute('cx',r(420,570));T.setAttribute('cy',r(40,95));T.setAttribute('r',r(16,34))}
+  rsBtn.click();$('trn').textContent=label}
+const prm=$('prm');
+const usePrm=()=>{const t=prm.textContent.trim();redraw(seeded(t),'복원 근거가 바뀌어 다시 그렸다 · 같은 문장은 같은 복원도')};
+prm.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();prm.blur()}});prm.addEventListener('blur',usePrm);
+$('tre').onclick=()=>{rn++;redraw(Math.random,`${rn}회차 복원 · 매번 다름`)};
+// 6. 다시 캡처: 상단 바가 쌓이고 흐려진다
+const rc={};
+const drawRc=()=>{const n=rc[cs]||0;const l1=$('cl1');l1.querySelector('.bars')?.remove();const bars=document.createElement('div');bars.className='bars';for(let i=0;i<n;i++){const d=document.createElement('div');d.innerHTML=`<span>${String(14+Math.floor(i/3)).padStart(2,'0')}:${String(21+i*7%39).padStart(2,'0')}</span><span>▮▮▯</span>`;d.style.filter=`blur(${(n-1-i)*.5}px)`;bars.append(d)}l1.append(bars);l1.style.filter=n?`blur(${Math.min(4,n*.45)}px) contrast(${1+n*.05})`:'';bars.style.filter='none';$('rcn').textContent=n?`재캡처 ${n}회 · 번호는 늘고 처음 화면은 흐려진다`:''};
+$('rcp').onclick=e=>{e.stopPropagation();rc[cs]=(rc[cs]||0)+1;drawRc()};
+// 7. 쪽 사이 벌리기
+const gut=$('gut');gut.addEventListener('pointerdown',e=>{e.preventDefault();view.classList.add('open')});addEventListener('pointerup',()=>view.classList.remove('open'));gut.addEventListener('mouseleave',()=>{});
+// 8. 열람 기록
+const OPEN=new Date();const fmt=d=>`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+let hist=[];try{hist=JSON.parse(localStorage.getItem('sh-visits')||'[]')}catch(e){}
+$('vo').textContent=fmt(OPEN);$('vh').textContent=hist.length?`이전 ${hist.length}회 · 마지막 ${hist[hist.length-1]} · 이번 열람이 한 층 더 쌓였다`:'첫 열람 · 이번 열람이 첫 층이 되었다';
+try{hist.push(fmt(OPEN));localStorage.setItem('sh-visits',JSON.stringify(hist.slice(-20)))}catch(e){}
+setInterval(()=>{const s2=Math.floor((Date.now()-OPEN)/1000);$('vd').textContent=`${Math.floor(s2/60)}분 ${s2%60}초`},1000);
+// 쪽 눌러 넘기기
+ws.forEach(w=>w.addEventListener('click',e=>{if(!spread||e.target.closest('button,[data-tip],[data-go],tr,.pl,input,a'))return;if(w.classList.contains('L'))prev();else if(pair(sp).length===1&&sp===0)next();else if(!w.classList.contains('L'))next()}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!cmp.hidden)cmp.hidden=true});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();$('find').hidden=false;$('fq').focus();return}if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown'){spread?next():go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){spread?prev():go(cur-1)}});
+}</script>
+</body></html>
