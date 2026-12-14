@@ -161,7 +161,7 @@ svg text{font-family:"Malgun Gothic","맑은 고딕",sans-serif}
 .op .img{position:absolute;right:0;bottom:0;width:62%;height:48%;background:#c9c9c9;display:grid;place-items:center;color:#555;font-size:11px}
 .op .img.k{background:#8a8a8a;color:#fff}
 .op .cp{position:absolute;left:78px;bottom:60px;font-size:10.5px;width:26%}
-.cover .plate{margin:36px 0 0;display:grid;place-items:center}.cover .plate img{height:540px;width:auto;display:block;border:.6px solid #111}.cover .pc{font-size:10.5px;color:#333;margin-top:6px}
+.cover .plate{margin:36px 0 0;display:grid;place-items:center}.cover .plate img{height:540px;width:auto;display:block}.cover .pc{font-size:10.5px;color:#333;margin-top:6px}
 .cover .iss{position:absolute;top:56px;left:92px;right:92px;display:flex;justify-content:space-between;font-size:11px;border-bottom:1.4px solid #111;padding-bottom:6px}
 .view.spread{display:flex;align-items:center;justify-content:center;padding:20px 0;overflow:hidden;perspective:2400px}
 .view.spread .pgw{display:none;margin:0}
@@ -174,6 +174,45 @@ svg text{font-family:"Malgun Gothic","맑은 고딕",sans-serif}
 .edge{position:absolute;top:0;bottom:0;width:70px;z-index:2;cursor:pointer;background:none;border:0;color:#fff;font-size:30px;opacity:.35}
 .edge:hover{opacity:.9}.edge.l{left:0}.edge.r{right:0}
 .view:not(.spread)~.edge{display:none}
+
+@media(max-width:760px){
+.bar{height:48px;padding:0 4px;gap:2px}
+#tg,#zo,#zi,#zv,#sp,.bar .sep{display:none!important}
+.pin{width:34px}
+.ib{min-width:38px}
+.view{padding:8px 0 40px}
+.view .pgw{width:auto!important;height:auto!important;margin:0 8px 10px}
+.view .pgw.blank{display:none}
+.view .pg{transform:none!important;width:auto;height:auto;min-height:0;padding:44px 18px 44px;font-size:14px;line-height:1.75;text-align:left}
+.pg p{text-align:left}
+.pg .rh{top:16px;left:18px;right:18px;font-size:9px}
+.pg .no{bottom:14px}
+.pg h2{font-size:18px}
+.pg table{font-size:11.5px;display:block;overflow-x:auto}
+.pg svg{max-width:100%;height:auto}
+.c2,.toc2{column-count:1;columns:1}
+.plg{grid-template-columns:1fr}
+.pg [style*="grid-template-columns:220px"]{grid-template-columns:1fr!important}
+.pg [style*="grid-template-columns:220px"] svg{width:180px;display:block;margin:0 auto}
+.cover{padding-top:56px!important;min-height:calc(100svh - 72px)}
+.cover .iss{top:16px;left:18px;right:18px;font-size:9px}
+.cover h1{font-size:24px}
+.cover .plate img{height:auto;width:100%;max-width:340px}
+.cover .org{margin-top:40px}
+.op{min-height:calc(100svh - 72px);padding:40px 18px 30px!important}
+.op .big,.op .ttl,.op .dek,.op .cp{position:static;width:auto}
+.op .big{font-size:96px}
+.op .ttl{margin:10px 0 16px}
+.op .dek{margin-bottom:20px}
+.op .img{position:static;width:100%;height:auto;aspect-ratio:4/3}
+.op .cp{margin-top:6px}
+.colo{position:static;margin-top:30px}
+.pq{font-size:15px}
+.shots{right:8px;bottom:8px}.shot{width:92px}
+.find{left:8px;right:8px;top:54px}.find input{flex:1;width:auto}
+.edge{display:none!important}
+.cmp .stage{max-width:94vw}
+}
 </style></head><body>
 <div class="bar">
   <div class="l"><button class="ib" id="tg" aria-label="사이드바">☰</button><span class="t">스크린샷 1-3458번지 유적.pdf</span></div>
@@ -251,7 +290,7 @@ svg text{font-family:"Malgun Gothic","맑은 고딕",sans-serif}
   <ul class="toc2"><li><span>도판 1. 유물 12</span><span></span><span>13</span></li><li><span>도판 2. 유물 03 · 07</span><span></span><span>14</span></li></ul>
 <div class="no">- iii -</div></div></div>
 
-<div class="pgw"><div class="pg"><p style="position:absolute;top:50%;left:0;right:0;text-align:center;text-indent:0;font-size:11px;color:#777">이 면은 비워 두었습니다.</p></div></div>
+<div class="pgw blank"><div class="pg"><p style="position:absolute;top:50%;left:0;right:0;text-align:center;text-indent:0;font-size:11px;color:#777">이 면은 비워 두었습니다.</p></div></div>
 <!-- 5 Ⅰ -->
 <div class="pgw" data-o="Ⅰ. 조사개요"><div class="pg"><div class="rh"><span>Ⅰ. 조사개요</span><span>스크린샷 1-3458번지 유적</span></div>
   <h2>Ⅰ. 조사개요</h2>
@@ -563,7 +602,7 @@ let tab='th';
 const drawSide=()=>{sl.className='slist'+(tab==='ol'?' ol':'');sl.innerHTML=tab==='th'?thumbs():outline();sl.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(+b.dataset.i));upd()};
 document.querySelectorAll('.stabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.stabs button').forEach(x=>x.classList.toggle('on',x===b));drawSide()});
 const go=i=>{i=Math.max(0,Math.min(ws.length-1,i));if(typeof spread!=='undefined'&&spread){showSpread(i,i>cur?1:i<cur?-1:0);return}ws[i].scrollIntoView({behavior:'smooth'})};
-let cur=0;function upd(){if(view.classList.contains('spread'))return;let k=0;const vt=view.getBoundingClientRect().top;ws.forEach((w,i)=>{if(w.getBoundingClientRect().top-vt<view.clientHeight*.4)k=i});cur=k;if(document.activeElement!==pin)pin.value=k+1;sl.querySelectorAll('.th').forEach((b,i)=>b.classList.toggle('on',i===k))}
+let cur=0;function upd(){if(view.classList.contains('spread'))return;let k=0;const vt=view.getBoundingClientRect().top;ws.forEach((w,i)=>{if(w.offsetHeight&&w.getBoundingClientRect().top-vt<view.clientHeight*.4)k=i});cur=k;if(document.activeElement!==pin)pin.value=k+1;sl.querySelectorAll('.th').forEach((b,i)=>b.classList.toggle('on',i===k))}
 view.addEventListener('scroll',()=>{if(!spread)upd()});
 pin.addEventListener('change',()=>go((+pin.value||1)-1));
 let z=1;const setZ=v=>{z=Math.max(.3,Math.min(2,v));view.style.setProperty('--z',z);ws.forEach(w=>w.style.height=1123*z+'px');$('zv').textContent=Math.round(z*100)+'%'};
@@ -581,7 +620,7 @@ $('el').onclick=prev;$('er').onclick=next;
 addEventListener('resize',()=>{if(spread)fitSpread()});
 $('zi').onclick=()=>setZ(z+.1);$('zo').onclick=()=>setZ(z-.1);$('fit').onclick=()=>setZ((view.clientWidth-40)/794);
 $('tg').onclick=()=>$('side').classList.toggle('off');
-drawSide();setMode(true);
+drawSide();const MOB=matchMedia('(max-width:760px)');setMode(!MOB.matches);MOB.addEventListener('change',e=>setMode(!e.matches));setTimeout(()=>{if(!spread){view.scrollTop=0;upd()}},200);
 // 찾기
 const orig=ws.map(w=>w.querySelector('.pg').innerHTML);let hits=[],hi=0;
 function clearMarks(){document.querySelectorAll('.pg mark').forEach(m=>m.replaceWith(m.textContent));ws.forEach(w=>w.querySelector('.pg').normalize())}
