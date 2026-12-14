@@ -205,7 +205,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #c3 .cp::before{width:12px!important;height:12px!important;margin-left:-6px!important;top:8px!important}
 #c3 .cp.lit img{filter:none}
 #c3 .atlas{pointer-events:none;filter:grayscale(1) sepia(.55) hue-rotate(var(--hue)) saturate(1.5) brightness(.78) contrast(1.15);transition:opacity .5s}
-#c3 .atlas.dim{opacity:.18}
+#c3 .atlas.dim{opacity:.32}
 #c3 .cp.dim{opacity:.12!important}
 #tabs{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px}
 #tabs button{font-size:10px;letter-spacing:2px;padding:8px 13px;color:var(--g3);position:relative;font-weight:700}
@@ -368,6 +368,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #fldI .fv{display:flex;height:4px;margin:6px 0 10px;background:var(--g5)}#fldI .fv i{display:block;height:100%}
 #fldI .ft{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:10px 0}#fldI .ft img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer;opacity:.8}#fldI .ft img:hover{opacity:1}
 #fldI p{white-space:pre-wrap;word-break:keep-all;color:color-mix(in srgb,var(--g) 15%,#bbb)}
+
+/* ════ PATROL 경로 ════ */
+#pat{position:fixed;z-index:12;left:50%;top:64px;transform:translateX(-50%);width:min(560px,90vw);background:rgba(0,0,0,.78);border:1px solid color-mix(in srgb,var(--amb) 45%,transparent);padding:10px 14px 10px;display:none}
+#pat.on{display:block;animation:secin .3s both}
+#pat .ph{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:2px;color:var(--amb);font-weight:700}
+#pat .ph b{color:#fff;font-weight:700}#pat .ph #patT{margin-left:auto;color:color-mix(in srgb,var(--g) 50%,#fff);letter-spacing:1px;font-weight:400}
+#pat .dot{width:7px;height:7px;border-radius:50%;background:var(--amb);box-shadow:0 0 8px var(--amb);animation:bl 1s steps(1) infinite}
+#pat .pb{height:2px;background:var(--g5);margin:8px 0 8px}#pat .pb i{display:block;height:100%;width:0;background:var(--amb)}
+#patL{list-style:none;display:flex;gap:4px;font-size:9px;letter-spacing:1.5px;color:var(--g3)}
+#patL li{flex:1;padding-top:5px;border-top:1px solid var(--g4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#patL li.done{color:var(--g2);border-color:var(--g3)}#patL li.on{color:var(--amb);border-color:var(--amb)}
+/* ════ FIELD 표식: 벽 위에서 켜진 사진에 붙는 호박색 틀 ════ */
+#fmk{position:fixed;inset:0;z-index:5;pointer-events:none}
+#fmk i{position:absolute;border:1px solid var(--amb);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 10px color-mix(in srgb,var(--amb) 50%,transparent)}
+#fmk i.c{border-width:2px}
+#fmk i.c::after{content:attr(data-l);position:absolute;left:-1px;bottom:100%;font:700 8.5px var(--mono);color:#000;background:var(--amb);padding:0 3px;white-space:nowrap}
+#fldI .fs{font:700 9px var(--mono);letter-spacing:2px;color:var(--g3);margin:12px 0 6px}
+#fldI .fm{display:flex;align-items:flex-end;gap:3px;height:38px}
+#fldI .fm div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%}
+#fldI .fm div i{display:block;width:100%;background:color-mix(in srgb,var(--amb) 65%,transparent);min-height:1px}
+#fldI .fm div span{font:8px var(--mono);color:var(--g3)}
+#fldI .fc{display:flex;flex-wrap:wrap;gap:3px}
+#fldI .fc button{font:700 9.5px var(--mono);padding:2px 6px;border:1px solid var(--g4);color:var(--g2)}#fldI .fc button:hover{border-color:var(--amb);color:var(--amb)}
+#fldI .fc button i{font-style:normal;color:var(--g3);margin-left:4px;font-weight:400}
 </style>
 </head>
 <body>
@@ -414,6 +438,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div id="mini"><canvas></canvas><div class="vw"></div></div><div id="tl"></div>
 </footer>
 <div id="tip"></div>
+<div id="pat"><div class="ph"><span class="dot"></span>PATROL <b id="patN">01/06</b><span id="patT">—</span></div><div class="pb"><i id="patB"></i></div><ol id="patL"></ol></div>
+<div id="fmk"></div>
 
 <div id="sec"><div class="sx">
   <div class="sh"><span class="lab">SECTOR · <b>시간대별 분포</b></span><span class="sp"></span><button data-x>CLOSE ✕</button></div>
@@ -1015,12 +1041,16 @@ function layout(){N=D.leaves.length;
 const AT={k:24,cv:null,x:null,q:[],busy:0,done:new Uint8Array(0),o:null};
 function atlasInit(){const k=innerWidth<=820?16:AT.k;AT.k=k;const cv=document.createElement('canvas');cv.width=Math.ceil(W.ww*k);cv.height=Math.ceil(W.wh*k);cv.className='atlas';
   const x=cv.getContext('2d');AT.cv=cv;AT.x=x;AT.done=new Uint8Array(N);
-  const o=new CSS3DObject(cv);o.position.set(0,0,-W.R+.01);o.scale.setScalar(1/k);scene3.add(o);AT.o=o;atlasQueue();setInterval(atlasQueue,1200);for(let k2=0;k2<24;k2++)atlasNext()}
+  const o=new CSS3DObject(cv);o.position.set(0,0,-W.R+.6);o.scale.setScalar(1/k);scene3.add(o);AT.o=o;atlasQueue();setInterval(atlasQueue,1200);for(let k2=0;k2<24;k2++)atlasNext()}
 function atlasQueue(){camera.getWorldDirection(dir);const cx=Math.tan(ptz.pan)*W.R,cy=Math.tan(ptz.tilt)*W.R;AT.q=[];for(let i=0;i<N;i++)if(!AT.done[i])AT.q.push(i);
   AT.q.sort((a,b)=>{const pa=P.pos,da=Math.max(Math.abs(pa[a*3]-cx),Math.abs(pa[a*3+1]-cy)*1.6),db=Math.max(Math.abs(pa[b*3]-cx),Math.abs(pa[b*3+1]-cy)*1.6);return db-da})}
 function atlasNext(){const i=AT.q.pop();if(i==null){setTimeout(atlasNext,800);return}if(AT.done[i]){atlasNext();return}AT.done[i]=1;const p=D.leaves[i],im=new Image();
   const fin=()=>setTimeout(atlasNext,0);im.onload=()=>{const k=AT.k,x0=(P.pos[i*3]-.75+W.ww/2)*k,y0=(W.wh/2-P.pos[i*3+1]-.5)*k,w=1.5*k,h=k;const r=im.naturalWidth/im.naturalHeight;
-    let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0;if(r>1.5){sw=sh*1.5;sx=(im.naturalWidth-sw)/2}else{sh=sw/1.5;sy=(im.naturalHeight-sh)/2}AT.x.drawImage(im,sx,sy,sw,sh,x0,y0,w,h);fin()};im.onerror=fin;im.src=thumb(p.filename)}
+    let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0;if(r>1.5){sw=sh*1.5;sx=(im.naturalWidth-sw)/2}else{sh=sw/1.5;sy=(im.naturalHeight-sh)/2}
+    const X=AT.x,cx=x0+w/2,cy=y0+h/2,bd=Math.max(1,k*.05);X.save();X.translate(cx,cy);X.rotate((rnd(i,5)-.5)*.05);
+    X.shadowColor='rgba(0,0,0,.85)';X.shadowBlur=k*.28;X.shadowOffsetX=k*.1;X.shadowOffsetY=k*.16;X.fillStyle='#d9dcd6';X.fillRect(-w/2-bd,-h/2-bd,w+bd*2,h+bd*2);
+    X.shadowColor='transparent';X.drawImage(im,sx,sy,sw,sh,-w/2,-h/2,w,h);
+    const g=X.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.18)');X.fillStyle=g;X.fillRect(-w/2,-h/2,w,h);X.restore();fin()};im.onerror=fin;im.src=thumb(p.filename)}
 let F='all',lit=null;
 function colorize(){if(AT.cv)AT.cv.classList.toggle('dim',F!=='all'||!!lit);setTimeout(()=>{if(N&&$('mini'))minimap()},0);const base={core:new THREE.Color(CFG.cols.acc).multiplyScalar(.6),support:new THREE.Color(CFG.cols.g).multiplyScalar(.4),hold:new THREE.Color(CFG.cols.g).multiplyScalar(.22),drop:new THREE.Color(CFG.cols.g).multiplyScalar(.12)};
   D.leaves.forEach((p,i)=>{const v=p.verdict in base?p.verdict:'drop';col.copy(base[v]);if((F!=='all'&&v!==F)||(lit&&!lit.has(i)))col.multiplyScalar(.07);if(lit&&lit.has(i))col.set(0xffbf3a).multiplyScalar(.8);mesh.setColorAt(i,col)});mesh.instanceColor.needsUpdate=true;lastAssign=0}
@@ -1071,7 +1101,7 @@ function stepPTZ(dt){
    const X=Math.max(-mx,Math.min(mx,Math.tan(ptz.tp)*W.R)),Y=Math.max(-my,Math.min(my,Math.tan(ptz.tt)*W.R));ptz.tp=Math.atan2(X,W.R);ptz.tt=Math.atan2(Y,W.R)}const sp={LOW:.55,MID:1,HIGH:1.7}[OPT.speed];
   if(ptz.user){if(!drag&&(ptz.vx||ptz.vy)){const [X,Y]=camXY();setXY(X+ptz.vx*dt,Y+ptz.vy*dt);const d=Math.exp(-dt*4.5);ptz.vx*=d;ptz.vy*=d;if(Math.hypot(ptz.vx,ptz.vy)<.05)ptz.vx=ptz.vy=0}
     const k=1-Math.exp(-dt*16);ptz.pan+=(ptz.tp-ptz.pan)*k;ptz.tilt+=(ptz.tt-ptz.tilt)*k;ptz.fov+=(ptz.tf-ptz.fov)*k;ptz.phase='idle';
-    film.uniforms.blur.value=0;$('c3').style.filter='';camera.position.set(Math.tan(ptz.pan)*W.R,Math.tan(ptz.tilt)*W.R,0);camera.rotation.set(0,0,0);camera.fov=ptz.fov;camera.updateProjectionMatrix();
+    film.uniforms.blur.value=0;$('c3').style.filter='';camera.position.set(Math.tan(ptz.pan)*W.R,Math.tan(ptz.tilt)*W.R,0);lookTilt(dt);camera.fov=ptz.fov;camera.updateProjectionMatrix();
     if(wallMat){camera.getWorldDirection(dir);wallMat.uniforms.uDir.value.copy(dir);wallMat.uniforms.uCam.value.copy(camera.position);wallMat.uniforms.uFov.value=ptz.fov*Math.PI/180}return}
   // 자동 이동: 위치와 배율을 함께, 멀면 잠깐 빠졌다가 들어간다 (화면은 늘 벽 안)
   const A=ptz.anim;let blur=0;
@@ -1082,12 +1112,14 @@ function stepPTZ(dt){
     blur=Math.sin(Math.PI*p)*.6;if(p>=1){ptz.anim=null;ptz.phase='af';ptz.afT=performance.now()}}
   if(ptz.phase==='af'){const e=(performance.now()-ptz.afT)/1000;blur=Math.abs(Math.sin(e*9))*Math.exp(-e*3.5)*.9;if(e>1){ptz.phase='idle';blur=0}}
   film.uniforms.blur.value=blur;$('c3').style.filter=blur>.15?`blur(${(blur*.8).toFixed(2)}px)`:'';
-  camera.position.set(Math.tan(ptz.pan)*W.R,Math.tan(ptz.tilt)*W.R,0);camera.rotation.set(0,0,0);camera.fov=ptz.fov;camera.updateProjectionMatrix();
+  camera.position.set(Math.tan(ptz.pan)*W.R,Math.tan(ptz.tilt)*W.R,0);lookTilt(dt);camera.fov=ptz.fov;camera.updateProjectionMatrix();
   if(wallMat){camera.getWorldDirection(dir);wallMat.uniforms.uDir.value.copy(dir);wallMat.uniforms.uCam.value.copy(camera.position);wallMat.uniforms.uFov.value=ptz.fov*Math.PI/180}}
 
 /* ══ 입력: 끌면 PTZ 조이스틱, 휠은 줌 ══ */
 let drag=null,dragMoved=false;const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
 // ── 사용자 조작: 커서 아래 지점을 붙잡은 채로 밀고 당긴다 (지도처럼) ──
+const LK={x:0,y:0,tx:0,ty:0};addEventListener('mousemove',e=>{LK.tx=e.clientX/innerWidth*2-1;LK.ty=e.clientY/innerHeight*2-1});addEventListener('mouseleave',()=>{LK.tx=LK.ty=0});
+function lookTilt(dt){const k=1-Math.exp(-dt*3);LK.x+=(LK.tx-LK.x)*k;LK.y+=(LK.ty-LK.y)*k;const s=Math.min(1,ptz.fov/30);camera.rotation.set(-LK.y*.045*s,-LK.x*.07*s,0)}
 const ZMIN=1.4,ZMAX=72,ptrs=new Map();let pinch=null;
 const camXY=()=>[Math.tan(ptz.tp)*W.R,Math.tan(ptz.tt)*W.R];
 function setXY(x,y){ptz.tp=Math.atan2(x,W.R);ptz.tt=Math.atan2(y,W.R)}
@@ -1125,7 +1157,11 @@ const cv4=[0,1,2,3].map(()=>new THREE.Vector3()),CN=[[-.75,-.5],[.75,-.5],[.75,.
 function rectOf(i){tq.fromArray(P.q,i*4);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(let k=0;k<4;k++){const v=cv4[k].set(CN[k][0],CN[k][1],0).applyQuaternion(tq).add(tv.fromArray(P.pos,i*3)).project(camera);if(v.z>1)return null;const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
   if(x1<0||y1<0||x0>innerWidth||y0>innerHeight)return null;return [x0,y0,x1-x0,y1-y0]}
-function detect(){detN=0;const cand=[];if(ptz.phase==='idle')own.forEach((it,i)=>{const v=D.leaves[i].verdict;if((v==='core'||v==='support')&&i!==focusI)cand.push(i)});
+const FM=[];function fieldMarks(){const box=$('fmk');if(!lit||!fieldSel||$('ins').classList.contains('on')){if(box.childElementCount)box.innerHTML='';FM.length=0;return}
+  const ids=[...lit];while(FM.length<ids.length){const e=document.createElement('i');box.appendChild(e);FM.push(e)}
+  FM.forEach((e,k)=>{const i=ids[k];const r=i!=null&&rectOf(i);if(!r||r[2]<4){e.style.display='none';return}const p=D.leaves[i];e.style.display='block';
+    e.style.left=(r[0]-2)+'px';e.style.top=(r[1]-2)+'px';e.style.width=(r[2]+4)+'px';e.style.height=(r[3]+4)+'px';e.className=p.verdict==='core'?'c':'';e.dataset.l=fieldSel})}
+function detect(){fieldMarks();detN=0;const cand=[];if(ptz.phase==='idle')own.forEach((it,i)=>{const v=D.leaves[i].verdict;if((v==='core'||v==='support')&&i!==focusI)cand.push(i)});
   cand.sort((a,b)=>rnd(a,30)-rnd(b,30));const used=[];let ci=0;
   BX.forEach(b=>{let r=null,i;while(ci<cand.length&&!r){i=cand[ci++];const q=rectOf(i);if(q&&q[2]>=30&&!used.some(u=>Math.abs(u[0]-q[0])<u[2]*1.2&&Math.abs(u[1]-q[1])<u[3]*1.8))r=q}
     if(!r){b.style.display='none';return}used.push(r);detN++;const p=D.leaves[i];b.style.display='block';b.className='bx'+(p.verdict==='core'?' c':'');
@@ -1199,13 +1235,19 @@ function fieldList(){const ent=Object.entries(D.dir).sort((a,b)=>b[1]-a[1]),mx=e
   $('fldL').innerHTML=ent.map(([k,c])=>`<button data-d="${esc(k)}"><span>${esc(k)}</span><span class="tr"><i style="width:${c/mx*100}%"></i></span><span>${c}</span></button>`).join('');
   $('fldL').querySelectorAll('button').forEach(b=>b.onclick=()=>fieldPick(b.dataset.d));
   $('fq').oninput=()=>{const q=$('fq').value.trim().toUpperCase();$('fldL').querySelectorAll('button').forEach(b=>b.hidden=!!q&&!b.dataset.d.includes(q))}}
-function fieldPick(code){fieldSel=code;const L=D.leaves.filter(p=>p.codes.includes(code));lit=new Set(L.map(p=>p.gi));colorize();stringify([]);
+function fieldPick(code){$('fmk').innerHTML='';FM.length=0;fieldSel=code;const L=D.leaves.filter(p=>p.codes.includes(code));lit=new Set(L.map(p=>p.gi));colorize();stringify([]);
   document.querySelectorAll('#fldL button').forEach(b=>b.classList.toggle('on',b.dataset.d===code));const on=$('fldL').querySelector('.on');if(on)on.scrollIntoView({block:'nearest'});
   const v=vcount(L),n=L.length||1,ord=[...L].sort((a,b)=>({core:0,support:1,hold:2,drop:3}[a.verdict]??3)-({core:0,support:1,hold:2,drop:3}[b.verdict]??3));
   $('fldI').innerHTML=`<div class="fh"><b>${esc(code)}</b><span>${L.length} FRAMES · C${v.core} S${v.support} H${v.hold} D${v.drop}</span></div>
     <div class="fv"><i style="width:${v.core/n*100}%;background:var(--acc)"></i><i style="width:${v.support/n*100}%;background:var(--g2)"></i><i style="width:${v.hold/n*100}%;background:var(--g3)"></i></div>
     <div class="ft">${ord.slice(0,12).map(p=>`<img src="${esc(thumb(p.filename))}" data-full="${esc(p.filename)}" data-gi="${p.gi}" loading="lazy" onerror="if(!this._f){this._f=1;this.src=this.dataset.full}">`).join('')}</div>
     <p>${esc(INSTR(code)||'지시문 없음')}</p>`;
+  // 월별 분포 · 함께 나오는 코드
+  const byM=D.months.map(M=>M.leaves.filter(p=>p.codes.includes(code)).length),mM=Math.max(1,...byM);
+  const co={};L.forEach(p=>p.codes.forEach(c=>{if(c!==code)co[c]=(co[c]||0)+1}));const coT=Object.entries(co).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  $('fldI').querySelector('p').insertAdjacentHTML('beforebegin',`<div class="fs">BY MONTH</div><div class="fm">${byM.map((c,k)=>`<div title="${esc(D.months[k].title)} · ${c}"><i style="height:${c/mM*100}%"></i><span>${esc(D.months[k].title.slice(5))}</span></div>`).join('')}</div>
+    ${coT.length?`<div class="fs">CO-OCCURS WITH</div><div class="fc">${coT.map(([c,n])=>`<button data-d="${esc(c)}">${esc(c)}<i>${n}</i></button>`).join('')}</div>`:''}<div class="fs">INSTRUCTION</div>`);
+  $('fldI').querySelectorAll('.fc button').forEach(b=>b.onclick=()=>fieldPick(b.dataset.d));
   $('fldI').querySelectorAll('[data-gi]').forEach(e=>e.onclick=()=>inspect(D.leaves[+e.dataset.gi],ord));
   frameSet(L.map(p=>p.gi),'FIELD · '+code,1.08);log('FIELD · '+code+' · '+L.length+' FRAMES');
   if(!$('fld').classList.contains('on')){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='field'));$('fld').classList.add('on')}}
@@ -1288,16 +1330,21 @@ addEventListener('keydown',e=>{if($('proj').classList.contains('on')){if(e.key==
 
 /* ══ PATROL: 손대지 않으면 카메라가 순찰한다 ══ */
 let tour=0,idleT=0;const sleep=ms=>new Promise(r=>setTimeout(r,ms));const pickR=L=>L[Math.floor(Math.random()*L.length)];
-function mark(){$('auto').classList.toggle('on',!!tour);document.querySelector('#tabs [data-t=patrol]').classList.toggle('on',!!tour)}
+function mark(){$('auto').classList.toggle('on',!!tour);$('pat').classList.toggle('on',!!tour);document.querySelector('#tabs [data-t=patrol]').classList.toggle('on',!!tour)}
 function stopTour(manual){if(tour){tour=0;mark();log('PATROL OFF')}clearTimeout(idleT);if(!manual)idleT=setTimeout(startTour,15000)}
+let patTm=0;const PSTEP=['WIDE','MONTH','BATCH','LOCK','FIELD','SECTOR'];
+function pstep(k,label,ms){$('patN').textContent=pad(k+1)+'/'+pad(PSTEP.length);$('patT').textContent=label;
+  $('patL').innerHTML=PSTEP.map((s,j)=>`<li class="${j<k?'done':j===k?'on':''}">${pad(j+1)} ${s}</li>`).join('');
+  const b=$('patB');b.getAnimations().forEach(a=>a.cancel());b.animate([{width:'0%'},{width:'100%'}],{duration:ms,easing:'linear',fill:'forwards'});return sleep(ms)}
 async function startTour(){if(tour||!N)return;const id=tour=Date.now();mark();log('PATROL · 순찰 시작');const ok=()=>tour===id;
   while(ok()){
-    $('ins').classList.remove('on');focusI=-1;lit=null;fieldSel=null;colorize();stringify([]);$('fld').classList.remove('on');frameWide();await sleep(6000);if(!ok())break;
-    const M=pickR(D.months);frameSet(M.leaves.map(p=>p.gi),'MONTH · '+M.title);preview(M);await sleep(6500);if(!ok())break;
-    const B=pickR(M.batches);frameSet(B.leaves.map(p=>p.gi),'BATCH · '+B.id);preview(B);await sleep(6500);if(!ok())break;
+    $('ins').classList.remove('on');$('sec').classList.remove('on');focusI=-1;lit=null;fieldSel=null;colorize();stringify([]);$('fld').classList.remove('on');frameWide();await pstep(0,'전체 벽 · '+N.toLocaleString()+' PRINTS',4500);if(!ok())break;
+    const M=pickR(D.months);frameSet(M.leaves.map(p=>p.gi),'MONTH · '+M.title);preview(M);await pstep(1,'MONTH '+M.title+' · '+M.leaves.length+' F',6500);if(!ok())break;
+    const B=pickR(M.batches);frameSet(B.leaves.map(p=>p.gi),'BATCH · '+B.id);preview(B);await pstep(2,'BATCH '+B.id+' · '+B.leaves.length+' F',6500);if(!ok())break;
     const sel=B.leaves.filter(p=>p.verdict==='core'||p.verdict==='support');const pool=sel.length?sel:B.leaves;inspect(pool[0],pool);
-    for(let k=1;k<Math.min(4,pool.length)&&ok();k++){await sleep(5200);if(ok()){I.i=k;showIns()}}await sleep(5200);if(!ok())break;
-    $('ins').classList.remove('on');focusI=-1;const p=I.pool[I.i];const code=p.codes[0]||Object.keys(D.dir)[0];if(code){fieldPick(code);await sleep(9000)}}}
+    const nL=Math.min(4,pool.length);for(let k=0;k<nL&&ok();k++){if(k){I.i=k;showIns()}await pstep(3,'LOCK '+pool[k].id+' · '+(k+1)+'/'+nL,5200)}if(!ok())break;
+    $('ins').classList.remove('on');focusI=-1;const p=I.pool[I.i];const code=p.codes[0]||Object.keys(D.dir)[0];if(code){fieldPick(code);await pstep(4,'FIELD '+code+' · '+D.dir[code]+' F',8000)}if(!ok())break;
+    $('fld').classList.remove('on');lit=null;colorize();$('sec').classList.add('on');growSector();await pstep(5,'SECTOR · 분포',6000);$('sec').classList.remove('on');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='patrol'))}}
 ['pointerdown','keydown','wheel'].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&(e.target.closest('#auto')||e.target.closest('[data-t=patrol]')))return;stopTour()},{passive:true}));
 $('zIn').onclick=()=>zoomAt(innerWidth/2,innerHeight/2,.7);$('zOut').onclick=()=>zoomAt(innerWidth/2,innerHeight/2,1.4);$('zFit').onclick=()=>frameWide();
 $('auto').onclick=()=>{tour?stopTour(true):startTour()};
