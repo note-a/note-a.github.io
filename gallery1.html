@@ -1038,7 +1038,7 @@ function layout(){N=D.leaves.length;
   const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(tick,3));scene.add(new THREE.LineSegments(tg,new THREE.LineBasicMaterial({color:CFG.cols.g,transparent:true,opacity:.6})));
   strings=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xffbf3a,transparent:true,opacity:.8}));scene.add(strings);atlasInit()}
 /* 밀착 인화지: 벽 전체를 한 장의 캔버스로. 작은 썸네일이 보이는 곳부터 차례로 인화된다 */
-const AT={k:24,cv:null,x:null,q:[],busy:0,done:new Uint8Array(0),o:null};
+const AT={k:32,cv:null,x:null,q:[],busy:0,done:new Uint8Array(0),o:null};
 function atlasInit(){const k=innerWidth<=820?16:AT.k;AT.k=k;const cv=document.createElement('canvas');cv.width=Math.ceil(W.ww*k);cv.height=Math.ceil(W.wh*k);cv.className='atlas';
   const x=cv.getContext('2d');AT.cv=cv;AT.x=x;AT.done=new Uint8Array(N);
   const o=new CSS3DObject(cv);o.position.set(0,0,-W.R+.6);o.scale.setScalar(1/k);scene3.add(o);AT.o=o;atlasQueue();setInterval(atlasQueue,1200);for(let k2=0;k2<24;k2++)atlasNext()}
@@ -1064,7 +1064,7 @@ function stringify(list){const pts=[];for(let k=0;k+1<list.length;k++){const a=n
 
 /* ══ 실제 사진(DOM): 화면에 충분히 크게 잡힐 때만 붙인다 ══ */
 const POOL=[];let PK=0;const own=new Map();
-function poolInit(){PK=innerWidth<=820?90:{LOW:140,MID:240,HIGH:360}[OPT.density];
+function poolInit(){PK=innerWidth<=820?140:{LOW:260,MID:480,HIGH:720}[OPT.density];
   while(POOL.length<PK){const d=document.createElement('div');d.className='cp';d.innerHTML='<img alt="" draggable="false">';const img=d.firstChild;img.onload=()=>img.classList.add('ok');
     img.onerror=()=>{if(!img._f&&img.dataset.full){img._f=1;img.src=img.dataset.full}};const o=new CSS3DObject(d);o.visible=false;scene3.add(o);
     const it={d,img,o,i:-1};d.onclick=e=>{e.stopPropagation();if(it.i>=0&&!dragMoved)inspect(D.leaves[it.i])};d.onmouseenter=()=>{if(it.i>=0)lockI=it.i};d.onmouseleave=()=>{lockI=-1};POOL.push(it)}
@@ -1078,7 +1078,7 @@ function assign(now){if(now-lastAssign<250||!N)return;lastAssign=now;const big=p
   const hi=pxSize()>170;if(hi)own.forEach((it,i)=>{const f=D.leaves[i].filename;if(it.img.getAttribute('src')!==f){const im=new Image();im.onload=()=>{if(it.i===i){it.img.src=f}};im.src=f}});
   want.forEach(i=>{if(own.has(i))return;const it=free.pop();if(!it)return;const p=D.leaves[i];it.i=i;own.set(i,it);const u=thumb(p.filename);it.img._f=0;it.img.dataset.full=p.filename;
     if(it.img.getAttribute('src')!==u){it.img.classList.remove('ok');it.img.src=u}else it.img.classList.add('ok');it.d.className='cp '+(p.verdict||'drop');
-    it.o.position.fromArray(P.pos,i*3);it.o.quaternion.fromArray(P.q,i*4);it.o.translateZ(.02);it.o.scale.setScalar(1.5/420);it.o.visible=true})}
+    it.o.position.fromArray(P.pos,i*3);it.o.quaternion.fromArray(P.q,i*4);it.o.translateZ(.75);it.o.scale.setScalar(1.5/420);it.o.visible=true})}
 function syncPool(){camera.getWorldDirection(dir);own.forEach((it,i)=>{pv.fromArray(P.pos,i*3).sub(camera.position).normalize();const s=Math.max(0,pv.dot(dir));const b=Math.pow(s,6/Math.max(camera.fov*Math.PI/180,.05)*.5);
   it.d.style.opacity='1';it.d.classList.toggle('focus',i===focusI);it.d.classList.toggle('lit',!!(lit&&lit.has(i)))})}
 
@@ -1100,7 +1100,7 @@ function stepPTZ(dt){
   {const vh=Math.tan(ptz.tf*Math.PI/360)*W.R,vw=vh*camera.aspect,mx=Math.max(0,W.ww/2-vw),my=Math.max(0,W.wh/2-vh);
    const X=Math.max(-mx,Math.min(mx,Math.tan(ptz.tp)*W.R)),Y=Math.max(-my,Math.min(my,Math.tan(ptz.tt)*W.R));ptz.tp=Math.atan2(X,W.R);ptz.tt=Math.atan2(Y,W.R)}const sp={LOW:.55,MID:1,HIGH:1.7}[OPT.speed];
   if(ptz.user){if(!drag&&(ptz.vx||ptz.vy)){const [X,Y]=camXY();setXY(X+ptz.vx*dt,Y+ptz.vy*dt);const d=Math.exp(-dt*4.5);ptz.vx*=d;ptz.vy*=d;if(Math.hypot(ptz.vx,ptz.vy)<.05)ptz.vx=ptz.vy=0}
-    const k=1-Math.exp(-dt*16);ptz.pan+=(ptz.tp-ptz.pan)*k;ptz.tilt+=(ptz.tt-ptz.tilt)*k;ptz.fov+=(ptz.tf-ptz.fov)*k;ptz.phase='idle';
+    const k=1-Math.exp(-dt*16);ptz.pan+=(ptz.tp-ptz.pan)*k;ptz.tilt+=(ptz.tt-ptz.tilt)*k;ptz.fov+=(ptz.tf-ptz.fov)*k;if(Math.abs(ptz.tp-ptz.pan)<1e-5)ptz.pan=ptz.tp;if(Math.abs(ptz.tt-ptz.tilt)<1e-5)ptz.tilt=ptz.tt;if(Math.abs(ptz.tf-ptz.fov)<1e-3)ptz.fov=ptz.tf;ptz.phase='idle';
     film.uniforms.blur.value=0;$('c3').style.filter='';camera.position.set(Math.tan(ptz.pan)*W.R,Math.tan(ptz.tilt)*W.R,0);lookTilt(dt);camera.fov=ptz.fov;camera.updateProjectionMatrix();
     if(wallMat){camera.getWorldDirection(dir);wallMat.uniforms.uDir.value.copy(dir);wallMat.uniforms.uCam.value.copy(camera.position);wallMat.uniforms.uFov.value=ptz.fov*Math.PI/180}return}
   // 자동 이동: 위치와 배율을 함께, 멀면 잠깐 빠졌다가 들어간다 (화면은 늘 벽 안)
@@ -1111,7 +1111,7 @@ function stepPTZ(dt){
     ptz.pan=Math.atan2(Math.max(-mx,Math.min(mx,X)),W.R);ptz.tilt=Math.atan2(Math.max(-my,Math.min(my,Y)),W.R);ptz.fov=f;ptz.phase='zoom';
     blur=Math.sin(Math.PI*p)*.6;if(p>=1){ptz.anim=null;ptz.phase='af';ptz.afT=performance.now()}}
   if(ptz.phase==='af'){const e=(performance.now()-ptz.afT)/1000;blur=Math.abs(Math.sin(e*9))*Math.exp(-e*3.5)*.9;if(e>1){ptz.phase='idle';blur=0}}
-  film.uniforms.blur.value=blur;$('c3').style.filter=blur>.15?`blur(${(blur*.8).toFixed(2)}px)`:'';
+  film.uniforms.blur.value=0;$('c3').style.filter='';
   camera.position.set(Math.tan(ptz.pan)*W.R,Math.tan(ptz.tilt)*W.R,0);lookTilt(dt);camera.fov=ptz.fov;camera.updateProjectionMatrix();
   if(wallMat){camera.getWorldDirection(dir);wallMat.uniforms.uDir.value.copy(dir);wallMat.uniforms.uCam.value.copy(camera.position);wallMat.uniforms.uFov.value=ptz.fov*Math.PI/180}}
 
@@ -1119,7 +1119,7 @@ function stepPTZ(dt){
 let drag=null,dragMoved=false;const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
 // ── 사용자 조작: 커서 아래 지점을 붙잡은 채로 밀고 당긴다 (지도처럼) ──
 const LK={x:0,y:0,tx:0,ty:0};addEventListener('mousemove',e=>{LK.tx=e.clientX/innerWidth*2-1;LK.ty=e.clientY/innerHeight*2-1});addEventListener('mouseleave',()=>{LK.tx=LK.ty=0});
-function lookTilt(dt){const k=1-Math.exp(-dt*3);LK.x+=(LK.tx-LK.x)*k;LK.y+=(LK.ty-LK.y)*k;const s=Math.min(1,ptz.fov/30);camera.rotation.set(-LK.y*.045*s,-LK.x*.07*s,0)}
+function lookTilt(dt){const k=1-Math.exp(-dt*3);LK.x+=(LK.tx-LK.x)*k;LK.y+=(LK.ty-LK.y)*k;if(Math.abs(LK.tx-LK.x)<.003)LK.x=LK.tx;if(Math.abs(LK.ty-LK.y)<.003)LK.y=LK.ty;const s=Math.min(1,ptz.fov/30);camera.rotation.set(-LK.y*.045*s,-LK.x*.07*s,0)}
 const ZMIN=1.4,ZMAX=72,ptrs=new Map();let pinch=null;
 const camXY=()=>[Math.tan(ptz.tp)*W.R,Math.tan(ptz.tt)*W.R];
 function setXY(x,y){ptz.tp=Math.atan2(x,W.R);ptz.tt=Math.atan2(y,W.R)}
@@ -1356,6 +1356,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
     if(strings&&strings.geometry.attributes.position){const n=strings.geometry.attributes.position.count,p=Math.min(1,(now-strings.userData.t0)/1600);strings.geometry.setDrawRange(0,Math.floor(n*p/2)*2)}
     lblG.children.forEach(o=>{o.element.style.opacity=ptz.fov<12?'0':'.85'});
     if(fr++%2===0)detect();osd();miniView();$('zV').textContent=(64/ptz.fov).toFixed(1)+'x'}
+  {const sig=camera.position.x.toFixed(4)+camera.position.y.toFixed(4)+camera.fov.toFixed(4)+camera.rotation.x.toFixed(5)+camera.rotation.y.toFixed(5);if(sig!==loop.sig){loop.sig=sig;loop.still=now}else if(loop.still&&now-loop.still>250){loop.still=0;const els=[AT.cv,...[...own.values()].map(it=>it.d)].filter(Boolean);els.forEach(e=>e.style.willChange='transform');requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(e=>e.style.willChange='auto')))}}
   film.uniforms.time.value=now/1000;composer.render();r3.render(scene3,camera);r2.render(scene,camera)}
 requestAnimationFrame(loop);
 
