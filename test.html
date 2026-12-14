@@ -615,7 +615,8 @@
 /* 안내문·규칙이 화면 높이보다 길어도 버튼이 보이게 */
 #intro{align-items:flex-start!important}
 #intro .box{margin:auto!important}
-#rpop{align-items:center!important;padding:16px 0}
+#rpop{align-items:center!important;padding:16px 0;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+#rpop .card{max-height:calc(100dvh - 32px)!important}
 #rpop .card{max-height:calc(100vh - 32px)!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
 #rpop .card .doc{overflow-y:auto!important;min-height:0;flex:1 1 auto}
 #rpop .card .btns{flex:0 0 auto;padding:10px 18px 14px!important;border-top:1px solid #ddd}
