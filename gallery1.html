@@ -991,6 +991,7 @@ function assign(now){if(now-lastAssign<250||!N)return;lastAssign=now;const big=p
   if(big){camera.getWorldDirection(dir);for(let i=0;i<N;i++){if(!shown(i))continue;pv.fromArray(P.pos,i*3);const dd=pv.clone().sub(camera.position).normalize().dot(dir);if(dd<.5)continue;pv.project(camera);const ax=Math.abs(pv.x),ay=Math.abs(pv.y);if(ax>1.08||ay>1.08)continue;cand.push([Math.max(ax,ay)+Math.floor(Math.max(ax,ay)*12)*0-(i===focusI?9:0),i])}}
   cand.sort((a,b)=>a[0]-b[0]);const want=new Set(cand.length<=PK?cand.map(c=>c[1]):(lit||F!=='all')?cand.slice(0,PK).map(c=>c[1]):[]);if(focusI>=0&&cand.length>PK)want.add(focusI);
   POOL.slice(0,PK).forEach(it=>{if(it.i>=0&&!want.has(it.i)){own.delete(it.i);it.i=-1;it.o.visible=false}});const free=POOL.slice(0,PK).filter(it=>it.i<0);
+  const hi=pxSize()>170;if(hi)own.forEach((it,i)=>{const f=D.leaves[i].filename;if(it.img.getAttribute('src')!==f){const im=new Image();im.onload=()=>{if(it.i===i){it.img.src=f}};im.src=f}});
   want.forEach(i=>{if(own.has(i))return;const it=free.pop();if(!it)return;const p=D.leaves[i];it.i=i;own.set(i,it);const u=thumb(p.filename);it.img._f=0;it.img.dataset.full=p.filename;
     if(it.img.getAttribute('src')!==u){it.img.classList.remove('ok');it.img.src=u}else it.img.classList.add('ok');it.d.className='cp '+(p.verdict||'drop');
     it.o.position.fromArray(P.pos,i*3);it.o.quaternion.fromArray(P.q,i*4);it.o.translateZ(.02);it.o.scale.setScalar(1.5/420);it.o.visible=true})}
@@ -1000,7 +1001,12 @@ function syncPool(){camera.getWorldDirection(dir);own.forEach((it,i)=>{pv.fromAr
 /* ══ PTZ 카메라: 제자리에서 돌고(PAN), 숙이고(TILT), 당긴다(ZOOM) ══ */
 const ptz={pan:0,tilt:0,fov:64,tp:0,tt:0,tf:64,vp:0,vt:0,phase:'idle',af:0,afT:0};let presetName='WIDE';
 const dir=new THREE.Vector3();
-function aim(th,y,fov,name){ptz.user=false;ptz.vx=ptz.vy=0;ptz.tp=th;ptz.tt=Math.atan2(y,W.R);ptz.tf=Math.max(14,Math.min(fitFov(),fov));if(name){presetName=name;log('PTZ → '+name)}ptz.phase='pan'}
+function aim(th,y,fov,name){ptz.user=false;ptz.vx=ptz.vy=0;ptz.tp=th;ptz.tt=Math.atan2(y,W.R);ptz.tf=Math.max(1.4,Math.min(fitFov(),fov));if(name){presetName=name;log('PTZ → '+name)}
+  {const vh=Math.tan(ptz.tf*Math.PI/360)*W.R,vw=vh*camera.aspect,mx=Math.max(0,W.ww/2-vw),my=Math.max(0,W.wh/2-vh);
+   const x1=Math.max(-mx,Math.min(mx,Math.tan(ptz.tp)*W.R)),y1=Math.max(-my,Math.min(my,Math.tan(ptz.tt)*W.R)),x0=Math.tan(ptz.pan)*W.R,y0=Math.tan(ptz.tilt)*W.R;
+   const d=Math.hypot(x1-x0,y1-y0),view=2*Math.tan(Math.max(ptz.fov,ptz.tf)*Math.PI/360)*W.R*camera.aspect,k=Math.min(4,Math.max(1,Math.sqrt(d/Math.max(1,view))*1.3));
+   const sp={LOW:1.6,MID:1,HIGH:.65}[OPT.speed],z=Math.abs(Math.log2(ptz.tf/ptz.fov));
+   ptz.anim={x0,y0,f0:ptz.fov,x1,y1,f1:ptz.tf,k,t0:performance.now(),dur:(900+Math.min(1400,z*260)+Math.min(900,d*6))*sp}}}
 function frameSet(idx,name,pad_=1.18){if(!idx.length)return;let a0=1e9,a1=-1e9,y0=1e9,y1=-1e9;idx.forEach(i=>{const p=D.leaves[i];a0=Math.min(a0,p.th);a1=Math.max(a1,p.th);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});
   const vH=(y1-y0+1.4)/W.R,vW=(a1-a0)+1.7/W.R;const f=2*Math.atan(Math.max(vH,vW/camera.aspect)/2)*180/Math.PI*pad_;aim((a0+a1)/2,(y0+y1)/2,f,name)}
 function fitFov(){return 2*Math.atan(Math.max(W.wh/2/W.R,W.ww/2/W.R/camera.aspect))*180/Math.PI}
@@ -1013,26 +1019,25 @@ function stepPTZ(dt){
     const k=1-Math.exp(-dt*16);ptz.pan+=(ptz.tp-ptz.pan)*k;ptz.tilt+=(ptz.tt-ptz.tilt)*k;ptz.fov+=(ptz.tf-ptz.fov)*k;ptz.phase='idle';
     film.uniforms.blur.value=0;$('c3').style.filter='';camera.position.set(Math.tan(ptz.pan)*W.R,Math.tan(ptz.tilt)*W.R,0);camera.rotation.set(0,0,0);camera.fov=ptz.fov;camera.updateProjectionMatrix();
     if(wallMat){camera.getWorldDirection(dir);wallMat.uniforms.uDir.value.copy(dir);wallMat.uniforms.uCam.value.copy(camera.position);wallMat.uniforms.uFov.value=ptz.fov*Math.PI/180}return}
-  // 실제 PTZ처럼: 먼저 돌리고 멈춘 다음 줌
-  const dp=ptz.tp-ptz.pan,dtl=ptz.tt-ptz.tilt;const mx=1.1*sp*dt,acc=2.4*sp*dt;
-  const go=(d,v)=>{const want=Math.sign(d)*Math.min(Math.abs(d)*3.2,1.1*sp);return v+Math.max(-acc,Math.min(acc,want-v))};
-  ptz.vp=go(dp,ptz.vp);ptz.vt=go(dtl,ptz.vt);ptz.pan+=Math.abs(ptz.vp*dt)>Math.abs(dp)?dp:ptz.vp*dt;ptz.tilt+=Math.abs(ptz.vt*dt)>Math.abs(dtl)?dtl:ptz.vt*dt;
-  const panning=Math.abs(dp)>.004||Math.abs(dtl)>.004;
-  if(!panning||Math.abs(ptz.tf-ptz.fov)<6){const df=ptz.tf-ptz.fov;if(Math.abs(df)>.05){ptz.fov+=df*Math.min(1,dt*1.3*sp);if(ptz.phase!=='zoom'){ptz.phase='zoom'}}else if(ptz.phase==='zoom'){ptz.phase='af';ptz.afT=performance.now()}}
-  // 초점 맞추기: 흐렸다가 두어 번 헤매고 잡힌다
-  let blur=0;if(ptz.phase==='zoom')blur=.5;if(ptz.phase==='af'){const e=(performance.now()-ptz.afT)/1000;blur=Math.abs(Math.sin(e*9))*Math.exp(-e*3.5)*1.1+Math.max(0,.4-e*1.5);if(e>1.3){ptz.phase='idle';blur=0}}
-  if(panning)blur=Math.max(blur,Math.min(2,Math.abs(ptz.vp)*1.6));
-  film.uniforms.blur.value=blur;$('c3').style.filter=blur>.15?`blur(${(blur*.9).toFixed(2)}px)`:'';
+  // 자동 이동: 위치와 배율을 함께, 멀면 잠깐 빠졌다가 들어간다 (화면은 늘 벽 안)
+  const A=ptz.anim;let blur=0;
+  if(A){const p=Math.min(1,(performance.now()-A.t0)/A.dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    const X=A.x0+(A.x1-A.x0)*e,Y=A.y0+(A.y1-A.y0)*e;let f=A.f0*Math.pow(A.f1/A.f0,e)*(1+(A.k-1)*Math.sin(Math.PI*p));f=Math.min(fitFov(),f);
+    const vh=Math.tan(f*Math.PI/360)*W.R,vw=vh*camera.aspect,mx=Math.max(0,W.ww/2-vw),my=Math.max(0,W.wh/2-vh);
+    ptz.pan=Math.atan2(Math.max(-mx,Math.min(mx,X)),W.R);ptz.tilt=Math.atan2(Math.max(-my,Math.min(my,Y)),W.R);ptz.fov=f;ptz.phase='zoom';
+    blur=Math.sin(Math.PI*p)*.6;if(p>=1){ptz.anim=null;ptz.phase='af';ptz.afT=performance.now()}}
+  if(ptz.phase==='af'){const e=(performance.now()-ptz.afT)/1000;blur=Math.abs(Math.sin(e*9))*Math.exp(-e*3.5)*.9;if(e>1){ptz.phase='idle';blur=0}}
+  film.uniforms.blur.value=blur;$('c3').style.filter=blur>.15?`blur(${(blur*.8).toFixed(2)}px)`:'';
   camera.position.set(Math.tan(ptz.pan)*W.R,Math.tan(ptz.tilt)*W.R,0);camera.rotation.set(0,0,0);camera.fov=ptz.fov;camera.updateProjectionMatrix();
   if(wallMat){camera.getWorldDirection(dir);wallMat.uniforms.uDir.value.copy(dir);wallMat.uniforms.uCam.value.copy(camera.position);wallMat.uniforms.uFov.value=ptz.fov*Math.PI/180}}
 
 /* ══ 입력: 끌면 PTZ 조이스틱, 휠은 줌 ══ */
 let drag=null,dragMoved=false;const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
 // ── 사용자 조작: 커서 아래 지점을 붙잡은 채로 밀고 당긴다 (지도처럼) ──
-const ZMIN=6,ZMAX=72,ptrs=new Map();let pinch=null;
+const ZMIN=1.4,ZMAX=72,ptrs=new Map();let pinch=null;
 const camXY=()=>[Math.tan(ptz.tp)*W.R,Math.tan(ptz.tt)*W.R];
 function setXY(x,y){ptz.tp=Math.atan2(x,W.R);ptz.tt=Math.atan2(y,W.R)}
-function userMode(){if(!ptz.user){ptz.user=true;ptz.tp=ptz.pan;ptz.tt=ptz.tilt;ptz.tf=ptz.fov}ptz.vx=ptz.vy=0;presetName='MANUAL'}
+function userMode(){ptz.anim=null;if(!ptz.user){ptz.user=true;ptz.tp=ptz.pan;ptz.tt=ptz.tilt;ptz.tf=ptz.fov}ptz.vx=ptz.vy=0;presetName='MANUAL'}
 function zoomAt(cx,cy,f){userMode();const nx=cx/innerWidth*2-1,ny=-(cy/innerHeight)*2+1,[X,Y]=camXY();const hv=Math.tan(ptz.tf*Math.PI/360)*W.R,hw=hv*camera.aspect;
   const wx=X+nx*hw,wy=Y+ny*hv;ptz.tf=Math.max(ZMIN,Math.min(fitFov(),ptz.tf*f));const hv2=Math.tan(ptz.tf*Math.PI/360)*W.R,hw2=hv2*camera.aspect;setXY(wx-nx*hw2,wy-ny*hv2)}
 const onStage=e=>e.target===canvas||(e.target.closest&&e.target.closest('#c3'));
@@ -1149,7 +1154,7 @@ function fieldPick(code){fieldSel=code;const L=D.leaves.filter(p=>p.codes.includ
 const I={pool:[],i:0,rel:'SEQ'};let scT=0;
 function inspect(p,pool){if(!p)return;I.pool=pool||(p.batch?p.batch.leaves:[p]);I.i=Math.max(0,I.pool.indexOf(p));clicks[p.id]=(clicks[p.id]||0)+1;saveClicks();showIns()}
 function showIns(){const p=I.pool[I.i];focusI=p.gi;lastAssign=0;$('ins').classList.add('on');$('fld').classList.remove('on');
-  const off=innerWidth>820?(190/innerWidth)*2*Math.atan(Math.tan(24*Math.PI/360)*camera.aspect):0;aim(p.th+off,p.y-(innerWidth>820?0:.6),24,'LOCK · '+p.id);
+  const IF=2*Math.atan(1.35/W.R)*180/Math.PI,hw=Math.tan(IF*Math.PI/360)*W.R*camera.aspect,ox=innerWidth>820?hw*(430/innerWidth):0;aim(Math.atan2(Math.tan(p.th)*W.R+ox,W.R),p.y-(innerWidth>820?0:Math.tan(IF*Math.PI/360)*W.R*.35),IF,'LOCK · '+p.id);
   $('insId').textContent=p.id;$('insPos').textContent=`${I.i+1}/${I.pool.length}`;
   const img=$('insImg').querySelector('img');img.classList.remove('dv');img.style.opacity=0;img._f=0;img.onload=()=>{void img.offsetWidth;img.classList.add('dv')};img.onerror=()=>{if(!img._f){img._f=1;img.src=p.filename}};img.src=thumb(p.filename);
   const h=[...p.id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const fo=(.7+(h%30)/100).toFixed(2),ex=['-0.3','0.0','+0.3','+0.7','-0.7'][h%5],ed=40+h%55,no=5+(h>>3)%28;let pc=0;clearInterval(scT);
