@@ -316,6 +316,58 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   #bot{bottom:10px;width:calc(100vw - 20px)}#brow .tg{padding:4px 6px;font-size:9px}#tick{display:none}
   #evl{display:none}
 }
+
+/* ════ SECTOR: 벽 위에 얹힌 반투명 데이터 층 ════ */
+#sec{left:0;top:0;transform:none;width:100%;height:100%;background:rgba(0,4,2,.78);border:0;backdrop-filter:blur(2px)}
+#sec.on{display:block;animation:secin .35s both}@keyframes secin{from{opacity:0}to{opacity:1}}
+#sec .sx{position:absolute;left:290px;right:60px;top:112px;bottom:140px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:24px}
+#sec .sh{display:flex;align-items:center;border-bottom:1px solid var(--g4);padding-bottom:10px}
+#sec .sh .sp{flex:1}#sec .sh button{font-size:10px;letter-spacing:2px;color:var(--g2)}#sec .sh button:hover{color:var(--acc)}
+#sKpi{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+#sKpi div{padding:2px 18px 0;border-left:1px solid var(--g4)}#sKpi div:first-child{border-left:0;padding-left:0}
+#sKpi b{display:block;font:300 34px/1 'Space Mono',monospace;color:#e6ffe9;letter-spacing:-1px}
+#sKpi span{display:block;font-size:9.5px;letter-spacing:2px;color:var(--g3);margin-top:8px}#sKpi span i{font-style:normal;color:var(--g2);margin-left:6px}
+#sKpi .c b{color:var(--acc)}
+.sm{display:flex;flex-direction:column;min-height:0}
+#sChart{flex:1;min-height:0;display:flex;align-items:flex-end;gap:14px;padding-top:14px;position:relative}
+#sChart .mg{flex:1;display:flex;flex-direction:column;height:100%;min-width:76px}
+#sChart .bs{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid var(--g3)}
+#sChart .b{flex:1;max-width:22px;position:relative;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;min-width:3px}
+#sChart .b i{display:block;width:100%}
+#sChart .b .d{background:color-mix(in srgb,var(--g) 9%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g) 40%,transparent)}#sChart .b .h{background:color-mix(in srgb,var(--g) 30%,transparent)}
+#sChart .b .s{background:color-mix(in srgb,var(--g) 60%,transparent)}#sChart .b .c{background:var(--acc)}
+#sChart .b:hover i{filter:brightness(1.6)}
+#sChart .b:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;color:#000;background:var(--g);padding:2px 6px;z-index:2}
+#sChart .ml{display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--g2);padding-top:7px;letter-spacing:1px}
+#sChart .ml b{font-weight:700;color:var(--g)}
+.sb{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+#sVer .vb{display:flex;height:10px;margin:12px 0 12px;background:var(--g5)}#sVer .vb i{display:block;height:100%}
+#sVer .lg{display:grid;grid-template-columns:repeat(2,auto);gap:4px 24px;font-size:10.5px;color:var(--g2);justify-content:start}
+#sVer .lg i{display:inline-block;width:8px;height:8px;margin-right:8px;vertical-align:0}
+#sDirs{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin-top:10px}
+#sDirs .dr{display:flex;align-items:center;gap:8px;font-size:10px;height:17px;cursor:pointer;break-inside:avoid;color:var(--g2)}
+#sDirs .dr:hover{color:var(--amb)}
+#sDirs .dr span:first-child{width:84px}#sDirs .dr .tr{flex:1;height:1px;background:var(--g4);position:relative}#sDirs .dr .tr i{position:absolute;left:0;top:-1px;height:3px;background:var(--g2)}
+#sDirs .dr span:last-child{width:28px;text-align:right;color:var(--g3)}
+@media (max-width:820px){#sec .sx{left:14px;right:14px;top:120px;bottom:120px;overflow:auto;display:block}#sKpi{grid-template-columns:repeat(3,1fr);gap:12px}#sChart{height:220px}.sb{grid-template-columns:1fr}}
+
+/* ════ FIELD: 코드 목록 ════ */
+#fld{width:300px;top:160px;bottom:130px;background:rgba(0,0,0,.84);border:1px solid var(--g4)}
+#fld .hd{display:flex;align-items:center;gap:8px;background:none;border-bottom:1px solid var(--g4);padding:9px 12px}
+#fq{flex:1;background:none;border:0;border-bottom:1px solid var(--g4);color:var(--g);font:11px var(--mono);letter-spacing:1px;padding:3px 2px;outline:0}
+#fq::placeholder{color:var(--g3)}
+#fldL{padding:4px 0}
+#fldL button{padding:5px 12px;gap:10px;color:var(--g2);font-size:10.5px}
+#fldL button span:first-child{width:96px;font-weight:700}
+#fldL button .tr{height:1px;background:var(--g4);position:relative}#fldL button .tr i{position:absolute;left:0;top:-1px;height:3px;background:var(--g3)}
+#fldL button.on{background:color-mix(in srgb,var(--amb) 10%,transparent);color:var(--amb)}#fldL button.on .tr i{background:var(--amb)}
+#fldL button:hover{background:var(--g5);color:var(--g)}
+#fldI{border-top:1px solid var(--g4);padding:12px 14px;max-height:52%;font:12px/1.7 var(--kr)}
+#fldI .fh{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;font-family:var(--mono)}
+#fldI .fh b{font:700 15px var(--mono);color:var(--amb);letter-spacing:1px}#fldI .fh span{font-size:10px;color:var(--g3)}
+#fldI .fv{display:flex;height:4px;margin:6px 0 10px;background:var(--g5)}#fldI .fv i{display:block;height:100%}
+#fldI .ft{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:10px 0}#fldI .ft img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer;opacity:.8}#fldI .ft img:hover{opacity:1}
+#fldI p{white-space:pre-wrap;word-break:keep-all;color:color-mix(in srgb,var(--g) 15%,#bbb)}
 </style>
 </head>
 <body>
@@ -331,7 +383,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <nav id="tabs"><button data-t="wall" class="on">WALL</button><button data-t="sector">SECTOR</button><button data-t="field">FIELD</button><button data-t="patrol">PATROL</button></nav>
   <span class="sp"></span>
   <button class="hb" id="navBtn">ARCHIVE</button>
-  <button class="hb" id="bExp">EXPORT</button><button class="hb" id="bOpt">OPTIONS</button><button class="hb" id="bHome">HOME</button><button class="hb x" id="bExit">EXIT</button>
+  <button class="hb" id="bExp">EXPORT</button><button class="hb" id="bOpt">OPTIONS</button><button class="hb x" id="bExit">EXIT</button>
 </header>
 
 <aside class="hud" id="nav">
@@ -340,7 +392,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div id="pv"></div>
 </aside>
 
-<aside class="hud" id="fld"><div class="hd"><span class="lab">FIELD · <b>DIR 코드</b></span></div><div id="fldL"></div><div id="fldI">코드를 고르면 그 지시가 붙은 사진이 벽에서 켜지고, 실로 이어진다.</div></aside>
+<aside class="hud" id="fld"><div class="hd"><span class="lab">FIELD</span><input id="fq" placeholder="코드 찾기" autocomplete="off"></div><div id="fldL"></div><div id="fldI">코드를 고르면 그 지시가 붙은 사진이 벽에서 켜지고, 실로 이어진다.</div></aside>
 
 <aside class="hud" id="ins">
   <div class="hd"><span class="lab">INSPECT · <b id="insId">—</b></span><span class="sp"></span><span class="lab" id="insPos"></span><button id="iPrev">◂</button><button id="iNext">▸</button><button id="iX">✕</button></div>
@@ -363,10 +415,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </footer>
 <div id="tip"></div>
 
-<div id="sec"><div class="hd"><span class="lab">SECTOR · <b>시간대별 분포와 지시 빈도</b></span><span class="sp"></span><span class="lab" id="secCnt" style="margin-right:14px"></span><button data-x>CLOSE ✕</button></div>
-  <div class="bd"><div id="secTl"></div><div id="secCh"><div class="chart"><span class="lab">MONTHLY TREND · <b>FRAMES · CORE RATE</b></span><div id="cTrend"></div></div>
-    <div class="chart" style="flex:.8"><span class="lab">VERDICT DISTRIBUTION</span><div id="cDonut"></div></div>
-    <div class="chart" style="flex:1.6;overflow:hidden"><span class="lab">TOP DIRS · <b>FREQUENCY</b></span><div id="cDirs"></div></div></div></div></div>
+<div id="sec"><div class="sx">
+  <div class="sh"><span class="lab">SECTOR · <b>시간대별 분포</b></span><span class="sp"></span><button data-x>CLOSE ✕</button></div>
+  <div class="sk" id="sKpi"></div>
+  <div class="sm"><div class="lab">FRAMES BY BATCH · <b>막대를 누르면 벽의 그 촬영일로</b></div><div id="sChart"></div></div>
+  <div class="sb"><div><div class="lab">VERDICT</div><div id="sVer"></div></div><div><div class="lab">TOP DIRS</div><div id="sDirs"></div></div></div>
+</div></div>
 <div class="pan" id="pExp"><button class="x" data-x>CLOSE ✕</button><div id="expB"></div></div>
 <div class="pan" id="pOpt"><button class="x" data-x>CLOSE ✕</button><div id="optB"></div></div>
 <div class="pan" id="pRep"><button class="x" data-x>CLOSE ✕</button><div class="lab" id="repH" style="margin-bottom:14px"></div><div id="repB"></div></div>
@@ -1143,12 +1197,18 @@ function timeline(){const tot=W.months.reduce((a,m)=>a+(m[2]-m[1]+1),0);$('tl').
 let fieldSel=null;
 function fieldList(){const ent=Object.entries(D.dir).sort((a,b)=>b[1]-a[1]),mx=ent[0]?ent[0][1]:1;
   $('fldL').innerHTML=ent.map(([k,c])=>`<button data-d="${esc(k)}"><span>${esc(k)}</span><span class="tr"><i style="width:${c/mx*100}%"></i></span><span>${c}</span></button>`).join('');
-  $('fldL').querySelectorAll('button').forEach(b=>b.onclick=()=>fieldPick(b.dataset.d))}
-function fieldPick(code){fieldSel=code;const L=D.leaves.filter(p=>p.codes.includes(code));lit=new Set(L.map(p=>p.gi));colorize();
-  document.querySelectorAll('#fldL button').forEach(b=>b.classList.toggle('on',b.dataset.d===code));
-  const v=vcount(L);$('fldI').innerHTML=`<b style="color:var(--amb);font:700 11px var(--mono)">${esc(code)}</b> · ${L.length} F · C${v.core} S${v.support}\n\n${esc(INSTR(code)||'지시문 없음')}`;
-  const seq=L.map(p=>p.gi);stringify(seq.slice(0,-1).map((g,k)=>[g,seq[k+1]]));frameSet(seq,'FIELD · '+code,1.08);log('FIELD · '+code+' · '+L.length+' FRAMES');
-  if(!$('fld').classList.contains('on'))document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='field')),$('fld').classList.add('on')}
+  $('fldL').querySelectorAll('button').forEach(b=>b.onclick=()=>fieldPick(b.dataset.d));
+  $('fq').oninput=()=>{const q=$('fq').value.trim().toUpperCase();$('fldL').querySelectorAll('button').forEach(b=>b.hidden=!!q&&!b.dataset.d.includes(q))}}
+function fieldPick(code){fieldSel=code;const L=D.leaves.filter(p=>p.codes.includes(code));lit=new Set(L.map(p=>p.gi));colorize();stringify([]);
+  document.querySelectorAll('#fldL button').forEach(b=>b.classList.toggle('on',b.dataset.d===code));const on=$('fldL').querySelector('.on');if(on)on.scrollIntoView({block:'nearest'});
+  const v=vcount(L),n=L.length||1,ord=[...L].sort((a,b)=>({core:0,support:1,hold:2,drop:3}[a.verdict]??3)-({core:0,support:1,hold:2,drop:3}[b.verdict]??3));
+  $('fldI').innerHTML=`<div class="fh"><b>${esc(code)}</b><span>${L.length} FRAMES · C${v.core} S${v.support} H${v.hold} D${v.drop}</span></div>
+    <div class="fv"><i style="width:${v.core/n*100}%;background:var(--acc)"></i><i style="width:${v.support/n*100}%;background:var(--g2)"></i><i style="width:${v.hold/n*100}%;background:var(--g3)"></i></div>
+    <div class="ft">${ord.slice(0,12).map(p=>`<img src="${esc(thumb(p.filename))}" data-full="${esc(p.filename)}" data-gi="${p.gi}" loading="lazy" onerror="if(!this._f){this._f=1;this.src=this.dataset.full}">`).join('')}</div>
+    <p>${esc(INSTR(code)||'지시문 없음')}</p>`;
+  $('fldI').querySelectorAll('[data-gi]').forEach(e=>e.onclick=()=>inspect(D.leaves[+e.dataset.gi],ord));
+  frameSet(L.map(p=>p.gi),'FIELD · '+code,1.08);log('FIELD · '+code+' · '+L.length+' FRAMES');
+  if(!$('fld').classList.contains('on')){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='field'));$('fld').classList.add('on')}}
 
 /* ══ INSPECT ══ */
 const I={pool:[],i:0,rel:'SEQ'};let scT=0;
@@ -1182,25 +1242,23 @@ function proj(){const p=I.pool[I.i];if(!p)return;$('proj').classList.add('on');$
 $('pPrev').onclick=()=>{$('iPrev').click();proj()};$('pNext').onclick=()=>{$('iNext').click();proj()};$('pX').onclick=()=>$('proj').classList.remove('on');
 
 /* ══ SECTOR 시트 ══ */
-function sector(){const mx=Math.max(...D.months.map(m=>m.leaves.length),1);$('secCnt').textContent=`${D.months.length} MONTHS · ${Object.keys(W.batch).length} BATCHES`;
-  $('secTl').innerHTML=D.months.map(m=>{const v=vcount(m.leaves),n=m.leaves.length;return `<div class="mrow"><div class="mh"><b>${esc(m.title)}</b><span class="tr"><i data-w="${n/mx*100}" style="background:var(--g4)"></i><i data-w="${(v.core+v.support)/mx*100}" style="background:var(--g2)"></i><i data-w="${v.core/mx*100}" style="background:var(--acc)"></i></span><span>${n.toLocaleString()} F · C${v.core} S${v.support}</span></div>
-    <div class="bs">${m.batches.map(b=>{const bv=vcount(b.leaves);return `<button data-b="${esc(b.id)}">${esc(b.title)} <b>${bv.core}</b>/${b.leaves.length}</button>`}).join('')}</div></div>`}).join('');
-  $('secTl').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const B=D.batch[b.dataset.b];tab('none');frameSet(B.leaves.map(p=>p.gi),'BATCH · '+B.id)});
-  let pts=[];$('cTrend').innerHTML=D.months.map((m,i)=>{const v=vcount(m.leaves),T=m.leaves.length;pts.push([(i+.5)/D.months.length*100,100-(T?v.core/T:0)*300]);
-    return `<div class="cm"><i style="height:${(T-v.core-v.support)/mx*100}%;background:var(--g4)"></i><i style="height:${v.support/mx*100}%;background:var(--g2)"></i><i style="height:${v.core/mx*100}%;background:var(--acc)"></i><span>${esc(m.title.slice(2))}</span></div>`}).join('')+
-    `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="trl" points="${pts.map(p=>p[0].toFixed(1)+','+Math.max(2,p[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--amb)" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>`;
-  const v=vcount(D.leaves),T=D.leaves.length||1;let a0=-Math.PI/2,d='';const VS=[['CORE','core','var(--acc)'],['SUPPORT','support','var(--g2)'],['HOLD','hold','var(--g3)'],['DROP','drop','var(--g4)']];
-  VS.forEach(([l,k,c])=>{const a1=a0+v[k]/T*Math.PI*2;if(v[k]){const L=a1-a0>Math.PI?1:0;d+=`<path class="dn" d="M${65+55*Math.cos(a0)} ${65+55*Math.sin(a0)} A55 55 0 ${L} 1 ${65+55*Math.cos(a1-.001)} ${65+55*Math.sin(a1-.001)}" fill="none" stroke="${c}" stroke-width="14"/>`}a0=a1});
-  d+=`<text x="65" y="61" text-anchor="middle" fill="var(--g3)" font-size="9" font-family="JetBrains Mono">TOTAL</text><text x="65" y="78" text-anchor="middle" fill="#e6ffe9" font-size="15" font-family="JetBrains Mono">${T.toLocaleString()}</text>`;
-  $('cDonut').innerHTML=`<svg viewBox="0 0 130 130">${d}</svg><div class="lg">${VS.map(([l,k,c])=>`<div><i style="background:${c}"></i>${l} &nbsp;${v[k].toLocaleString()} · ${(v[k]/T*100).toFixed(1)}%</div>`).join('')}</div>`;
+function sector(){const v=vcount(D.leaves),T=D.leaves.length||1;
+  $('sKpi').innerHTML=`<div><b>${T.toLocaleString()}</b><span>FRAMES<i>${D.months.length} MO · ${Object.keys(W.batch).length} BATCH</i></span></div>`+
+    [['core','CORE'],['support','SUPPORT'],['hold','HOLD'],['drop','DROP']].map(([k,l])=>`<div class="${k==='core'?'c':''}"><b>${v[k].toLocaleString()}</b><span>${l}<i>${(v[k]/T*100).toFixed(1)}%</i></span></div>`).join('');
+  const mx=Math.max(...Object.values(D.batch).map(b=>b.leaves.length),1);
+  $('sChart').innerHTML=D.months.map(M=>{const mv=vcount(M.leaves);return `<div class="mg" style="flex:${M.batches.length}"><div class="bs">${M.batches.map(B=>{const bv=vcount(B.leaves),n=B.leaves.length,h=x=>(x/mx*100).toFixed(2)+'%';
+      return `<div class="b" data-b="${esc(B.id)}" data-t="${esc(B.title)} · ${n} F · C${bv.core} S${bv.support}" style="height:100%"><i class="d" style="height:${h(bv.drop)}"></i><i class="h" style="height:${h(bv.hold)}"></i><i class="s" style="height:${h(bv.support)}"></i><i class="c" style="height:${h(bv.core)}"></i></div>`}).join('')}</div>
+      <div class="ml"><b>${esc(M.title)}</b><span>${M.leaves.length} · C${mv.core}</span></div></div>`}).join('');
+  $('sChart').querySelectorAll('.b').forEach(b=>b.onclick=()=>{const B=D.batch[b.dataset.b];tab('none');frameSet(B.leaves.map(p=>p.gi),'BATCH · '+B.id);preview(B)});
+  const VS=[['CORE','core','var(--acc)'],['SUPPORT','support','color-mix(in srgb,var(--g) 60%,transparent)'],['HOLD','hold','color-mix(in srgb,var(--g) 30%,transparent)'],['DROP','drop','color-mix(in srgb,var(--g) 14%,transparent)']];
+  $('sVer').innerHTML=`<div class="vb">${VS.map(([l,k,c])=>`<i data-w="${v[k]/T*100}" style="background:${c}"></i>`).join('')}</div><div class="lg">${VS.map(([l,k,c])=>`<span><i style="background:${c}"></i>${l} ${v[k].toLocaleString()}</span>`).join('')}</div>`;
   const top=Object.entries(D.dir).sort((a,b)=>b[1]-a[1]).slice(0,16),tm=top[0]?top[0][1]:1;
-  $('cDirs').innerHTML=top.map(([k,c])=>`<div class="drow" data-d="${esc(k)}"><span>${esc(k)}</span><span class="tr"><i data-w="${c/tm*100}" style="background:var(--g2)"></i></span><span>${c}</span></div>`).join('');
-  $('cDirs').querySelectorAll('.drow').forEach(r=>r.onclick=()=>{$('sec').classList.remove('on');tab('field');fieldPick(r.dataset.d)})}
+  $('sDirs').innerHTML=top.map(([k,c])=>`<div class="dr" data-d="${esc(k)}"><span>${esc(k)}</span><span class="tr"><i data-w="${c/tm*100}"></i></span><span>${c}</span></div>`).join('');
+  $('sDirs').querySelectorAll('.dr').forEach(r=>r.onclick=()=>{tab('field');fieldPick(r.dataset.d)})}
 function growSector(){const w=$('sec');w.querySelectorAll('[data-w]').forEach(i=>{i.style.transition='none';i.style.width='0'});
-  requestAnimationFrame(()=>requestAnimationFrame(()=>w.querySelectorAll('[data-w]').forEach((i,k)=>{i.style.transition=`width 1s ${k*10}ms cubic-bezier(.2,.8,.2,1)`;i.style.width=i.dataset.w+'%'})));
-  w.querySelectorAll('.cm').forEach((r,k)=>r.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:800,delay:k*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
-  const l=$('trl');if(l){l.setAttribute('pathLength',400);l.style.strokeDasharray=400;l.animate([{strokeDashoffset:400},{strokeDashoffset:0}],{duration:1400,delay:400,fill:'backwards'})}
-  w.querySelectorAll('.dn').forEach((p,k)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:600,delay:200+k*220,fill:'backwards'})})}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>w.querySelectorAll('[data-w]').forEach((i,k)=>{i.style.transition=`width .9s ${k*15}ms cubic-bezier(.2,.8,.2,1)`;i.style.width=i.dataset.w+'%'})));
+  w.querySelectorAll('#sChart .b').forEach((r,k)=>r.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:700,delay:k*18,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+  w.querySelectorAll('#sChart .b').forEach(r=>r.style.transformOrigin='bottom')}
 
 /* ══ 보고서 · 내보내기 · 설정 ══ */
 document.querySelectorAll('.pan [data-x]').forEach(b=>b.onclick=()=>b.parentElement.classList.remove('on'));
@@ -1222,7 +1280,7 @@ function optP(){const row=(l,k,vals)=>`<div class="orow"><span class="lab">${l}<
    <div style="margin-top:18px;font-size:10px;line-height:2;color:var(--g3)">VERSION: ${esc(CFG.ver)}<br>PRINTS: ${N.toLocaleString()} · DIRS: ${Object.keys(D.dir).length}<br>끌기: PAN/TILT · 휠: ZOOM · ←/→ 프레임 · ESC 닫기</div>`;
   $('optB').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o,v=b.dataset.v;OPT[k]=v==='true'?true:v==='false'?false:v;applyOpt();if(k==='density')poolInit();optP()})}
 $('bExp').onclick=()=>{$('pOpt').classList.remove('on');$('pExp').classList.toggle('on')};$('bOpt').onclick=()=>{$('pExp').classList.remove('on');$('pOpt').classList.toggle('on')};
-$('bHome').onclick=()=>location.href=CFG.home;$('bExit').onclick=()=>location.href=CFG.exit;$('navBtn').onclick=()=>$('nav').classList.toggle('off');
+$('bExit').onclick=()=>location.href=CFG.exit;$('navBtn').onclick=()=>$('nav').classList.toggle('off');
 if(innerWidth<=820)$('nav').classList.add('off');
 addEventListener('keydown',e=>{if($('proj').classList.contains('on')){if(e.key==='Escape')$('pX').click();if(e.key==='ArrowLeft')$('pPrev').click();if(e.key==='ArrowRight')$('pNext').click();return}
   if(e.key==='Escape'){document.querySelectorAll('.pan.on').forEach(p=>p.classList.remove('on'));if($('sec').classList.contains('on'))tab('wall');else if($('ins').classList.contains('on'))$('iX').click();return}
