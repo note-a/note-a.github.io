@@ -298,6 +298,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #brow{gap:2px}
 #brow .tg{padding:4px 10px;font-weight:700}
 #tick{text-align:center;color:var(--g3)}
+#zm{display:flex;align-items:center;gap:2px;margin-right:12px}#zm button{width:24px;height:22px;border:1px solid var(--g4);color:var(--g2);font-size:12px}#zm button:hover{background:var(--g);color:#000}#zm #zFit{width:auto;padding:0 7px;font-size:9px;letter-spacing:1.5px}#zm b{font-size:10px;width:42px;text-align:center;font-weight:700;color:var(--g)}
 #mini{position:relative;height:54px;cursor:crosshair}
 #mini canvas{position:absolute;inset:0;width:100%;height:100%}
 #mini .vw{position:absolute;top:0;bottom:12px;border:1px solid var(--amb);background:color-mix(in srgb,var(--amb) 8%,transparent);pointer-events:none}
@@ -356,7 +357,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <footer class="hud" id="bot">
   <div id="brow">
     <button class="tg on" data-f="all">ALL</button><button class="tg" data-f="core">CORE</button><button class="tg" data-f="support">SUPPORT</button><button class="tg" data-f="hold">HOLD</button><button class="tg" data-f="drop">DROP</button>
-    <span id="tick">—</span><span id="auto"><i></i>PATROL</span>
+    <span id="tick">—</span><span id="zm"><button id="zOut">−</button><b id="zV">1.0x</b><button id="zIn">+</button><button id="zFit">FIT</button></span><span id="auto"><i></i>PATROL</span>
   </div>
   <div id="mini"><canvas></canvas><div class="vw"></div></div><div id="tl"></div>
 </footer>
@@ -999,7 +1000,7 @@ function syncPool(){camera.getWorldDirection(dir);own.forEach((it,i)=>{pv.fromAr
 /* ══ PTZ 카메라: 제자리에서 돌고(PAN), 숙이고(TILT), 당긴다(ZOOM) ══ */
 const ptz={pan:0,tilt:0,fov:64,tp:0,tt:0,tf:64,vp:0,vt:0,phase:'idle',af:0,afT:0};let presetName='WIDE';
 const dir=new THREE.Vector3();
-function aim(th,y,fov,name){ptz.tp=th;ptz.tt=Math.atan2(y,W.R);ptz.tf=Math.max(14,Math.min(72,fov));if(name){presetName=name;log('PTZ → '+name)}ptz.phase='pan'}
+function aim(th,y,fov,name){ptz.user=false;ptz.vx=ptz.vy=0;ptz.tp=th;ptz.tt=Math.atan2(y,W.R);ptz.tf=Math.max(14,Math.min(72,fov));if(name){presetName=name;log('PTZ → '+name)}ptz.phase='pan'}
 function frameSet(idx,name,pad_=1.18){if(!idx.length)return;let a0=1e9,a1=-1e9,y0=1e9,y1=-1e9;idx.forEach(i=>{const p=D.leaves[i];a0=Math.min(a0,p.th);a1=Math.max(a1,p.th);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)});
   const vH=(y1-y0+1.4)/W.R,vW=(a1-a0)+1.7/W.R;const f=2*Math.atan(Math.max(vH,vW/camera.aspect)/2)*180/Math.PI*pad_;aim((a0+a1)/2,(y0+y1)/2,f,name)}
 function frameWide(){const v=Math.max((W.wh+8)/2/W.R,(W.ww+6)/2/W.R/camera.aspect);aim(0,0,Math.min(72,2*Math.atan(v)*180/Math.PI*1.04),'WIDE · ALL')}
@@ -1007,6 +1008,10 @@ function stepPTZ(dt){
   // 화면이 벽 밖으로 나가지 않게: 목표 위치를 벽 안쪽으로 묶는다
   {const vh=Math.tan(ptz.tf*Math.PI/360)*W.R,vw=vh*camera.aspect,mx=Math.max(0,W.ww/2+1.5-vw),my=Math.max(0,W.wh/2+2.5-vh);
    const X=Math.max(-mx,Math.min(mx,Math.tan(ptz.tp)*W.R)),Y=Math.max(-my,Math.min(my,Math.tan(ptz.tt)*W.R));ptz.tp=Math.atan2(X,W.R);ptz.tt=Math.atan2(Y,W.R)}const sp={LOW:.55,MID:1,HIGH:1.7}[OPT.speed];
+  if(ptz.user){if(!drag&&(ptz.vx||ptz.vy)){const [X,Y]=camXY();setXY(X+ptz.vx*dt,Y+ptz.vy*dt);const d=Math.exp(-dt*4.5);ptz.vx*=d;ptz.vy*=d;if(Math.hypot(ptz.vx,ptz.vy)<.05)ptz.vx=ptz.vy=0}
+    const k=1-Math.exp(-dt*16);ptz.pan+=(ptz.tp-ptz.pan)*k;ptz.tilt+=(ptz.tt-ptz.tilt)*k;ptz.fov+=(ptz.tf-ptz.fov)*k;ptz.phase='idle';
+    film.uniforms.blur.value=0;$('c3').style.filter='';camera.position.set(Math.tan(ptz.pan)*W.R,Math.tan(ptz.tilt)*W.R,0);camera.rotation.set(0,0,0);camera.fov=ptz.fov;camera.updateProjectionMatrix();
+    if(wallMat){camera.getWorldDirection(dir);wallMat.uniforms.uDir.value.copy(dir);wallMat.uniforms.uCam.value.copy(camera.position);wallMat.uniforms.uFov.value=ptz.fov*Math.PI/180}return}
   // 실제 PTZ처럼: 먼저 돌리고 멈춘 다음 줌
   const dp=ptz.tp-ptz.pan,dtl=ptz.tt-ptz.tilt;const mx=1.1*sp*dt,acc=2.4*sp*dt;
   const go=(d,v)=>{const want=Math.sign(d)*Math.min(Math.abs(d)*3.2,1.1*sp);return v+Math.max(-acc,Math.min(acc,want-v))};
@@ -1022,11 +1027,28 @@ function stepPTZ(dt){
 
 /* ══ 입력: 끌면 PTZ 조이스틱, 휠은 줌 ══ */
 let drag=null,dragMoved=false;const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
-addEventListener('pointerdown',e=>{if(e.target!==canvas&&!e.target.closest('#c3'))return;drag={x:e.clientX,y:e.clientY,p:ptz.tp,t:ptz.tt,m:0};dragMoved=false});
-addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));if(drag.m>5)dragMoved=true;
-    const k=camera.fov*Math.PI/180/innerHeight;ptz.tp=Math.max(W.th0,Math.min(-W.th0,drag.p-dx*k));ptz.tt=Math.max(-Math.atan(W.wh/2/W.R),Math.min(Math.atan(W.wh/2/W.R),drag.t+dy*k));ptz.phase='pan';presetName='MANUAL'}else hover(e)});
-addEventListener('pointerup',e=>{if(drag&&drag.m<5&&e.target===canvas){const i=pick(e);if(i>=0)inspect(D.leaves[i])}drag=null;setTimeout(()=>dragMoved=false,0)});
-addEventListener('wheel',e=>{if(e.target!==canvas&&!e.target.closest('#c3'))return;e.preventDefault();ptz.tf=Math.max(14,Math.min(72,ptz.tf*(e.deltaY>0?1.05:.95)));presetName='MANUAL'},{passive:false});
+// ── 사용자 조작: 커서 아래 지점을 붙잡은 채로 밀고 당긴다 (지도처럼) ──
+const ZMIN=6,ZMAX=72,ptrs=new Map();let pinch=null;
+const camXY=()=>[Math.tan(ptz.tp)*W.R,Math.tan(ptz.tt)*W.R];
+function setXY(x,y){ptz.tp=Math.atan2(x,W.R);ptz.tt=Math.atan2(y,W.R)}
+function userMode(){if(!ptz.user){ptz.user=true;ptz.tp=ptz.pan;ptz.tt=ptz.tilt;ptz.tf=ptz.fov}ptz.vx=ptz.vy=0;presetName='MANUAL'}
+function zoomAt(cx,cy,f){userMode();const nx=cx/innerWidth*2-1,ny=-(cy/innerHeight)*2+1,[X,Y]=camXY();const hv=Math.tan(ptz.tf*Math.PI/360)*W.R,hw=hv*camera.aspect;
+  const wx=X+nx*hw,wy=Y+ny*hv;ptz.tf=Math.max(ZMIN,Math.min(ZMAX,ptz.tf*f));const hv2=Math.tan(ptz.tf*Math.PI/360)*W.R,hw2=hv2*camera.aspect;setXY(wx-nx*hw2,wy-ny*hv2)}
+const onStage=e=>e.target===canvas||(e.target.closest&&e.target.closest('#c3'));
+addEventListener('pointerdown',e=>{if(!onStage(e))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};drag=null;dragMoved=true;return}
+  userMode();drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,lt:performance.now(),m:0};dragMoved=false});
+addEventListener('pointermove',e=>{const pp=ptrs.get(e.pointerId);if(pp){pp.x=e.clientX;pp.y=e.clientY}
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(d>0){zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.d/d);pinch.d=d}return}
+  if(drag){const dx=e.clientX-drag.lx,dy=e.clientY-drag.ly,now=performance.now();drag.m+=Math.abs(dx)+Math.abs(dy);if(drag.m>5)dragMoved=true;
+    const u=2*Math.tan(ptz.tf*Math.PI/360)*W.R/innerHeight,[X,Y]=camXY();setXY(X-dx*u,Y+dy*u);
+    const dt=Math.max(1,now-drag.lt);ptz.vx=-dx*u/dt*1000;ptz.vy=dy*u/dt*1000;drag.lx=e.clientX;drag.ly=e.clientY;drag.lt=now}else hover(e)});
+addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
+  if(drag){if(drag.m<5&&e.target===canvas){const i=pick(e);if(i>=0)inspect(D.leaves[i])}if(performance.now()-drag.lt>80){ptz.vx=ptz.vy=0}}drag=null;setTimeout(()=>dragMoved=false,0)});
+addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch=null;drag=null});
+addEventListener('wheel',e=>{if(!onStage(e))return;e.preventDefault();const d=e.deltaMode===1?e.deltaY*16:e.deltaY;zoomAt(e.clientX,e.clientY,Math.exp(d*(e.ctrlKey?.01:.0016)))},{passive:false});
+addEventListener('dblclick',e=>{if(!onStage(e))return;zoomAt(e.clientX,e.clientY,e.shiftKey?2:.5)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='+'||e.key==='=')zoomAt(innerWidth/2,innerHeight/2,.8);if(e.key==='-'||e.key==='_')zoomAt(innerWidth/2,innerHeight/2,1.25);if(e.key==='0')frameWide()});
 function pick(e){mv.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(mv,camera);const h=ray.intersectObject(mesh);for(const x of h)if(shown(x.instanceId))return x.instanceId;return -1}
 let hvT=0;function hover(e){const n=performance.now();if(n-hvT<120||e.target!==canvas||!mesh)return;hvT=n;lockI=pick(e)}
 
@@ -1099,7 +1121,7 @@ function minimap(){const box=$('mini'),cv=box.querySelector('canvas'),w=box.clie
   W.months.forEach(([M,a])=>{x.fillStyle=g;x.globalAlpha=.5;const xa=(W.xOf(a)-W.cw/2+W.ww/2)/W.ww*w;x.fillRect(xa-.5,0,1,H);const l=document.createElement('span');l.className='ml';l.style.left=(xa+14)+'px';l.textContent=M.title.slice(2);box.appendChild(l)});x.globalAlpha=1}
 function miniView(){const box=$('mini'),w=box.clientWidth,vw=box.querySelector('.vw');const hf=2*Math.atan(Math.tan(ptz.fov*Math.PI/360)*camera.aspect);
   const cx=Math.tan(ptz.pan)*W.R,hw=Math.tan(hf/2)*W.R,xx=v=>(v+W.ww/2)/W.ww*w,l=xx(cx-hw),r=xx(cx+hw);vw.style.left=Math.max(0,l)+'px';vw.style.width=Math.max(3,Math.min(w,r)-Math.max(0,l))+'px'}
-(()=>{const box=$('mini');let dn=false;const mv=e=>{const r=box.getBoundingClientRect(),k=(e.clientX-r.left)/r.width,ky=(e.clientY-r.top)/(r.height-12);aim(Math.atan2((k-.5)*W.ww,W.R),((.5-ky)*W.rows*W.rh),ptz.tf,'MAP')};
+(()=>{const box=$('mini');let dn=false;const mv=e=>{const r=box.getBoundingClientRect(),k=(e.clientX-r.left)/r.width,ky=(e.clientY-r.top)/(r.height-12);userMode();setXY((k-.5)*W.ww,(.5-ky)*W.rows*W.rh)};
   box.addEventListener('pointerdown',e=>{dn=true;mv(e)});addEventListener('pointermove',e=>{if(dn)mv(e)});addEventListener('pointerup',()=>dn=false)})();
 addEventListener('resize',()=>{if(N)minimap()});
 function timeline(){const tot=W.months.reduce((a,m)=>a+(m[2]-m[1]+1),0);$('tl').innerHTML=W.months.map(([M,a,b],k)=>`<div class="sg" style="flex:${b-a+1}" data-k="${k}">${esc(M.title)}</div>`).join('')+'<div class="ph" id="tlPh"></div>';
@@ -1207,6 +1229,7 @@ async function startTour(){if(tour||!N)return;const id=tour=Date.now();mark();lo
     for(let k=1;k<Math.min(4,pool.length)&&ok();k++){await sleep(5200);if(ok()){I.i=k;showIns()}}await sleep(5200);if(!ok())break;
     $('ins').classList.remove('on');focusI=-1;const p=I.pool[I.i];const code=p.codes[0]||Object.keys(D.dir)[0];if(code){fieldPick(code);await sleep(9000)}}}
 ['pointerdown','keydown','wheel'].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&(e.target.closest('#auto')||e.target.closest('[data-t=patrol]')))return;stopTour()},{passive:true}));
+$('zIn').onclick=()=>zoomAt(innerWidth/2,innerHeight/2,.7);$('zOut').onclick=()=>zoomAt(innerWidth/2,innerHeight/2,1.4);$('zFit').onclick=()=>frameWide();
 $('auto').onclick=()=>{tour?stopTour(true):startTour()};
 
 /* ══ 루프 ══ */
@@ -1215,7 +1238,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
   if(N){stepPTZ(dt);assign(now);syncPool();
     if(strings&&strings.geometry.attributes.position){const n=strings.geometry.attributes.position.count,p=Math.min(1,(now-strings.userData.t0)/1600);strings.geometry.setDrawRange(0,Math.floor(n*p/2)*2)}
     lblG.children.forEach(o=>{o.element.style.opacity=ptz.fov<12?'0':'.85'});
-    if(fr++%2===0)detect();osd();miniView()}
+    if(fr++%2===0)detect();osd();miniView();$('zV').textContent=(64/ptz.fov).toFixed(1)+'x'}
   film.uniforms.time.value=now/1000;composer.render();r3.render(scene3,camera);r2.render(scene,camera)}
 requestAnimationFrame(loop);
 
