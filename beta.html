@@ -213,6 +213,10 @@ svg text{font-family:"Malgun Gothic","맑은 고딕",sans-serif}
 .edge{display:none!important}
 .cmp .stage{max-width:94vw}
 }
+@view-transition{navigation:auto}
+.shot i.img{background-size:cover;background-position:center}
+.shot i.img::before,.shot i.img::after{display:none}
+#arr{position:fixed;left:0;top:0;width:100vw;height:100vh;object-fit:cover;z-index:9999;transform-origin:0 100%;transform:translate(4vw,-4vh) scale(.22);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.55),0 0 0 6px #fff;transition:all .9s cubic-bezier(.5,0,.2,1);pointer-events:none}
 </style></head><body>
 <div class="bar">
   <div class="l"><button class="ib" id="tg" aria-label="사이드바">☰</button><span class="t">스크린샷 1-3458번지 유적.pdf</span></div>
@@ -715,6 +719,13 @@ const siteName=()=>{const tw=document.createTreeWalker(document.body,NodeFilter.
 if(NSH!==3458)siteName();
 $('cam').onclick=()=>{NSH++;try{localStorage.setItem('sh-n',NSH)}catch(e){}const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
   const now=new Date(),pad2=n=>String(n).padStart(2,'0');const pg=pair(sp)[0]+1;const d=document.createElement('div');d.className='shot';d.innerHTML=`<i data-p="${pg}쪽"></i>IMG_${NSH}.PNG<br>${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;d.onclick=()=>go(pg-1);$('shots').append(d);while($('shots').children.length>5)$('shots').firstChild.remove();siteName()};
+/* arrival from the backrooms: the capture becomes a find */
+(()=>{let url=null;try{url=sessionStorage.getItem('csc-shot');sessionStorage.removeItem('csc-shot')}catch(e){}if(!url)return;
+ const im=document.createElement('img');im.id='arr';im.src=url;document.body.appendChild(im);
+ setTimeout(()=>{const sh=$('shots');const r=sh.getBoundingClientRect();const tw=innerWidth<=760?92:120;const x=r.right-tw,y=r.bottom-80;
+  im.style.transformOrigin='0 0';im.style.transform=`translate(${x}px,${y}px) scale(${tw/innerWidth})`;im.style.borderRadius='6px';im.style.opacity='.2'},450);
+ setTimeout(()=>{im.remove();NSH++;try{localStorage.setItem('sh-n',NSH)}catch(e){}const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  const now=new Date(),p2=n=>String(n).padStart(2,'0');const d=document.createElement('div');d.className='shot';d.innerHTML=`<i class="img" style="background-image:url(${url})"></i>IMG_${NSH}.PNG<br>${p2(now.getHours())}:${p2(now.getMinutes())}:${p2(now.getSeconds())}`;$('shots').append(d);while($('shots').children.length>5)$('shots').firstChild.remove();siteName()},1400)})();
 // 4. 고증 판정 바꾸기
 const RES=['일치','부분 일치','불일치','고증 불가'];
 const recount=()=>{const c=[0,0,0,0];document.querySelectorAll('td.res').forEach(t=>c[RES.indexOf(t.textContent)]++);c[3]+=3;['k1','k2','k3','k4'].forEach((id,i)=>$(id).textContent=c[i])};
@@ -746,5 +757,6 @@ setInterval(()=>{const s2=Math.floor((Date.now()-OPEN)/1000);$('vd').textContent
 ws.forEach(w=>w.addEventListener('click',e=>{if(!spread||e.target.closest('button,[data-tip],[data-go],tr,.pl,input,a'))return;if(w.classList.contains('L'))prev();else if(pair(sp).length===1&&sp===0)next();else if(!w.classList.contains('L'))next()}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!cmp.hidden)cmp.hidden=true});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();$('find').hidden=false;$('fq').focus();return}if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown'){spread?next():go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){spread?prev():go(cur-1)}});
-}</script>
+}
+</script>
 </body></html>
