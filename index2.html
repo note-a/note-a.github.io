@@ -140,6 +140,8 @@ body.tvoff .osd,body.tvoff #cap,body.tvoff #bb{visibility:hidden}
 @keyframes tv{0%{transform:scale(1,1);filter:brightness(1)}55%{transform:scale(1,.004);filter:brightness(4)}100%{transform:scale(0,.004);filter:brightness(6)}}
 body.tvoff{background:#000}
 body.tr #door,body.tr #bb,body.tr #cap,body.tr #nxt{visibility:hidden}
+#door.shake{animation:sk .45s}
+@keyframes sk{20%,60%{transform:translate(calc(-50% - 6px),-50%)}40%,80%{transform:translate(calc(-50% + 6px),-50%)}}
 </style></head>
 <body>
 <canvas id="cv"></canvas>
@@ -434,6 +436,7 @@ function tapeCam(){if(rew&&RB[rewIdx]){const[x,z,yw,pt]=RB[rewIdx];cam.position.
 function tapeBusy(){return rew||paused>0||intro>0}
 /* opening / ending */
 function opening(done){intro=3;showOvr('blue','PLAY ▶<br><br>TAPE 01',1.3);setTimeout(()=>showOvr('bars','',1),1300);setTimeout(()=>{$('ovr').className='';intro=0;done&&done()},2300)}
+function rewindOpening(){intro=3;showOvr('blue','◀◀ REW',1.6);setTimeout(()=>{showOvr('blue','PLAY ▶<br><br>TAPE 01',1)},1600);setTimeout(()=>showOvr('bars','',.8),2500);setTimeout(()=>{$('ovr').className='';intro=0},3300)}
 function ending(){showOvr('blue','END OF TAPE',4.5)}
 /* extra sounds */
 let OSC=[];
@@ -493,11 +496,15 @@ document.querySelectorAll('#nav a').forEach(a=>a.onclick=e=>{e.preventDefault();
 let closedPaper=null;
 /* ---- transitions to 01 / 02 ---- */
 let TR=null;
+let BACK=false;try{BACK=sessionStorage.getItem('csc-back')==='1';sessionStorage.removeItem('csc-back');if(BACK)localStorage.setItem('csc-01','1')}catch(e){}
+const unlocked=()=>{try{return localStorage.getItem('csc-01')==='1'}catch(e){return true}};
+function rattle(){if(!AC||!son)return;const t=AC.currentTime;for(let k=0;k<3;k++){const b=AC.createBuffer(1,AC.sampleRate*.06,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4);const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1400;const g=AC.createGain();g.gain.value=.5;s.connect(f).connect(g).connect(AC.destination);s.start(t+k*.11)}}
+function lockedMsg(){rattle();const db=$('door');db.classList.add('shake');setTimeout(()=>db.classList.remove('shake'),450)}
 function restoreRet(){let r=null;try{r=JSON.parse(sessionStorage.getItem('csc-ret')||'null')}catch(e){}if(!r)return;P.x=r.x;P.z=r.z;P.yaw=r.yaw+Math.PI;(r.vis||[]).forEach(v=>VIS.add(v));(r.read||[]).forEach(v=>read.add(v))}
 function saveRet(){try{sessionStorage.setItem('csc-ret',JSON.stringify({x:P.x,z:P.z,yaw:P.yaw,vis:[...VIS],read:[...read]}))}catch(e){}}
 function creak(){if(!AC||!son)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(120,t+.5);o.frequency.linearRampToValueAtTime(55,t+1.1);f.type='bandpass';f.frequency.value=900;f.Q.value=6;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.1);g.gain.linearRampToValueAtTime(0,t+1.1);o.connect(f).connect(g).connect(AC.destination);o.start(t);o.stop(t+1.2)}
 function shutter(){if(!AC)return;const t=AC.currentTime;for(const dl of[0,.07]){const b=AC.createBuffer(1,AC.sampleRate*.05,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);const s=AC.createBufferSource();s.buffer=b;const g=AC.createGain();g.gain.value=.5;s.connect(g).connect(AC.destination);s.start(t+dl)}}
-function go(h,fromDoor){if(TR)return;document.body.classList.add('tr');setAP(false);stopCap();auto=null;saveRet();
+function go(h,fromDoor){if(TR)return;if(h==='beta.html'&&fromDoor&&!unlocked()){lockedMsg();return}if(h==='test.html'){try{localStorage.setItem('csc-01','1')}catch(e){}}document.body.classList.add('tr');setAP(false);stopCap();auto=null;saveRet();
  const i=h==='beta.html'?1:0;TR={i,h,t:0,door:fromDoor&&DOORPOS[i]?DOORPOS[i]:null,y0:P.yaw,x0:P.x,z0:P.z};if(TR.door){creak();TR.door.light.visible=true}else TR.t=2.2}
 function trTick(dt){if(!TR)return false;TR.t+=dt;const s=TR.door,t=TR.t;
  if(s&&t<2.2){const want=Math.atan2(s.nrm[0],s.nrm[1]);const k=Math.min(1,t/.8);P.yaw=TR.y0+Math.atan2(Math.sin(want-TR.y0),Math.cos(want-TR.y0))*(k*k*(3-2*k));P.pitch*=.9;
@@ -555,7 +562,7 @@ function frame(now){let dt=Math.min(.05,(now-last)/1000);if(typeof stretch==='nu
  const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);near={};let bp=null,bd=1e9;
  if(closedPaper&&Math.hypot(closedPaper.pos[0]-P.x,closedPaper.pos[1]-P.z)>2.6)closedPaper=null;
  for(const s of SEQ){const dx=s.pos[0]-P.x,dz=s.pos[1]-P.z,d=Math.hypot(dx,dz);if(d>(s.door!=null?2:1.9))continue;const dot=(dx*fx+dz*fz)/d;if(dot<.55)continue;if(s.nrm[0]*dx+s.nrm[1]*dz>0)continue;if(s.door!=null){if(d>2)continue;near.door=s.door;VIS.add(SEQ.indexOf(s))}else if(d<bd&&s!==closedPaper){bd=d;bp=s}}
- const db=$('door');if(near.door!=null){db.textContent='▶ OPEN '+DOORS[near.door].name+' 열기'+(TOUCH?'':'  [E]');db.classList.add('on')}else db.classList.remove('on');
+ const db=$('door');if(near.door!=null){db.textContent=(near.door===1&&!unlocked())?'LOCKED · nothing has been counted yet · 아직 세지 않은 것이 없다':'▶ OPEN '+DOORS[near.door].name+' 열기'+(TOUCH?'':'  [E]');db.classList.add('on')}else db.classList.remove('on');
  if(AP&&bp&&apTarget&&bp!==apTarget)bp=null;
  if(bp!==shownPaper){shownPaper=bp;if(bp){read.add(bp.n);VIS.add(SEQ.indexOf(bp));if(bp!==capPaper)playCap(bp)}}
  capTick(dt);
@@ -567,6 +574,6 @@ function frame(now){let dt=Math.min(.05,(now-last)/1000);if(typeof stretch==='nu
  if(TR&&TR.wantShot){TR.wantShot=0;afterShot()}
  requestAnimationFrame(frame)}
 Promise.all([document.fonts.load('16px D2Coding'),document.fonts.load('bold 16px D2Coding')]).catch(()=>{}).then(()=>{build();requestAnimationFrame(frame)});
-$('intro').onclick=()=>{if(started)return;started=true;$('intro').classList.add('go');setTimeout(()=>$('intro').remove(),900);try{sound(true);extraSound()}catch(e){}restoreRet();opening()};
+$('intro').onclick=()=>{if(started)return;started=true;$('intro').classList.add('go');setTimeout(()=>$('intro').remove(),900);try{sound(true);extraSound()}catch(e){}if(BACK){try{sessionStorage.removeItem('csc-ret')}catch(e){}rewindOpening()}else{restoreRet();opening()}};
 </script>
 </body></html>
