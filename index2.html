@@ -246,12 +246,9 @@ function tornPath(g,w,h){g.beginPath();g.moveTo(0,0);g.lineTo(w,0);g.lineTo(w,h-
 function cPaper(p){const M=24,w=600,h=820;return cnv(w+2*M,h+2*M,(g,W2,H2)=>{
  g.save();g.translate(M,M);g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=12;g.shadowOffsetY=5;g.fillStyle='#f4f2ea';g.fillRect(0,0,w,h);g.restore();
  g.save();g.translate(M,M);
- g.fillStyle='#2a2822';g.font='13px D2Coding';g.textBaseline='alphabetic';g.fillText('CAPITALISM, SHOOT, CONTINUUM',48,54);
- const sec=p.sec?({'웹사이트':'#WEBSITE 웹사이트','발굴조사보고서':'#EXCAVATION REPORT 발굴조사보고서'})[p.sec]:'WORK NOTE 작업노트';g.textAlign='right';g.fillText(sec,w-48,54);g.textAlign='left';
- g.font='bold 22px D2Coding';g.fillText('NOTE '+String(p.n).padStart(2,'0'),48,100);
- g.fillRect(48,116,w-96,1);
+ g.fillStyle='#2a2822';g.textBaseline='alphabetic';
  g.font='16px D2Coding';const mw=w-96;const out=[];let line='';for(const ch of p.text){const t=line+ch;if(g.measureText(t).width>mw){out.push(line);line=ch.trim()}else line=t}out.push(line);
- let lh=28,y=156;if(out.length>22){g.font='14px D2Coding';lh=23;out.length=0;line='';for(const ch of p.text){const t=line+ch;if(g.measureText(t).width>mw){out.push(line);line=ch.trim()}else line=t}out.push(line)}
+ let lh=28,y=76;if(out.length>22){g.font='14px D2Coding';lh=23;out.length=0;line='';for(const ch of p.text){const t=line+ch;if(g.measureText(t).width>mw){out.push(line);line=ch.trim()}else line=t}out.push(line)}
  for(const l of out){if(y>h-70)break;g.fillText(l,48,y);y+=lh}
  g.fillRect(48,h-56,w-96,1);g.font='13px D2Coding';g.textAlign='right';g.fillText(String(p.n).padStart(2,'0')+' / '+PAPERS.length,w-48,h-32);g.textAlign='left';
  g.restore()})}
