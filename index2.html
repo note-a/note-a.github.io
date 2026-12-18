@@ -147,7 +147,7 @@ body.tr #door,body.tr #bb,body.tr #cap,body.tr #nxt{visibility:hidden}
 <canvas id="cv"></canvas>
 <div id="cross"></div>
 <div class="osd" id="rec"><b>●</b> REC</div>
-<nav class="osd" id="nav"><a href="test.html">01 WEBSITE</a><a href="beta.html">02 EXCAVATION REPORT</a><button id="nb">03 WORK NOTE</button><button id="sbt">04 SUBTITLES OFF</button><button id="snd">05 SOUND ON</button></nav>
+<nav class="osd" id="nav"><a href="test.html">01 Bills and Dividends</a><a href="beta.html">02 Report</a><a href="clue.html">03 Clue</a><button id="nb">04 WORK NOTE</button><button id="sbt">05 SUBTITLES OFF</button><button id="snd">06 SOUND ON</button></nav>
 <div class="osd" id="ctr"><span id="bat">▮▮▮▮ 100%</span>  SP <span id="tc">0:00:00</span><br><span id="fd"></span></div>
 <div class="osd" id="ts"></div>
 <div class="osd" id="hint"></div>
@@ -186,7 +186,7 @@ $('nx').onclick=()=>$('note').classList.remove('on');
 /* ---------- sequence: papers + doors ---------- */
 const SEQ=[];{let sec='';for(const l of NOTE.slice(2)){if(l[0]==='#'){if(l==='#발굴조사보고서')SEQ.push({door:0});sec=l.slice(1);continue}SEQ.push({text:l,sec})}SEQ.push({door:1})}
 const PAPERS=SEQ.filter(s=>s.text);PAPERS.forEach((p,i)=>p.n=i+1);
-const DOORS=[{href:'test.html',name:'01 WEBSITE 웹사이트'},{href:'beta.html',name:'02 EXCAVATION REPORT 발굴조사보고서'}];
+const DOORS=[{href:'test.html',name:'01 Bills and Dividends 어음과 배당'},{href:'beta.html',name:'02 Report 발굴조사보고서'}];
 
 /* ---------- rng / map ---------- */
 let seed=3458;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -481,7 +481,7 @@ function goNext(){const s=nextItem();apTarget=s;const d=s.door!=null?1.2:1.05;wa
 $('nxb').onclick=e=>{e.stopPropagation();if(started){setAP(false);goNext()}};
 let AP=false,apWait=0;function setAP(v){AP=v;if(v){apTarget=null;if(capPaper)stopCap()}$('apb').classList.toggle('on',v);$('apb').textContent=v?'■ STOP 정지':'▶ AUTOPLAY 자동재생';if(v){apWait=.2}else{}}
 $('apb').onclick=e=>{e.stopPropagation();if(started)setAP(!AP)};
-let SUB=true;$('sbt').onclick=()=>{SUB=!SUB;$('sbt').textContent=SUB?'04 SUBTITLES OFF':'04 SUBTITLES ON';if(!SUB)stopCap();else if(shownPaper)playCap(shownPaper)};
+let SUB=true;$('sbt').onclick=()=>{SUB=!SUB;$('sbt').textContent=SUB?'05 SUBTITLES OFF':'05 SUBTITLES ON';if(!SUB)stopCap();else if(shownPaper)playCap(shownPaper)};
 let capQ=[],capT=0,capPaper=null;
 let capNext=null;function playCap(p,force){if(!SUB)return;if(capPaper&&capT>0&&!force){capNext=p;return}capNext=null;capPaper=p;capQ=(p.lines||HINT[p.n-1]||[]).slice();capT=0;}
 const DL={d0:{lines:[["Place your bet.","돈을 거십시오."],["The machine only pays for the names it knows.","기계는 자기가 아는 이름에만 값을 매긴다."],["Lose, and you will be asked to bet double.","잃으면, 두 배를 다시 걸라는 버튼이 뜬다."]]},
@@ -514,7 +514,7 @@ const up=e=>{const p=ptr.get(e.pointerId);if(joy&&e.pointerId===joy.id){joy=null
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 $('door').onclick=()=>{if(near.door!=null)go(DOORS[near.door].href,1)};
 document.querySelectorAll('#nav a').forEach(a=>a.onclick=e=>{e.preventDefault();if(!started||TR)return;menuGo(a.getAttribute('href'))});
-function menuGo(h){const i=h==='beta.html'?1:0,s=DOORPOS[i];if(!s){go(h);return}setAP(false);stopCap();auto=null;closeView&&pvOpen&&closeView();
+function menuGo(h){if(h==='clue.html'){go(h);return}const i=h==='beta.html'?1:0,s=DOORPOS[i];if(!s){go(h);return}setAP(false);stopCap();auto=null;closeView&&pvOpen&&closeView();
  showOvr('bars','',.12);track=.6;freeze=.1;
  setTimeout(()=>{P.x=s.pos[0]+s.nrm[0]*1.5;P.z=s.pos[1]+s.nrm[1]*1.5;P.yaw=Math.atan2(s.nrm[0],s.nrm[1]);P.pitch=0;P.vx=P.vz=0;showOvr('blue','',.06)},120);
  setTimeout(()=>{if(i===1&&!unlocked()){lockedMsg()}else go(h,1)},900)}
@@ -555,7 +555,7 @@ function sound(v){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)
  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;buzz=AC.createGain();buzz.gain.value=1;lp.connect(buzz).connect(mg);
  [[60,.05,'sawtooth'],[120,.04,'square'],[180,.012,'sawtooth'],[240,.007,'square'],[360,.003,'square']].forEach(([f,g,ty])=>{const o=AC.createOscillator(),q=AC.createGain();OSC.push(o);o.type=ty;o.frequency.value=f;q.gain.value=g;o.connect(q).connect(lp);o.start()});
  const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.5;const ns=AC.createBufferSource();ns.buffer=b;ns.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=3400;bp.Q.value=.6;const ng=AC.createGain();ng.gain.value=.025;ns.connect(bp).connect(ng).connect(mg);ns.start()}
- son=v;mg.gain.setTargetAtTime(son?.5:0,AC.currentTime,.2);$('snd').textContent=son?'05 SOUND OFF':'05 SOUND ON'}
+ son=v;mg.gain.setTargetAtTime(son?.5:0,AC.currentTime,.2);$('snd').textContent=son?'06 SOUND OFF':'06 SOUND ON'}
 $('snd').onclick=()=>sound(!son);
 
 /* ---------- osd ---------- */
