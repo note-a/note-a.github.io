@@ -452,6 +452,11 @@ html,body{overscroll-behavior:none}
   .pan{width:94vw;max-height:76vh;padding:18px}
   #card{display:none}
 }
+
+#empty{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;text-align:center;pointer-events:none;display:flex;flex-direction:column;gap:12px;align-items:center}
+#empty b{font:700 22px var(--mono);letter-spacing:8px;color:var(--g)}
+#empty span{font:700 11px var(--mono);letter-spacing:3px;color:var(--amb);border:1px solid color-mix(in srgb,var(--amb) 45%,transparent);padding:6px 12px;animation:bl 1.6s steps(1) infinite}
+#empty i{font:12px var(--kr);font-style:normal;color:var(--g3);letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -1004,7 +1009,7 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
-const CFG={name:"SET:INCLUSION",cam:2,theme:'PINK',key:'inc_clickmap',json:'INCLUSION_selection.json',ver:'INC_SPACE v1.0',home:'portfolio.html',exit:'index.html',cols:{g:'#ff44cc',acc:'#ffaaee'},filter:p=>p.codes.some(c=>["ARTNAT", "BGDOM", "DMGPAT", "DOCAGE", "DRESSIDENT", "DRKSPOT", "DUALSPC", "EQREP", "FACBLK", "FOGDIS", "FOOTEXT", "FUNREV", "FUNSAT", "GENPORT", "GROUPREP", "HANDEXT", "HETOBJ", "HRZLAY", "HRZPAS", "ISOOBJ", "LGTPAT", "LGTSTR", "LIMBACT", "MATCOV", "NONSUBS", "OBJCOVR", "OBJREP", "OPTFUSE", "PARTINTR", "PLNTENV", "REFLMED", "REPDOM", "SMOKLYR", "SPTISO", "TONEDIS", "UNIDIST", "URBREFL", "VANSRC", "WNDGLO"].includes(c))};
+const CFG={name:"SET:INCLUSION",cam:2,theme:'PINK',key:'inc_clickmap',json:'INCLUSION_selection.json',ver:'INC_SPACE v1.0',home:'portfolio.html',exit:'index.html',cols:{g:'#ff44cc',acc:'#ffaaee'},filter:null,empty:true};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=(n,k=2)=>String(n).padStart(k,'0');
@@ -1424,13 +1429,27 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
   film.uniforms.time.value=now/1000;composer.render();r3.render(scene3,camera);r2.render(scene,camera)}
 requestAnimationFrame(loop);
 
+/* ══ 빈 방: 아직 아무것도 꽂히지 않은 벽 ══ */
+function emptyState(){N=0;
+  const g=new THREE.GridHelper(160,80,CFG.cols.g,CFG.cols.g);g.rotation.x=Math.PI/2;g.position.z=-70;g.material.transparent=true;g.material.opacity=.13;scene.add(g);
+  const f=new THREE.GridHelper(300,60,CFG.cols.g,CFG.cols.g);f.position.set(0,-30,-60);f.material.transparent=true;f.material.opacity=.06;scene.add(f);
+  ['nav','bot','fld','evl'].forEach(id=>$(id)&&($(id).style.display='none'));document.querySelectorAll('#tabs button').forEach(b=>b.disabled=true);$('tabs').style.opacity='.35';
+  ['bExp','bOpt','navBtn'].forEach(id=>$(id)&&$(id).remove());
+  $('sRec').innerHTML='0<i>REC</i>';$('sSel').innerHTML='0<i>SEL</i>';$('sDir').innerHTML='0<i>DIR</i>';
+  $('boot').insertAdjacentHTML('beforeend',`  <span class="a">! 0 PRINTS · wall is empty</span>\n<span class="d">> open feed</span> <span class="cur"></span>`);
+  $('boot').animate([{opacity:1},{opacity:0}],{duration:600,delay:700,fill:'forwards'});
+  document.body.insertAdjacentHTML('beforeend',`<div id="empty"><b>${esc(CFG.name)}</b><span>AWAITING CONTENT · 0 PRINTS ON WALL</span><i>아직 시작하지 않은 아카이브</i></div>`);
+  $('oSub').innerHTML=`ARCHIVE ROOM <b>${esc(CFG.name)}</b> · 0 PRINTS`;$('oPre').innerHTML='PRESET <b>STANDBY</b>';
+  setInterval(()=>{const d=new Date();$('oTime').textContent=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}  ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;$('oPtz').innerHTML='RAIL X <b>+0.0m</b>  Y <b>+0.0m</b>  ZOOM <b>1.0x</b>';$('oFr').innerHTML='AF <b>IDLE</b> · TRACK <b>0</b> · IMG <b>0</b>'},1000);
+  log('ROOM ONLINE · NO PRINTS')}
+
 /* ══ 시작 ══ */
 applyOpt();
 function load(){const u=['./admin-contents.json?t='+Date.now(),'https://raw.githubusercontent.com/note-a/note-a.github.io/main/admin-contents.json?t='+Date.now()];
   return (function t(k){return k>=u.length?Promise.reject():fetch(u[k]).then(r=>r.ok?r.json():Promise.reject()).catch(()=>t(k+1))})(location.protocol==='file:'?1:0)}
 const BOOT=[['d','> ssh archive@'+location.hostname+' -p 2207'],['','  establishing tunnel ........ <span class="k">OK</span>'],['','  auth: observer / level-2 .... <span class="k">OK</span>'],['d','> attach ptz-0'+CFG.cam+' --room '+CFG.name.toLowerCase()],['','  homing pan/tilt ............ <span class="k">OK</span>'],['a','  ! room lights off · spot only']];
 let bI=0,bDone;const bootMin=new Promise(r=>bDone=r);(function st(){if(bI<BOOT.length){const [c,s]=BOOT[bI++];$('boot').insertAdjacentHTML('beforeend',`<span class="${c}">${s}</span>\n`);setTimeout(st,150)}else bDone()})();
-load().then(d=>bootMin.then(()=>d)).then(d=>{build(d);layout();poolInit();tree();timeline();sector();fieldList();exportP();optP();
+load().then(d=>bootMin.then(()=>d)).then(d=>{if(CFG.empty)d={project:{photos:[]}};build(d);if(!D.leaves.length){emptyState();return}layout();poolInit();tree();timeline();sector();fieldList();exportP();optP();
   $('boot').insertAdjacentHTML('beforeend',`  <span class="k">${'█'.repeat(18)}</span> ${N.toLocaleString()} PRINTS ON WALL\n<span class="d">> open feed</span> <span class="cur"></span>`);
   $('sRec').innerHTML=`${N.toLocaleString()}<i>REC</i>`;$('sSel').innerHTML=`${(D.core.length+D.sup.length).toLocaleString()}<i>SEL</i>`;$('sDir').innerHTML=`${Object.keys(D.dir).length}<i>DIR</i>`;
   // 처음엔 벽 한쪽 끝을 꽉 당겨 보다가 천천히 빠진다
