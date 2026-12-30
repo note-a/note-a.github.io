@@ -928,9 +928,9 @@ FEEDS.forEach((f,i)=>{
   const m={f,i,grp,scr,mat,ov,edge:ed,led,led2,lip,state:0,hack:0,c,r,hoverT:0};
   scr.userData.m=m;
   wall.add(grp);monitors.push(m);
-  getVid(f.key,(vt)=>{mat.userData.vid=1;mat.uniforms.uMode.value=-1;if(f.lost)mat.uniforms.uVL.value=1;mat.uniforms.map.value=vt;mat.uniforms.map1.value=vt;mat.uniforms.map2.value=vt;mat.uniforms.uHas.value=1;},null);
+  getVid(f.key,(vt)=>{mat.userData.vid=1;mat.uniforms.uMode.value=-1;if(f.lost)mat.uniforms.uVL.value=1;mat.uniforms.map.value=vt;mat.uniforms.map1.value=vt;mat.uniforms.map2.value=vt;mat.uniforms.uHas.value=1;},()=>{mat.userData.noVid=1;if(mat.userData.img){mat.uniforms.map.value=mat.userData.img;mat.uniforms.uHas.value=1;}});
   if(f.img){const b0=IMG_LIST.indexOf(f.img);
-    getTex(f.img,t=>{if(!mat.userData.vid){mat.uniforms.map.value=t;}mat.uniforms.uHas.value=1;});
+    getTex(f.img,t=>{mat.userData.img=t;if(mat.userData.noVid){mat.uniforms.map.value=t;mat.uniforms.uHas.value=1;}});
     getTex(IMG_LIST[(b0+5)%IMG_LIST.length],t=>{mat.uniforms.map1.value=t;});
     getTex(IMG_LIST[(b0+11)%IMG_LIST.length],t=>{mat.uniforms.map2.value=t;});}
   if(f.lost){const t=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);t.needsUpdate=true;mat.uniforms.map.value=t;}
