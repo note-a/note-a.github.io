@@ -802,6 +802,13 @@ void main(){
     vec2 fuv=(q-.5)*z+.5+pan;
     fuv+=(vec2(h1(floor(uT*10.)+uSeed),h1(floor(uT*10.)+uSeed+9.))-.5)*.0016;
     if(uMode<-.5){fuv=uv;ph=.5;idx=0.;}
+    { // 글리치 변위: 블록 단위로 옆으로 밀림 + 깍두기
+      float gt=floor(uT*9.+uSeed*7.);float gon=step(.82,h(vec2(gt,uSeed)));
+      vec2 bk=floor(uv*vec2(5.,16.));float bs=h(bk+gt);
+      fuv.x+=gon*step(.55,bs)*(bs-.77)*.22;
+      fuv.y+=gon*step(.93,h(vec2(gt,3.)))*(h(vec2(gt,5.))-.5)*.08;
+      if(gon*step(.88,bs)>.5){vec2 q2=vec2(36.,22.);fuv=(floor(fuv*q2)+.5)/q2;}
+    }
     // timelapse on LOG: fast stuttering cycle
     if(abs(uMode-4.)<.5){float tl=floor(uT*3.);idx=mod(tl,3.);fuv+=vec2(h1(tl)-.5,h1(tl+3.)-.5)*.06;ph=.5;}
     // mosaic on PILOT
@@ -852,12 +859,14 @@ void main(){
   if(uType>1.5){float nz=h(floor(uv*vec2(400.,250.))+floor(uT*30.))*.8;float roll=step(.82,fract(uv.y*3.-uT*.7));l=uVL>.5?mix(l*1.1,nz,.38+.3*roll+.25*step(.93,h(vec2(floor(uT*8.),1.)))):nz;}
   l=smoothstep(.03,1.,l);l=pow(l,1.12);
   float n=h(uv*vec2(800.,500.)+fract(uT*13.))-.5;
-  l+=n*(.075+uHack*.25);
+  l+=n*(.04+uHack*.25);
   // 노이즈: 가로 줄 잡음 · 흐르는 밴드 · 가끔 튀는 줄
-  float rowN=h(vec2(floor(uv.y*240.),floor(uT*24.)+uSeed))-.5;l+=rowN*.035;
-  float band=smoothstep(.0,.06,fract(uv.y*.6-uT*.11+uSeed))*smoothstep(.14,.06,fract(uv.y*.6-uT*.11+uSeed));l+=band*.05;
-  float tr2=step(.985,h(vec2(floor(uv.y*60.),floor(uT*12.)+uSeed*3.)));l=mix(l,h(uv*vec2(300.,4.)+uT)*.7,tr2*.6);
-  l+=(h(uv*vec2(1200.,700.)+fract(uT*31.))-.5)*.05;
+  { // 글리치: 가끔 블록이 깨지고 밝기가 튄다
+    float gt=floor(uT*9.+uSeed*7.);float gon=step(.82,h(vec2(gt,uSeed)));
+    vec2 bk=floor(uv*vec2(7.,14.));float bs=h(bk+gt*1.3);
+    l=mix(l,l*.35+h(bk*3.1+gt)*.55,gon*step(.9,bs));
+    l+=gon*step(.95,h(vec2(bk.y,gt)))*.25;
+  }
   float l0=dot(c,vec3(.299,.587,.114));vec3 col=l0>.002?c*(l/l0):vec3(l);col=vec3(mix(.3,l,.62))*.74*vec3(1.02,1.,1.0);
   col*=1.-.18*smoothstep(.45,.75,length(cc));
   col*=mix(1.,.45,uDim);
