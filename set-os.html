@@ -1090,15 +1090,15 @@ function specTick(t){
 function V3(cx,cy,sc,yaw,pitch,dist){const cy_=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   return (X,Y,Z)=>{const x1=X*cy_-Z*sy,z1=X*sy+Z*cy_;const y2=Y*cp-z1*sp,z2=Y*sp+z1*cp;const f=dist/(dist+z2);return [cx+x1*sc*f,cy-y2*sc*f,z2,f];};}
 function poly3(x,P,pts,close){x.beginPath();pts.forEach((q,i)=>{const r=P(...q);i?x.lineTo(r[0],r[1]):x.moveTo(r[0],r[1]);});if(close)x.closePath();}
-function floorGrid(x,P,n,s,a){for(let i=-n;i<=n;i++){const al=a*(1-Math.abs(i)/n*.6);x.strokeStyle=`rgba(140,190,195,${al})`;x.lineWidth=1;poly3(x,P,[[i*s,0,-n*s],[i*s,0,n*s]]);x.stroke();poly3(x,P,[[-n*s,0,i*s],[n*s,0,i*s]]);x.stroke();}}
+function floorGrid(x,P,n,s,a){a*=1.8;for(let i=-n;i<=n;i++){const al=a*(1-Math.abs(i)/n*.6);x.strokeStyle=`rgba(140,190,195,${al})`;x.lineWidth=1;poly3(x,P,[[i*s,0,-n*s],[i*s,0,n*s]]);x.stroke();poly3(x,P,[[-n*s,0,i*s],[n*s,0,i*s]]);x.stroke();}}
 function box3(x,P,cx,cz,w,d,h,col,a){const v=[[cx-w,0,cz-d],[cx+w,0,cz-d],[cx+w,0,cz+d],[cx-w,0,cz+d]];const u=v.map(q=>[q[0],h,q[2]]);
   const faces=[[v[0],v[1],u[1],u[0]],[v[1],v[2],u[2],u[1]],[v[2],v[3],u[3],u[2]],[v[3],v[0],u[0],u[3]],u];
   faces.map(f=>({f,z:f.reduce((s,q)=>s+P(...q)[2],0)/f.length})).sort((p,q)=>q.z-p.z).forEach(({f},k)=>{
-    poly3(x,P,f,true);x.fillStyle=`rgba(${col},${f===u?a*1.4:a*(.55+.12*k)})`;x.fill();x.strokeStyle=`rgba(${col},.9)`;x.lineWidth=1;x.stroke();});}
+    poly3(x,P,f,true);x.fillStyle=`rgba(${col},${f===u?a*3.2:a*(1.4+.5*k)})`;x.fill();x.strokeStyle=`rgba(${col},.9)`;x.lineWidth=1;x.stroke();});}
 const DRAW={
   inter(x,W,H,t){
     panelHeader(x,W,'교차 분석 INTERSECTION','F.01','');
-    const top=48,P=V3(W/2,top+(H-top)*.56,(H-top)*.36,t*.25,.42,5);
+    const top=48,P=V3(W/2,top+(H-top)*.54,(H-top)*.42,t*.25,.42,5);
     x.save();x.beginPath();x.rect(0,top,W,H-top);x.clip();
     floorGrid(x,(a,b,c)=>P(a,b-1.15,c),6,.4,.16);
     const R=1,off=.55;
@@ -1108,7 +1108,8 @@ const DRAW={
         x.strokeStyle=`rgba(${col},.32)`;x.lineWidth=1;poly3(x,P,pts);x.stroke();}
       for(let lo=0;lo<180;lo+=30){const a0=lo*Math.PI/180,pts=[];for(let k=0;k<=48;k++){const b=k/48*Math.PI*2;pts.push([ox+Math.cos(b)*R*Math.cos(a0),Math.sin(b)*R,Math.cos(b)*R*Math.sin(a0)]);}
         x.strokeStyle=`rgba(${col},.22)`;poly3(x,P,pts);x.stroke();}
-      const c=P(ox,0,0),g=x.createRadialGradient(c[0],c[1],0,c[0],c[1],(H-top)*.36*c[3]);g.addColorStop(0,`rgba(${col},.16)`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.beginPath();x.arc(c[0],c[1],(H-top)*.36*c[3],0,7);x.fill();
+      const c=P(ox,0,0),rad=(H-top)*.42*c[3],g=x.createRadialGradient(c[0]-rad*.35,c[1]-rad*.4,rad*.05,c[0],c[1],rad);g.addColorStop(0,`rgba(${col},.55)`);g.addColorStop(.5,`rgba(${col},.18)`);g.addColorStop(1,`rgba(${col},.04)`);x.fillStyle=g;x.beginPath();x.arc(c[0],c[1],rad,0,7);x.fill();
+      x.strokeStyle=`rgba(${col},.5)`;x.lineWidth=1.5;x.stroke();
     });
     // 교집합 링 (두 구가 만나는 원) + 렌즈 채움
     const rr=Math.sqrt(R*R-off*off),ring=[];for(let k=0;k<=64;k++){const a=k/64*Math.PI*2;ring.push([0,Math.cos(a)*rr,Math.sin(a)*rr]);}
@@ -1128,15 +1129,19 @@ const DRAW={
   },
   contour(x,W,H,t){
     panelHeader(x,W,'밀도 분포 DENSITY','F.02','');
-    const top=48,secH=70,P=V3(W/2,top+(H-top-secH)*.66,(W)*.19,t*.18+.6,.62,7);
+    const top=48,secH=70,P=V3(W/2,top+(H-top-secH)*.62,(W)*.21,t*.18+.6,.62,7);
     const hf=(X,Z)=>1.25*Math.exp(-((X-.6*Math.sin(t*.2))**2+(Z-.3)**2)/1.1)+.6*Math.exp(-((X+1.4)**2+(Z+.9)**2)/.6)+.08*Math.sin(X*2.3+t*.6)*Math.cos(Z*2.1);
     x.save();x.beginPath();x.rect(0,top,W,H-top-secH);x.clip();
     const N=22,S=3,st=S*2/N;
     // 와이어 메시: 뒤에서 앞으로
-    for(let i=0;i<=N;i++){const z=-S+i*st,pts=[];for(let j=0;j<=N;j++){const X=-S+j*st;pts.push([X,hf(X,z),z]);}
-      x.strokeStyle=`rgba(150,215,210,${.3+.4*(i/N)})`;x.lineWidth=1;poly3(x,P,pts);x.stroke();}
-    for(let j=0;j<=N;j++){const X=-S+j*st,pts=[];for(let i=0;i<=N;i++){const z=-S+i*st;pts.push([X,hf(X,z),z]);}
-      x.strokeStyle='rgba(150,215,210,.26)';poly3(x,P,pts);x.stroke();}
+    const Q=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++){const z0=-S+i*st,z1=z0+st,x0=-S+j*st,x1=x0+st;
+      const v=[[x0,hf(x0,z0),z0],[x1,hf(x1,z0),z0],[x1,hf(x1,z1),z1],[x0,hf(x0,z1),z1]];
+      const pr=v.map(q=>P(...q));Q.push({pr,z:(pr[0][2]+pr[1][2]+pr[2][2]+pr[3][2])/4,h:(v[0][1]+v[2][1])/2,sl:(v[1][1]-v[0][1])-(v[3][1]-v[0][1])});}
+    Q.sort((a,b)=>b.z-a.z);
+    Q.forEach(q=>{x.beginPath();q.pr.forEach((p,k)=>k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();
+      const L=Math.max(0,Math.min(1,.35+q.sl*1.6+q.h*.35)),dp=Math.max(.35,1-q.z*.12);
+      x.fillStyle=`rgba(${30+L*90|0},${60+L*150|0},${62+L*145|0},${.85*dp})`;x.fill();
+      x.strokeStyle=`rgba(190,245,240,${.12+q.h*.25})`;x.lineWidth=.8;x.stroke();});
     // 높이 등고선 점 (높을수록 밝게)
     for(let i=0;i<=N*2;i++)for(let j=0;j<=N*2;j++){const X=-S+j*st/2,z=-S+i*st/2,h=hf(X,z);const lv=h*6;if(Math.abs(lv-Math.round(lv))<.07&&h>.12){const p=P(X,h,z);x.fillStyle=`rgba(200,245,240,${Math.min(.9,.25+h*.5)})`;x.fillRect(p[0]-1,p[1]-1,2.2,2.2);}}
     // 피크 마커
@@ -1166,8 +1171,8 @@ const DRAW={
     const hgt=v=>v*1.1,base=ax.map((v,i)=>pt(i,v,0)),topP=ax.map((v,i)=>pt(i,v,hgt(v)));
     const sides=[0,1,2,3].map(i=>{const j=(i+1)%4,f=[base[i],base[j],topP[j],topP[i]];return {f,z:f.reduce((s,q)=>s+P(...q)[2],0)/4};}).sort((a,b)=>b.z-a.z);
     poly3(x,P,base,true);x.fillStyle='rgba(120,200,195,.18)';x.fill();
-    sides.forEach(({f},k)=>{poly3(x,P,f,true);x.fillStyle=`rgba(120,200,195,${.08+.05*k})`;x.fill();x.strokeStyle='rgba(180,235,230,.55)';x.lineWidth=1;x.stroke();});
-    poly3(x,P,topP,true);x.fillStyle='rgba(170,235,228,.28)';x.fill();x.strokeStyle='#bff0ea';x.lineWidth=2.5;x.stroke();
+    sides.forEach(({f},k)=>{poly3(x,P,f,true);x.fillStyle=`rgba(110,200,195,${.22+.12*k})`;x.fill();x.strokeStyle='rgba(190,245,240,.8)';x.lineWidth=1;x.stroke();});
+    poly3(x,P,topP,true);x.fillStyle='rgba(180,245,238,.45)';x.fill();x.strokeStyle='#bff0ea';x.lineWidth=2.5;x.stroke();
     x.restore();
     x.textAlign='center';x.textBaseline='middle';
     ax.forEach((v,i)=>{const p=P(...topP[i]),b=P(...base[i]);x.strokeStyle='rgba(191,240,234,.5)';x.lineWidth=1;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(p[0],p[1]);x.stroke();
@@ -1281,24 +1286,8 @@ function makePanel(kind,w,h,opt){
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.NoColorSpace;tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:false}));
   const grp=new THREE.Group();grp.add(mesh);
-  // 하우징: 깊은 금속 케이스 + 앞으로 튀어나온 프레임 + 볼트 + 유리 + 거치 암
-  const FR=0.09,FD=0.17;
-  const back=new THREE.Mesh(new THREE.BoxGeometry(w+FR*2,h+FR*2,0.6),STEEL(0x30373c,.5,.35));back.position.z=-0.31;grp.add(back);
-  // 옆면 발광 띠 (두께가 보이게)
-  [-1,1].forEach(sd=>{const st=new THREE.Mesh(new THREE.PlaneGeometry(0.5,h*.92),new THREE.MeshBasicMaterial({color:0x5ec9c0,transparent:true,opacity:.22,side:THREE.DoubleSide}));st.rotation.y=Math.PI/2;st.position.set(sd*(w/2+FR+0.002),0,-0.3);grp.add(st);
-    const ln=new THREE.Mesh(new THREE.PlaneGeometry(0.02,h*.92),new THREE.MeshBasicMaterial({color:0x9fe8e0,side:THREE.DoubleSide}));ln.rotation.y=Math.PI/2;ln.position.set(sd*(w/2+FR+0.003),0,-0.06);grp.add(ln);});
-  const topL=new THREE.Mesh(new THREE.PlaneGeometry(w+FR*2,0.6),new THREE.MeshBasicMaterial({color:0x7a8790,transparent:true,opacity:.35,side:THREE.DoubleSide}));topL.rotation.x=-Math.PI/2;topL.position.set(0,h/2+FR+0.002,-0.31);grp.add(topL);
-  const frMat=STEEL(0x6a747c,.33,.7);
-  [[0,h/2+FR/2,w+FR*2,FR],[0,-h/2-FR/2,w+FR*2,FR],[-w/2-FR/2,0,FR,h],[w/2+FR/2,0,FR,h]].forEach(([x0,y0,bw,bh])=>{
-    const b=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,FD),frMat);b.position.set(x0,y0,FD/2-0.01);grp.add(b);});
-  const lip=new THREE.Mesh(new THREE.BoxGeometry(w+0.01,h+0.01,0.03),new THREE.MeshBasicMaterial({color:0x020303}));lip.position.z=-0.016;grp.add(lip);
-  const boltG=new THREE.CylinderGeometry(0.018,0.018,0.02,10),boltM=STEEL(0x9aa4ac,.25,.9);
-  [[-1,1],[1,1],[-1,-1],[1,-1]].forEach(([sx,sy])=>{const b=new THREE.Mesh(boltG,boltM);b.rotation.x=Math.PI/2;b.position.set(sx*(w/2+FR/2),sy*(h/2+FR/2),FD);grp.add(b);});
-  const vent=new THREE.Mesh(new THREE.PlaneGeometry(w*0.3,0.02),new THREE.MeshBasicMaterial({color:0x5ec9c0,transparent:true,opacity:.75}));vent.position.set(w/2-w*0.18,-h/2-FR/2,FD+0.001);grp.add(vent);
-  const glass=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({color:0x0a0d0e,metalness:0,roughness:0.06,transparent:true,opacity:0.16,envMapIntensity:1.2,depthWrite:false}));glass.position.z=0.012;glass.raycast=()=>{};grp.add(glass);
-  const sheen=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:SHEEN,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.5}));sheen.position.z=0.014;sheen.raycast=()=>{};grp.add(sheen);
-  const arm=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.6,12),STEEL(0x4a5258,.4,.5));arm.rotation.x=Math.PI/2;arm.position.z=-0.55;grp.add(arm);
-  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(back.geometry),new THREE.LineBasicMaterial({color:0xa4b0c4,transparent:true,opacity:.12}));edge.position.copy(back.position);grp.add(edge);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(w+0.04,h+0.04,0.06),new THREE.MeshBasicMaterial({color:0x050607}));back.position.z=-0.035;grp.add(back);
+  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(back.geometry),new THREE.LineBasicMaterial({color:0xa4b0c4,transparent:true,opacity:.25}));edge.position.copy(back.position);grp.add(edge);
   const halo=new THREE.Mesh(new THREE.PlaneGeometry(w*1.5,h*1.4),haloMat(panels.length+20));halo.position.z=-0.35;halo.scale.set(.9,.9,1);grp.add(halo);
   const p={kind,c,ctx:c.getContext('2d'),tex,mesh,grp,edge,opt:opt||{},hx:null,i:panels.length};
   mesh.userData.panel=p;panels.push(p);
@@ -1330,12 +1319,12 @@ function drawPanel(p,t){
       const sgn=side==='L'?-1:1;
       const SC=0.78;
       const s=sgn*(1.5*(MW+GX)+MW/2+GX*0.7+PW*SC/2);
-      const th=s/ARC_R*0.99,Rr=ARC_R-0.45;
+      const th=s/ARC_R,Rr=ARC_R-0.1;
       const defs=PANEL_DEFS[side],total=defs.reduce((a,d)=>a+d[1],0)*SC+(defs.length-1)*0.1;
       let y=(WALL_TOP+WALL_BOT)/2+total/2;
       defs.forEach(([kind,h,opt])=>{
         const p=makePanel(kind,PW,h,opt);p.grp.scale.setScalar(SC);
-        const k=defs.indexOf(defs.find(d=>d[0]===kind));p.grp.position.set(Math.sin(th)*Rr,y-h*SC/2,ARC_Z-Math.cos(th)*Rr+(k%2?0.25:-0.05));p.grp.rotation.y=-th-sgn*0.22;p.grp.rotation.x=(k%2?-1:1)*0.05;
+        p.grp.position.set(Math.sin(th)*Rr,y-h*SC/2,ARC_Z-Math.cos(th)*Rr);p.grp.rotation.y=-th;
         scene.add(p.grp);y-=h*SC+0.1;
       });
     });
