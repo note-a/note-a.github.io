@@ -6,7 +6,7 @@
 <title>Sample A · Tunnel</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
-body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,sans-serif; animation:bodyFadeIn 2s ease forwards; }
+body { background:#d6d4ce; overflow:hidden; font-family:"Helvetica Neue",Arial,sans-serif; animation:bodyFadeIn 2s ease forwards; }
 @keyframes bodyFadeIn { from { opacity:0; } to { opacity:1; } }
 
 #scene {
@@ -18,7 +18,7 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
 #scene::after {
   content:'';
   position:absolute; inset:0;
-  background:radial-gradient(ellipse 75% 80% at 52% 50%, transparent 55%, rgba(0,0,0,0.18) 100%);
+  background:radial-gradient(ellipse 75% 80% at 52% 50%, transparent 55%, rgba(60,55,45,0.22) 100%);
   pointer-events:none;
   z-index:9000;
 }
@@ -36,10 +36,10 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
   left:-400px; top:-280px;
   transform-origin:0% 50%;
   transform:rotateY(90deg);
-  background:#ffffff;
+  background:#e4e2dc;
   background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.12) 50px),
-    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.12) 50px);
+    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.07) 50px),
+    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.07) 50px);
   background-size: 100% 50px, 50px 100%;
 }
 /* 우벽 */
@@ -48,36 +48,38 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
   left:-8600px; top:-280px;
   transform-origin:100% 50%;
   transform:rotateY(-90deg);
-  background:#ffffff;
+  background:#e4e2dc;
   background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.12) 50px),
-    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.12) 50px);
+    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.07) 50px),
+    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.07) 50px);
   background-size: 100% 50px, 50px 100%;
 }
 
 /* 바닥 — 어두운 콘크리트 */
 #floor {
+  filter:brightness(.9);
   width:800px; height:9000px;
   left:-400px; top:280px;
   transform-origin:50% 0%;
   transform:rotateX(-90deg);
-  background:#ffffff;
+  background:#e4e2dc;
   background-image:
-    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.12) 50px),
-    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.12) 50px);
+    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.07) 50px),
+    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.07) 50px);
   background-size: 50px 100%, 100% 50px;
 }
 
 /* 천장 — 밝은 콘크리트 */
 #ceiling {
+  filter:brightness(1.04);
   width:800px; height:9000px;
   left:-400px; top:-9280px;
   transform-origin:50% 100%;
   transform:rotateX(90deg);
-  background:#ffffff;
+  background:#e4e2dc;
   background-image:
-    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.12) 50px),
-    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.12) 50px);
+    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.07) 50px),
+    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.07) 50px);
   background-size: 50px 100%, 100% 50px;
 }
 
@@ -86,7 +88,7 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
   position:absolute;
   padding:0;
   background:transparent;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.38), 0 2px 8px rgba(0,0,0,0.18);
+  box-shadow: 0 8px 36px rgba(40,35,25,0.32), 0 2px 8px rgba(40,35,25,0.16);
   overflow:visible;
 }
 .ph img {
@@ -99,7 +101,7 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
   position:absolute;
   border-radius:50%;
   pointer-events:none;
-  background:radial-gradient(ellipse at 50% 0%, rgba(240,245,255,0.5) 0%, transparent 70%);
+  background:radial-gradient(ellipse at 50% 0%, rgba(255,252,244,0.55) 0%, transparent 70%);
 }
 
 #nav {
@@ -107,13 +109,13 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
   z-index:9999; height:52px;
   display:flex; align-items:center; justify-content:space-between;
   padding:0 24px;
-  background:#fff;
-  border-bottom:1.5px solid #000;
+  background:#ecebe6;
+  border-bottom:1px solid rgba(0,0,0,.14);
 }
 .nav-left { display:flex; flex-direction:column; gap:1px; }
 #nav .logo {
   font:800 13px "Helvetica Neue",Arial,sans-serif;
-  letter-spacing:0.06em; color:#111; line-height:1;
+  letter-spacing:0.06em; color:#2a2926; line-height:1;
 }
 .logo-sub {
   font:400 7px "Helvetica Neue",Arial,sans-serif;
@@ -123,10 +125,10 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
 #nav ul li a {
   display:block; padding:4px 11px;
   font:500 10px "Helvetica Neue",Arial,sans-serif;
-  letter-spacing:0.16em; color:#555;
+  letter-spacing:0.16em; color:#7a7770;
   text-decoration:none; transition:color .15s;
 }
-#nav ul li a:hover { color:#111; }
+#nav ul li a:hover { color:#2a2926; }
 .nav-right { display:flex; align-items:center; gap:16px; }
 .nav-location {
   font:400 9px "Helvetica Neue",Arial,sans-serif;
@@ -134,36 +136,40 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
 }
 .contact-btn {
   font:600 9px "Helvetica Neue",Arial,sans-serif; letter-spacing:0.18em;
-  color:#111; padding:5px 13px;
-  border:1.5px solid #111; border-radius:2px;
+  color:#2a2926; padding:5px 13px;
+  border:1px solid rgba(0,0,0,.45); border-radius:2px;
   background:transparent; cursor:pointer; transition:all .15s;
 }
-.contact-btn:hover { background:#111; color:#fff; }
+.contact-btn:hover { background:#2a2926; color:#ecebe6; }
 @media (max-width:640px) {
   #nav { padding:0 14px; }
   #nav ul { display:none; }
   .nav-location { display:none; }
 }
 
-#ui-bc { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); color:rgba(0,0,0,0.22); font-size:9px; letter-spacing:0.28em; pointer-events:none; }
+#ui-bc { position:fixed; bottom:10px; left:50%; transform:translateX(-50%); color:rgba(40,38,34,0.4); font-size:9px; letter-spacing:0.28em; pointer-events:none; }
 
-#mv{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;flex-direction:column;gap:6px}
-#mv button{width:44px;height:44px;border:1.5px solid #111;background:rgba(255,255,255,.85);font:600 14px "Helvetica Neue",sans-serif;color:#111;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
-#mv button:hover,#mv button.on{background:#111;color:#fff}
-#prog{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);z-index:50;width:min(320px,60vw);height:14px;cursor:pointer;display:flex;align-items:center}
-#prog::before{content:'';position:absolute;left:0;right:0;top:6px;height:1px;background:rgba(0,0,0,.18)}
-#prog i{position:absolute;left:0;top:5px;height:3px;background:#111;width:0}
-#prog span{position:absolute;right:-60px;top:0;font:500 9px "Helvetica Neue",sans-serif;letter-spacing:.2em;color:rgba(0,0,0,.45)}
-.ph-caption{display:block!important;position:absolute;left:0;top:calc(100% + 10px);white-space:nowrap;font:400 8px "Helvetica Neue",sans-serif;letter-spacing:.18em;color:rgba(0,0,0,.45);text-transform:uppercase}
+#mv{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:50;display:flex;align-items:flex-end;gap:10px}
+#mv .pad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:4px}
+#mv button{border:1px solid rgba(40,38,34,.35);background:rgba(240,239,234,.75);backdrop-filter:blur(6px);font:500 13px "Helvetica Neue",sans-serif;color:#2a2926;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;border-radius:3px;transition:background .12s,color .12s}
+#mv .jp{height:46px;padding:0 14px;font-size:10px;letter-spacing:.2em}
+#mv button:hover{border-color:rgba(40,38,34,.8)}
+#mv button.on,#mv button:active{background:#2a2926;color:#ecebe6}
+@media(max-width:640px){#mv{bottom:56px}#mv .pad{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px)}#mv .jp{height:54px;padding:0 10px}#prog{bottom:24px!important}#prog span{display:none}}
+#prog{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:50;width:min(320px,60vw);height:14px;cursor:pointer;display:flex;align-items:center}
+#prog::before{content:'';position:absolute;left:0;right:0;top:6px;height:1px;background:rgba(0,0,0,.15)}
+#prog i{position:absolute;left:0;top:5px;height:3px;background:#2a2926;width:0}
+#prog span{position:absolute;right:-60px;top:0;font:500 9px "Helvetica Neue",sans-serif;letter-spacing:.2em;color:rgba(40,38,34,.5)}
+.ph-caption{display:block!important;position:absolute;left:0;top:calc(100% + 10px);white-space:nowrap;font:400 8px "Helvetica Neue",sans-serif;letter-spacing:.18em;color:rgba(40,38,34,.5);text-transform:uppercase}
 /* 입구 좌우 사이드 패널 */
 #side-l, #side-r {
   position:absolute;
   width:6000px; height:2000px;
   top:-1000px;
-  background:#ffffff;
+  background:#e4e2dc;
   background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.12) 50px),
-    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.12) 50px);
+    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(0,0,0,0.07) 50px),
+    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(0,0,0,0.07) 50px);
   background-size: 100% 50px, 50px 100%;
   pointer-events:none;
 }
@@ -176,7 +182,7 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
   width:800px; height:700px;
   left:-400px; top:-350px;
   transform:translateZ(-9000px);
-  background:#e8e8e8;
+  background:#dcdad4;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -188,30 +194,30 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
 .note-label {
   font:600 8px "Helvetica Neue",sans-serif;
   letter-spacing:0.36em;
-  color:rgba(0,0,0,0.26);
+  color:rgba(40,38,34,0.35);
   margin-bottom:14px;
   text-transform:uppercase;
 }
 .note-rule {
   width:22px; height:1px;
-  background:rgba(0,0,0,0.18);
+  background:rgba(40,38,34,0.2);
   margin-bottom:14px;
 }
 .note-body {
   font:300 9px/1.78 "Helvetica Neue",sans-serif;
-  color:rgba(0,0,0,0.52);
+  color:rgba(40,38,34,0.6);
   letter-spacing:0.01em;
   word-break:keep-all;
   column-count:2;
   column-gap:32px;
-  column-rule:1px solid rgba(0,0,0,0.07);
+  column-rule:1px solid rgba(40,38,34,0.08);
 }
 .note-body p { margin-bottom:9px; }
 .note-sig {
   margin-top:18px;
   font:400 8px "Helvetica Neue",sans-serif;
   letter-spacing:0.26em;
-  color:rgba(0,0,0,0.28);
+  color:rgba(40,38,34,0.35);
 }
 
 /* ── 라이트박스 ── */
@@ -224,7 +230,7 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
 }
 #lb.on {
   opacity:1; pointer-events:all;
-  background:rgba(255,255,255,0.94);
+  background:rgba(236,235,230,0.96);
 }
 #lb-inner {
   position:relative;
@@ -241,14 +247,14 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
   box-shadow:0 4px 32px rgba(0,0,0,0.14);
 }
 #lb-caption {
-  color:rgba(0,0,0,0.35);
+  color:rgba(40,38,34,0.45);
   font:400 9px "Helvetica Neue",sans-serif;
   letter-spacing:0.25em;
   text-transform:uppercase;
 }
 #lb-close {
   position:absolute; top:-36px; right:0;
-  color:rgba(0,0,0,0.3);
+  color:rgba(40,38,34,0.45);
   font:300 20px "Helvetica Neue",sans-serif;
   cursor:pointer;
   line-height:1;
@@ -267,7 +273,7 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
   text-align:center;
   font:200 42px/1 "Helvetica Neue",sans-serif;
   letter-spacing:0.55em;
-  color:rgba(255,255,255,0.12);
+  color:rgba(40,38,34,0.1);
   text-transform:uppercase;
   pointer-events:none;
   white-space:nowrap;
@@ -314,15 +320,19 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
     <li><a href="#" class="active">HOME</a></li>
     <li><a href="portfolio-3d.html">3D VIEW</a></li>
     <li><a href="portfolio-sample-b.html">RAIL</a></li>
-    <li><a href="portfolio-sample-c.html">SCATTER</a></li>
   </ul>
   <div class="nav-right">
     <div class="nav-location">SEOUL, KR</div>
     <button class="contact-btn">CONTACT</button>
   </div>
 </nav>
-<div id="ui-bc">SCROLL · DRAG · ↑↓</div>
-<div id="mv"><button data-d="1" aria-label="forward">▲</button><button data-d="-1" aria-label="back">▼</button></div>
+<div id="ui-bc">↑↓ 이동 · ←→ 시선 · N/P 다음/이전 사진</div>
+<div id="mv">
+  <button class="jp" data-j="-1" aria-label="previous photo">‹ PREV</button>
+  <div class="pad"><span></span><button data-d="1" aria-label="forward">▲</button><span></span>
+  <button data-l="-1" aria-label="look left">◀</button><button data-d="-1" aria-label="back">▼</button><button data-l="1" aria-label="look right">▶</button></div>
+  <button class="jp" data-j="1" aria-label="next photo">NEXT ›</button>
+</div>
 <div id="prog"><i id="prog-b"></i><span id="prog-n">01 / 12</span></div>
 <div id="lb">
   <div id="lb-inner">
@@ -451,17 +461,23 @@ window.addEventListener('keydown', e => {
   if (['ArrowUp','ArrowDown','w','s','W','S','PageUp','PageDown',' '].includes(k)) { e.preventDefault(); keys[k.toLowerCase()] = 1; }
   if (k === 'PageDown' || k === ' ') targetZ = clampZ(targetZ + 720);
   if (k === 'PageUp') targetZ = clampZ(targetZ - 720);
+  if (k === 'ArrowRight' || k === 'ArrowLeft' || k === 'a' || k === 'd' || k === 'A' || k === 'D') { e.preventDefault(); keys[k.toLowerCase()] = 1; }
+  if (k === 'n' || k === 'N' || k === ']') jump(1);
+  if (k === 'p' || k === 'P' || k === '[') jump(-1);
   if (k === 'Home') targetZ = NEAR_START;
   if (k === 'End') targetZ = MAX_Z;
 });
 window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = 0; });
 /* 화면 버튼 · 진행 막대 */
+function jump(dir){ let cur = 0; DEFS.forEach((d, i) => { if (d.D - 260 <= camZ + 40) cur = i; });
+  const n = Math.max(0, Math.min(DEFS.length - 1, cur + dir)); focusPhoto(n); }
 document.querySelectorAll('#mv button').forEach(b => {
   let t = null;
-  const go = () => { targetZ = clampZ(targetZ + (+b.dataset.d) * 60); };
+  const go = () => { if (b.dataset.d) targetZ = clampZ(targetZ + (+b.dataset.d) * 45); if (b.dataset.l) offX = Math.max(-14, Math.min(14, offX + (+b.dataset.l) * .5)); };
+  if (b.dataset.j) { b.addEventListener('click', e => { e.stopPropagation(); jump(+b.dataset.j); }); b.addEventListener('pointerdown', e => e.stopPropagation()); return; }
   const on = e => { e.preventDefault(); e.stopPropagation(); go(); t = setInterval(go, 30); b.classList.add('on'); };
   const off = () => { clearInterval(t); t = null; b.classList.remove('on'); };
-  b.addEventListener('pointerdown', on); ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, off));
+  b.addEventListener('pointerdown', on);b.addEventListener('mousedown', e => e.stopPropagation());b.addEventListener('touchstart', e => e.stopPropagation(), {passive:true}); ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, off));
 });
 document.getElementById('prog').addEventListener('click', e => {
   const r = e.currentTarget.getBoundingClientRect();
@@ -525,6 +541,8 @@ window.addEventListener('touchend', () => { isDrag = false; });
 function animate() {
   if (keys['arrowup'] || keys['w']) targetZ = clampZ(targetZ + 34);
   if (keys['arrowdown'] || keys['s']) targetZ = clampZ(targetZ - 34);
+  if (keys['arrowleft'] || keys['a']) offX = Math.max(-14, offX - .4);
+  if (keys['arrowright'] || keys['d']) offX = Math.min(14, offX + .4);
   camZ += (targetZ - camZ) * 0.08;
   const pr = (camZ - NEAR_START) / (MAX_Z - NEAR_START);
   progBar.style.width = (Math.max(0, Math.min(1, pr)) * 100) + '%';
@@ -534,7 +552,7 @@ function animate() {
   if (!isDrag) {
     velX *= 0.88;
     velY *= 0.88;
-    offX = Math.max(-10, Math.min(10, offX + velX));
+    offX = Math.max(-14, Math.min(14, offX + velX));
     offY = Math.max(-6,  Math.min(6,  offY + velY));
   }
 
