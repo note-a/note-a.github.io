@@ -147,6 +147,14 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
 
 #ui-bc { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); color:rgba(0,0,0,0.22); font-size:9px; letter-spacing:0.28em; pointer-events:none; }
 
+#mv{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;flex-direction:column;gap:6px}
+#mv button{width:44px;height:44px;border:1.5px solid #111;background:rgba(255,255,255,.85);font:600 14px "Helvetica Neue",sans-serif;color:#111;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+#mv button:hover,#mv button.on{background:#111;color:#fff}
+#prog{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);z-index:50;width:min(320px,60vw);height:14px;cursor:pointer;display:flex;align-items:center}
+#prog::before{content:'';position:absolute;left:0;right:0;top:6px;height:1px;background:rgba(0,0,0,.18)}
+#prog i{position:absolute;left:0;top:5px;height:3px;background:#111;width:0}
+#prog span{position:absolute;right:-60px;top:0;font:500 9px "Helvetica Neue",sans-serif;letter-spacing:.2em;color:rgba(0,0,0,.45)}
+.ph-caption{display:block!important;position:absolute;left:0;top:calc(100% + 10px);white-space:nowrap;font:400 8px "Helvetica Neue",sans-serif;letter-spacing:.18em;color:rgba(0,0,0,.45);text-transform:uppercase}
 /* 입구 좌우 사이드 패널 */
 #side-l, #side-r {
   position:absolute;
@@ -313,7 +321,9 @@ body { background:#e8e8e8; overflow:hidden; font-family:"Helvetica Neue",Arial,s
     <button class="contact-btn">CONTACT</button>
   </div>
 </nav>
-<div id="ui-bc">SCROLL · DRAG</div>
+<div id="ui-bc">SCROLL · DRAG · ↑↓</div>
+<div id="mv"><button data-d="1" aria-label="forward">▲</button><button data-d="-1" aria-label="back">▼</button></div>
+<div id="prog"><i id="prog-b"></i><span id="prog-n">01 / 12</span></div>
 <div id="lb">
   <div id="lb-inner">
     <span id="lb-close">&#x2715;</span>
@@ -344,19 +354,22 @@ const MAX_Z = NEAR_START + 8580; // = 8960, 뒷벽 20px 앞까지
 // 75x50(landscape 3:2): pw=360, ph=240, lyOff=160
 // 50x75(portrait 2:3):  pw=240, ph=360, lyOff=100
 const DEFS = [
-  { wall:'l', D:500,  lyOff:160, pw:360, ph:240 }, // _002 landscape
-  { wall:'r', D:1300, lyOff:100, pw:240, ph:360 }, // _003 portrait
-  { wall:'l', D:2100, lyOff:100, pw:240, ph:360 }, // _004 portrait
-  { wall:'r', D:2900, lyOff:100, pw:240, ph:360 }, // _005 portrait
-  { wall:'l', D:3700, lyOff:100, pw:240, ph:360 }, // _007 portrait
-  { wall:'r', D:4500, lyOff:160, pw:360, ph:240 }, // _009 landscape
-  { wall:'l', D:5300, lyOff:100, pw:240, ph:360 }, // _01(1) portrait
-  { wall:'r', D:6100, lyOff:100, pw:240, ph:360 }, // _01 portrait
-  { wall:'l', D:6900, lyOff:100, pw:240, ph:360 }, // _010 portrait
-  { wall:'r', D:7700, lyOff:160, pw:360, ph:240 }, // _011 landscape
+  { wall:'l', D:450, lyOff:160, pw:360, ph:240, src:'batang/bb-01.jpg', t:'바탕과 바늘 01', sz:'75×50' },
+  { wall:'r', D:1170, lyOff:160, pw:360, ph:240, src:'batang/bb-002.jpg', t:'바탕과 바늘 002', sz:'75×50' },
+  { wall:'l', D:1890, lyOff:100, pw:240, ph:360, src:'batang/bb-003.jpg', t:'바탕과 바늘 003', sz:'50×75' },
+  { wall:'r', D:2610, lyOff:100, pw:240, ph:360, src:'batang/bb-004.jpg', t:'바탕과 바늘 004', sz:'50×75' },
+  { wall:'l', D:3330, lyOff:100, pw:240, ph:360, src:'batang/bb-005.jpg', t:'바탕과 바늘 005', sz:'50×75' },
+  { wall:'r', D:4050, lyOff:100, pw:240, ph:360, src:'batang/bb-007.jpg', t:'바탕과 바늘 007', sz:'50×75' },
+  { wall:'l', D:4770, lyOff:160, pw:360, ph:240, src:'batang/bb-009.jpg', t:'바탕과 바늘 009', sz:'75×50' },
+  { wall:'r', D:5490, lyOff:160, pw:360, ph:240, src:'batang/bb-010.jpg', t:'바탕과 바늘 010', sz:'75×50' },
+  { wall:'l', D:6210, lyOff:160, pw:360, ph:240, src:'batang/bb-011.jpg', t:'바탕과 바늘 011', sz:'75×50' },
+  { wall:'r', D:6930, lyOff:100, pw:240, ph:360, src:'batang/bb-012.jpg', t:'바탕과 바늘 012', sz:'50×75' },
+  { wall:'l', D:7650, lyOff:160, pw:360, ph:240, src:'batang/bb-013.jpg', t:'바탕과 바늘 013', sz:'75×50' },
+  { wall:'r', D:8370, lyOff:100, pw:240, ph:360, src:'batang/bb-014.jpg', t:'바탕과 바늘 014', sz:'50×75' },
 ];
 
 const photoEls = [];
+const progBar = document.getElementById('prog-b'), progN = document.getElementById('prog-n');
 
 DEFS.forEach((d, i) => {
   const el = document.createElement('div');
@@ -399,6 +412,7 @@ DEFS.forEach((d, i) => {
   el.style.cursor = 'pointer';
   el.addEventListener('click', () => {
     if (hasDragged) return;
+    if (Math.abs(camZ - (d.D - 120)) > 420) { focusPhoto(i); return; }
     const img = el.querySelector('img');
     if (!img || !img.src) return;
     const cap = el.querySelector('.ph-caption');
@@ -410,30 +424,51 @@ DEFS.forEach((d, i) => {
 });
 
 /* ── Load photos ── */
-(async () => {
-  try {
-    const res  = await fetch('photo/photos.json');
-    const list = await res.json();
-    DEFS.forEach((_, i) => {
-      if (!list[i]) return;
-      const img = new Image();
-      img.src = 'photo/' + list[i];
-      img.onload = () => {
-        photoEls[i].el.insertBefore(img, photoEls[i].el.firstChild);
-        const title = list[i].replace(/,.*$/, '').replace(/\.jpe?g$/i, '').trim();
-        const capTitle = photoEls[i].el.querySelector('.cap-title');
-        if (capTitle) capTitle.textContent = title;
-        const capNum = photoEls[i].el.querySelector('.ph-caption span:last-child');
-        if (capNum) capNum.innerHTML = `${String(i + 1).padStart(2, '0')}&thinsp;/&thinsp;${String(list.length).padStart(2, '0')}`;
-      };
-    });
-  } catch(e) {}
-})();
+DEFS.forEach((d, i) => {
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = d.src;
+  img.alt = d.t;
+  photoEls[i].el.insertBefore(img, photoEls[i].el.firstChild);
+  const capTitle = photoEls[i].el.querySelector('.cap-title');
+  if (capTitle) capTitle.textContent = `${d.t} · inkjet print ${d.sz}cm · 2022`;
+  const capNum = photoEls[i].el.querySelector('.ph-caption span:last-child');
+  if (capNum) capNum.innerHTML = `&ensp;${String(i + 1).padStart(2, '0')}&thinsp;/&thinsp;${String(DEFS.length).padStart(2, '0')}`;
+});
 
 /* ── 스크롤 → 전진 ── */
+const clampZ = z => Math.max(NEAR_START, Math.min(MAX_Z, z));
 window.addEventListener('wheel', e => {
-  targetZ = Math.max(NEAR_START, Math.min(MAX_Z, targetZ + e.deltaY * 2.2));
-}, { passive: true });
+  if (lb.classList.contains('on')) return;
+  e.preventDefault();
+  const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+  targetZ = clampZ(targetZ + d * 2.6);
+}, { passive: false });
+/* 키보드 */
+const keys = {};
+window.addEventListener('keydown', e => {
+  const k = e.key;
+  if (['ArrowUp','ArrowDown','w','s','W','S','PageUp','PageDown',' '].includes(k)) { e.preventDefault(); keys[k.toLowerCase()] = 1; }
+  if (k === 'PageDown' || k === ' ') targetZ = clampZ(targetZ + 720);
+  if (k === 'PageUp') targetZ = clampZ(targetZ - 720);
+  if (k === 'Home') targetZ = NEAR_START;
+  if (k === 'End') targetZ = MAX_Z;
+});
+window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = 0; });
+/* 화면 버튼 · 진행 막대 */
+document.querySelectorAll('#mv button').forEach(b => {
+  let t = null;
+  const go = () => { targetZ = clampZ(targetZ + (+b.dataset.d) * 60); };
+  const on = e => { e.preventDefault(); e.stopPropagation(); go(); t = setInterval(go, 30); b.classList.add('on'); };
+  const off = () => { clearInterval(t); t = null; b.classList.remove('on'); };
+  b.addEventListener('pointerdown', on); ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, off));
+});
+document.getElementById('prog').addEventListener('click', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  targetZ = clampZ(NEAR_START + (MAX_Z - NEAR_START) * ((e.clientX - r.left) / r.width));
+});
+/* 사진 클릭: 멀면 그 앞까지 이동, 가까우면 크게 보기 */
+function focusPhoto(i){ targetZ = clampZ(DEFS[i].D + (DEFS[i].wall === 'l' ? 140 : 140) - 260); }
 
 /* ── 라이트박스 ── */
 const lb        = document.getElementById('lb');
@@ -465,9 +500,8 @@ window.addEventListener('mousemove', e => {
   const dx = e.clientX - mx, dy = e.clientY - my;
   if (Math.abs(dx) > 3 || Math.abs(dy) > 3) hasDragged = true;
   velX = dx * 0.025;
-  velY = dy * 0.012;
   offX = Math.max(-10, Math.min(10, offX + velX));
-  offY = Math.max(-6,  Math.min(6,  offY + velY));
+  targetZ = clampZ(targetZ - dy * 5);
   mx = e.clientX; my = e.clientY;
 });
 window.addEventListener('mouseup', () => { isDrag = false; });
@@ -482,15 +516,20 @@ window.addEventListener('touchmove', e => {
   const dx = e.touches[0].clientX - mx, dy = e.touches[0].clientY - my;
   if (Math.abs(dx) > 4 || Math.abs(dy) > 4) hasDragged = true;
   velX = dx * 0.025;
-  velY = dy * 0.012;
   offX = Math.max(-10, Math.min(10, offX + velX));
-  offY = Math.max(-6,  Math.min(6,  offY + velY));
+  targetZ = clampZ(targetZ - dy * 6);
   mx = e.touches[0].clientX; my = e.touches[0].clientY;
 }, { passive: true });
 window.addEventListener('touchend', () => { isDrag = false; });
 
 function animate() {
-  camZ += (targetZ - camZ) * 0.065;
+  if (keys['arrowup'] || keys['w']) targetZ = clampZ(targetZ + 34);
+  if (keys['arrowdown'] || keys['s']) targetZ = clampZ(targetZ - 34);
+  camZ += (targetZ - camZ) * 0.08;
+  const pr = (camZ - NEAR_START) / (MAX_Z - NEAR_START);
+  progBar.style.width = (Math.max(0, Math.min(1, pr)) * 100) + '%';
+  let near = 0; DEFS.forEach((d, i) => { if (d.D - 260 <= camZ) near = i; });
+  progN.textContent = String(near + 1).padStart(2, '0') + ' / ' + String(DEFS.length).padStart(2, '0');
 
   if (!isDrag) {
     velX *= 0.88;
