@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 <title>SET.OS — CCTV INTRUSION</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">
 {"imports":{
   "three":"https://unpkg.com/three@0.170.0/build/three.module.js",
@@ -257,7 +257,7 @@ body.nogl #nogl{display:block;}
 
 <div id="ret"><div class="c"></div><div class="k" id="ret-k">TRK 0000 0000</div></div>
 
-<div id="chbar"><div class="row"><div id="ch-n">01<small>/12</small></div><div><div id="ch-name">CAM-01 · SET</div><div id="ch-sub">GALLERY · OTHERS</div></div></div><div id="ch-dots"></div><div id="ch-help">눌러서 선택 · 다시 눌러 열기 Tap to select, again to open</div></div>
+<div id="chbar"><div class="row"><div id="ch-n">01<small>/12</small></div><div><div id="ch-name">CAM-06 · SET</div><div id="ch-sub">GALLERY · OTHERS</div></div></div><div id="ch-dots"></div><div id="ch-help">눌러서 선택 · 다시 눌러 열기 Tap to select, again to open</div></div>
 <div id="pop"><div class="win"><div class="bar"><span id="pop-t">—</span><span onclick="closePop()">[ X ]</span></div><canvas id="pop-c"></canvas><div class="info"><p id="pop-d"></p><div class="acts" id="pop-a"></div></div></div></div>
 <div id="case"><div class="box">
   <div class="hd"><span>ABOUT · SET / SET:INCLUSION</span><span>PROJECT INFO</span></div>
@@ -279,10 +279,10 @@ body.nogl #nogl{display:block;}
 <div id="off"></div>
 <div id="nogl">
   WEBGL UNAVAILABLE — DIRECT LINKS<br>
-  <a href="gallery1.html" target="_blank" rel="noopener">CAM-01 SET</a><br><a href="gallery2.html" target="_blank" rel="noopener">CAM-02 SET:INCLUSION</a><br>
-  <a href="measure.html" target="_blank" rel="noopener">CAM-03 MEASURE</a><br><a href="page-log.html" target="_blank" rel="noopener">CAM-04 LOG</a><br>
-  <a href="reference.html" target="_blank" rel="noopener">CAM-05 REFERENCE</a><br><a href="pilot.html" target="_blank" rel="noopener">CAM-06 PILOT</a><br>
-  <a href="portfolio-3d.html" target="_blank" rel="noopener">CAM-07 ARCHIVE.3D</a><br><a href="portfolio-3d2.html" target="_blank" rel="noopener">CAM-08 ARCHIVE.3D/2</a>
+  <a href="gallery1.html" target="_blank" rel="noopener">CAM-06 SET</a><br><a href="gallery2.html" target="_blank" rel="noopener">CAM-07 SET:INCLUSION</a><br>
+  <a href="measure.html" target="_blank" rel="noopener">CAM-09 MEASURE</a><br><a href="page-log.html" target="_blank" rel="noopener">CAM-11 LOG</a><br>
+  <a href="reference.html" target="_blank" rel="noopener">CAM-10 REFERENCE</a><br><a href="pilot.html" target="_blank" rel="noopener">CAM-03 PILOT</a><br>
+  <a href="portfolio-3d.html" target="_blank" rel="noopener">CAM-01 ARCHIVE.3D</a><br><a href="portfolio-3d2.html" target="_blank" rel="noopener">CAM-04 ARCHIVE.3D/2</a>
 </div>
 
 <script>
@@ -323,7 +323,7 @@ setInterval(()=>{
   const body=document.getElementById('chat-body'),f=document.getElementById('chat-f'),inp=document.getElementById('chat-i');
   function say(html,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;body.appendChild(d);while(body.children.length>12)body.removeChild(body.firstChild);}
   const MSG=[['obs#0284','"stand at the edge" — how many hits?'],['obs#1173','SET ∩ INCL = 32, confirmed'],['MEASURE','<b>DS-03</b> → 41 frames matched'],['obs#3485','the one measuring is on camera'],
-    ['obs#0912','cam-11 still dead'],['MEASURE','<b>KV-12</b> → 0 results · logged to NULL.LOG'],['obs#2207','breaking the rule = obeying it harder'],['obs#0284','suspended.']];
+    ['obs#0912','cam-12 still dead'],['MEASURE','<b>KV-12</b> → 0 results · logged to NULL.LOG'],['obs#2207','breaking the rule = obeying it harder'],['obs#0284','suspended.']];
   let k=0;function tick(){const [u,m]=MSG[k++%MSG.length];say(`<b>${u}</b> ${m}`);document.getElementById('chat-on').textContent=(3+(Math.random()*4|0))+' ONLINE';setTimeout(tick,2600+Math.random()*3200);}
   setTimeout(tick,1800);
   f.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();
@@ -456,23 +456,23 @@ const GREEN=0x8c96a8;
 
 /* ══ FEEDS (monitor definitions) ══ */
 const FEEDS=[
-  {id:'CAM-01',name:'SET',            sub:'GALLERY · OTHERS',  url:'gallery1.html',      img:'DSCF6071'},
-  {id:'CAM-02',name:'SET:INCLUSION',  sub:'GALLERY · SELF',    url:'gallery2.html',      img:'DSCF6074'},
-  {id:'CAM-03',name:'MEASURE',        sub:'QUERY THE GRAMMAR',      url:'measure.html',       img:'DSCF6077'},
-  {id:'CAM-04',name:'LOG',            sub:'PROCESS RECORD',         url:'page-log.html',      img:'DSCF6080'},
-  {id:'CAM-05',name:'REFERENCE',      sub:'SOURCE ARCHIVE',         url:'reference.html',     img:'DSCF6083'},
-  {id:'CAM-00',name:'SELF',           sub:'OBSERVER FILE · 관측자 기록', self:true, act:'self'},
-  {id:'CAM-06',name:'PILOT',          sub:'PILOT.EXP',              url:'pilot.html',         img:'DSCF6086'},
-  {id:'CAM-07',name:'ARCHIVE.3D',     sub:'SPATIAL INDEX',          url:'portfolio-3d.html',  img:'DSCF6073'},
-  {id:'CAM-08',name:'ARCHIVE.3D/2',   sub:'SPATIAL INDEX v2',       url:'portfolio-3d2.html', img:'DSCF6079'},
-  {id:'CAM-09',name:'SET ∩ INCLUSION', sub:'교집합 · 두 실험이 함께 통과시킨 사진', img:'DSCF6085', act:'inter'},
-  {id:'CAM-10',name:'ABOUT',          sub:'작업 설명 · STATEMENT',    act:'case',               img:'DSCF6087'},
-  {id:'CAM-11',name:'SIGNAL LOST',    sub:'NO CARRIER · 어음',          lost:true, url:'test.html'}
+  {id:'CAM-06',key:'CAM-01',name:'SET',            sub:'GALLERY · OTHERS',  url:'gallery1.html',      img:'DSCF6071'},
+  {id:'CAM-07',key:'CAM-02',name:'SET:INCLUSION',  sub:'GALLERY · SELF',    url:'gallery2.html',      img:'DSCF6074'},
+  {id:'CAM-09',key:'CAM-03',name:'MEASURE',        sub:'QUERY THE GRAMMAR',      url:'measure.html',       img:'DSCF6077'},
+  {id:'CAM-11',key:'CAM-04',name:'LOG',            sub:'PROCESS RECORD',         url:'page-log.html',      img:'DSCF6080'},
+  {id:'CAM-10',key:'CAM-05',name:'REFERENCE',      sub:'SOURCE ARCHIVE',         url:'reference.html',     img:'DSCF6083'},
+  {id:'CAM-02',key:'CAM-00',name:'SELF',           sub:'OBSERVER FILE · 관측자 기록', self:true, act:'self'},
+  {id:'CAM-03',key:'CAM-06',name:'PILOT',          sub:'PILOT.EXP',              url:'pilot.html',         img:'DSCF6086'},
+  {id:'CAM-01',key:'CAM-07',name:'ARCHIVE.3D',     sub:'SPATIAL INDEX',          url:'portfolio-3d.html',  img:'DSCF6073'},
+  {id:'CAM-04',key:'CAM-08',name:'ARCHIVE.3D/2',   sub:'SPATIAL INDEX v2',       url:'portfolio-3d2.html', img:'DSCF6079'},
+  {id:'CAM-05',key:'CAM-09',name:'SET ∩ INCLUSION', sub:'교집합 · 두 실험이 함께 통과시킨 사진', img:'DSCF6085', act:'inter'},
+  {id:'CAM-08',key:'CAM-10',name:'ABOUT',          sub:'작업 설명 · STATEMENT',    act:'case',               img:'DSCF6087'},
+  {id:'CAM-12',key:'CAM-11',name:'SIGNAL LOST',    sub:'NO CARRIER · 어음',          lost:true, url:'test.html'}
 ];
 // 배치 순서: gallery1·gallery2·교집합·about 가운데, 3D 아카이브는 구석
 {const ORD=isMob?['CAM-07','CAM-09','CAM-08','CAM-05','CAM-01','CAM-03','CAM-04','CAM-02','CAM-06','CAM-00','CAM-10','CAM-11']
                 :['CAM-07','CAM-00','CAM-06','CAM-08','CAM-09','CAM-01','CAM-02','CAM-10','CAM-03','CAM-05','CAM-04','CAM-11'];
- FEEDS.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));}
+ FEEDS.sort((a,b)=>ORD.indexOf(a.key)-ORD.indexOf(b.key));}
 
 /* ══ ROOM ══ */
 // floor grid
@@ -923,12 +923,12 @@ FEEDS.forEach((f,i)=>{
   const ov=makeOverlay(f);
   const mat=new THREE.ShaderMaterial({vertexShader:screenVS,fragmentShader:screenFS,
     uniforms:{uT:U.uT,map:{value:null},map1:{value:null},map2:{value:null},uOver:{value:ov.tex},uSeed:{value:i*7.31},uHover:{value:0},uHack:{value:0},
-      uVL:{value:0},uPower:{value:0},uType:{value:f.self?1:f.lost?2:0},uHas:{value:f.lost?1:0},uDim:{value:0},uMode:{value:({'CAM-01':1,'CAM-02':2,'CAM-03':3,'CAM-04':4,'CAM-05':5,'CAM-06':6,'CAM-07':7,'CAM-08':8,'CAM-09':9,'CAM-10':10})[f.id]||0},uDepth:{value:MW*0.85},uSz:{value:new THREE.Vector2(MW,MH)}}});
+      uVL:{value:0},uPower:{value:0},uType:{value:f.self?1:f.lost?2:0},uHas:{value:f.lost?1:0},uDim:{value:0},uMode:{value:({'CAM-01':1,'CAM-02':2,'CAM-03':3,'CAM-04':4,'CAM-05':5,'CAM-06':6,'CAM-07':7,'CAM-08':8,'CAM-09':9,'CAM-10':10})[f.key]||0},uDepth:{value:MW*0.85},uSz:{value:new THREE.Vector2(MW,MH)}}});
   const scr=new THREE.Mesh(new THREE.PlaneGeometry(MW,MH),mat);scr.position.z=0.001;grp.add(scr);
   const m={f,i,grp,scr,mat,ov,edge:ed,led,led2,lip,state:0,hack:0,c,r,hoverT:0};
   scr.userData.m=m;
   wall.add(grp);monitors.push(m);
-  getVid(f.id,(vt)=>{mat.userData.vid=1;mat.uniforms.uMode.value=-1;if(f.lost)mat.uniforms.uVL.value=1;mat.uniforms.map.value=vt;mat.uniforms.map1.value=vt;mat.uniforms.map2.value=vt;mat.uniforms.uHas.value=1;},null);
+  getVid(f.key,(vt)=>{mat.userData.vid=1;mat.uniforms.uMode.value=-1;if(f.lost)mat.uniforms.uVL.value=1;mat.uniforms.map.value=vt;mat.uniforms.map1.value=vt;mat.uniforms.map2.value=vt;mat.uniforms.uHas.value=1;},null);
   if(f.img){const b0=IMG_LIST.indexOf(f.img);
     getTex(f.img,t=>{if(!mat.userData.vid){mat.uniforms.map.value=t;}mat.uniforms.uHas.value=1;});
     getTex(IMG_LIST[(b0+5)%IMG_LIST.length],t=>{mat.uniforms.map1.value=t;});
@@ -1377,7 +1377,7 @@ function arcBand(halfW,h,y,rOff,texW,texH){
     // dot-matrix underlay
     x.fillStyle='rgba(140,150,168,.08)';for(let i=0;i<W;i+=8)for(let j=14;j<H-10;j+=8)x.fillRect(i,j,3,3);
     x.font="500 54px 'Consolas','Malgun Gothic',monospace";x.textBaseline='middle';x.fillStyle='#a4b0c4';
-    const msg='[공지 NOTICE] 영상정보 열람 시 열람대장 기록 필수 · Log all viewing     CH 12 운용 중 · 녹화 정상 · 12 CH RECORDING     저장장치 사용률 71% · STORAGE 71%     CAM-11 신호 없음 · NO SIGNAL — 유지보수 요청 접수 · MAINTENANCE REQUESTED     무단 반출 적발 시 조치 · UNAUTHORIZED EXPORT PROHIBITED     ';
+    const msg='[공지 NOTICE] 영상정보 열람 시 열람대장 기록 필수 · Log all viewing     CH 12 운용 중 · 녹화 정상 · 12 CH RECORDING     저장장치 사용률 71% · STORAGE 71%     CAM-12 신호 없음 · NO SIGNAL — 유지보수 요청 접수 · MAINTENANCE REQUESTED     무단 반출 적발 시 조치 · UNAUTHORIZED EXPORT PROHIBITED     ';
     let px=0;const mw=x.measureText(msg).width;while(px<W){x.fillText(msg,px,H/2+2);px+=mw;}
     tk.tex.needsUpdate=true;};
   drawTk();document.fonts&&document.fonts.ready.then(drawTk);
@@ -1705,7 +1705,7 @@ camera.position.set(0,3.4,baseZ+3);let introT=-1;
 const AMB=[
   ['heartbeat 200 OK · 12/12 nodes',null],['motion detected · zone B · conf 0.71',null],['pkt 3485/s · jitter 23.3ms',null],
   ['face match OBSERVER · 0.48','wr'],['instruction #0284 executed: “stand at the edge”',null],['the measurer is measured.','kr'],
-  ['archive DSCF6421 indexed · 001/6422',null],['gaze suspended · timer ∞','kr'],['retry cam-11 … timeout','er'],['SET ∩ SET:INCLUSION = 30',null]
+  ['archive DSCF6421 indexed · 001/6422',null],['gaze suspended · timer ∞','kr'],['retry cam-12 … timeout','er'],['SET ∩ SET:INCLUSION = 30',null]
 ];
 function ambient(){if(!leaving){const a=AMB[Math.random()*AMB.length|0];log(a[0],a[1]);}setTimeout(ambient,1600+Math.random()*2600);}
 function start(){
@@ -1882,17 +1882,17 @@ loop();
 @media (max-width:760px){.rm .c{font-size:10px;letter-spacing:1px}.rm .tl,.rm .bl{left:12px}.rm .tr,.rm .br{right:12px}#rm-lost .imgs{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}}
 </style>
 <div class="rm" id="rm-self"><canvas class="full" id="sf-c"></canvas>
-  <div class="c tl rec">CAM-00 · SELF</div><div class="c tr" id="sf-ts"></div>
+  <div class="c tl rec">CAM-02 · SELF</div><div class="c tr" id="sf-ts"></div>
   <div class="c bl" id="sf-st"></div><div class="c br x" data-x>[ESC] EXIT</div>
   <div class="stamp" id="sf-v" style="border-color:var(--amb);color:var(--amb)"></div><div class="sub" id="sf-sub"></div>
   <div class="crt"></div><canvas class="nz"></canvas></div>
 <div class="rm" id="rm-rej"><img class="full" id="rj-i" alt=""><div class="half" style="left:0" id="rj-p"></div><div class="half" style="right:0" id="rj-n"></div>
-  <div class="c tl rec" id="rj-id">CAM-09 · PLAYBACK</div><div class="c tr" id="rj-c"></div>
+  <div class="c tl rec" id="rj-id">CAM-05 · PLAYBACK</div><div class="c tr" id="rj-c"></div>
   <div class="c bl" id="rj-dir"></div><div class="c br x" data-x>[ESC] EXIT</div>
   <div class="stamp" id="rj-s">REJECTED</div><div class="sub" id="rj-r"></div>
   <div class="crt"></div><canvas class="nz"></canvas></div>
 <div class="rm" id="rm-lost"><canvas class="full" id="ls-c"></canvas><img id="ls-wi" alt=""><div class="c" id="ls-wc" style="left:22px;right:22px;top:auto;bottom:118px;font-size:11px;letter-spacing:1px;opacity:0"></div><div class="imgs" id="ls-im"></div>
-  <div class="c tl rec">CAM-11 · SIGNAL LOST</div><div class="c tr" id="ls-ts"></div>
+  <div class="c tl rec">CAM-12 · SIGNAL LOST</div><div class="c tr" id="ls-ts"></div>
   <div class="c bl" id="ls-wst" style="bottom:18px"></div><div class="c tl" id="ls-p" style="top:42px;font-size:11px;line-height:1.7;opacity:.75"></div><div class="c br x" data-x>[ESC] EXIT</div>
   <div class="word" id="ls-w"></div><div class="nc" id="ls-nc">NO CARRIER</div>
   <form id="ls-f" autocomplete="off"><span>&gt;</span><input id="ls-i" maxlength="30" placeholder="신호를 보내 보세요 / Send a signal" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"><span class="go" id="ls-go" hidden>MEASURE ▶</span></form>
@@ -2113,6 +2113,14 @@ button{box-shadow:none}
 #chat{background:linear-gradient(#22282c,#171b1e)!important}
 #chat button,#about-btn,#gv-lg button{background:linear-gradient(#8b959d,#5d666d 50%,#4b535a 51%,#5f686f)!important;color:#0d1114!important;border:1px solid #2a3035!important;font-weight:700!important;text-shadow:0 1px 0 rgba(255,255,255,.25)!important}
 #gv-strip .cl2{background:linear-gradient(#a81d14,#6e0f0a)!important;border-color:#3d0805!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+
+#tgt{font-family:'Malgun Gothic','Apple SD Gothic Neo','Pretendard',sans-serif!important;font-weight:700!important;font-size:22px!important;color:#e3eaee!important;text-shadow:0 1px 3px rgba(0,0,0,.9)!important}
+#tgt-s{font-family:'Malgun Gothic','Apple SD Gothic Neo','Pretendard',sans-serif!important;font-weight:500!important;font-size:12px!important;color:#aab7bd!important;text-shadow:0 1px 3px rgba(0,0,0,.9)!important;margin-top:7px!important}
+@media(max-width:767px){#tgt{font-size:17px!important}#tgt-s{font-size:11px!important}}
+
+#tgt{font-family:'Barlow Condensed','IBM Plex Sans KR',sans-serif!important;font-weight:600!important;font-size:30px!important;letter-spacing:.06em!important;color:#e6eef1!important}
+#tgt-s{font-family:'IBM Plex Sans KR','Barlow Condensed',sans-serif!important;font-weight:500!important;font-size:12.5px!important;letter-spacing:.04em!important;color:#a9b8be!important}
+@media(max-width:767px){#tgt{font-size:22px!important}#tgt-s{font-size:11px!important}}
 </style>
 <div class="rm" id="rm-inter"><div class="bg"></div>
   <div class="lay">
@@ -2123,7 +2131,7 @@ button{box-shadow:none}
     <div class="cam" id="it-m"><div class="cv" id="it-cv"><img id="it-i" alt=""><div class="ra a" id="it-ra"></div><div class="ra b" id="it-rb"></div><div class="ix" id="it-ix"><i></i></div><div id="it-wds"></div><div class="lock a" id="it-la"><b></b><b></b><b></b><b></b><i></i></div><div class="lock" id="it-lb"><b></b><b></b><b></b><b></b><i></i></div></div><div class="tint"></div><div class="band" id="it-band"></div><canvas class="grain" id="it-gn" width="200" height="120"></canvas><div class="lbx t"></div><div class="lbx b"></div><div class="cap" id="it-cap"></div><span class="zm" id="it-zm">ZOOM 1.00×</span><canvas class="nzc" id="it-nz" width="160" height="100"></canvas>
       <span class="k" style="left:12px;top:12px;border-width:2px 0 0 2px"></span><span class="k" style="right:12px;top:12px;border-width:2px 2px 0 0"></span>
       <span class="k" style="left:12px;bottom:12px;border-width:0 0 2px 2px"></span><span class="k" style="right:12px;bottom:12px;border-width:0 2px 2px 0"></span>
-      <span class="o" style="left:42px;top:16px" id="it-o1">CAM-09</span><span class="o r" style="right:42px;top:16px">● REC</span>
+      <span class="o" style="left:42px;top:16px" id="it-o1">CAM-05</span><span class="o r" style="right:42px;top:16px">● REC</span>
       <span class="o tc" style="left:42px;bottom:16px" id="it-o2"></span><span class="o" style="right:42px;bottom:16px" id="it-o3"></span>
       <div class="ch"></div>
       <div class="scan" id="it-scan"></div><div class="grant" id="it-gr">교차 확인 Matched · A ∩ B</div>
@@ -2134,7 +2142,7 @@ button{box-shadow:none}
       <div class="pn" id="pn-x"><header>PACKET <em>F.06</em><span>RX</span></header><div class="hexp" id="it-hx"></div></div>
     </div>
   </div>
-  <div class="h htl"><div class="t1">CAM-09</div><div>SET ∩ INCLUSION · <b id="it-c"></b></div></div>
+  <div class="h htl"><div class="t1">CAM-05</div><div>SET ∩ INCLUSION · <b id="it-c"></b></div></div>
   <div class="h htr"><div class="rec"><i></i>REC</div><div class="ts"><span id="it-ts"></span><span class="dt"> · </span><span class="x" data-x>[ESC] EXIT</span></div></div>
   <div class="h hbl"><div class="log" id="it-log"></div></div>
   <div class="h hbr"><div class="tgt" id="it-tg"></div><div class="tgs" id="it-tgs"></div><div class="tl" id="it-tl"></div></div>
@@ -2215,7 +2223,7 @@ function openSelf(){open('rm-self');sfOpen=performance.now();sfLine=-1;$('sf-v')
 const rj={list:[],i:0,tm:0,stop(){clearInterval(this.tm)},start(){this.stop();this.tm=setInterval(()=>this.go(1),3200)},
   go(dl,user){if(!this.list.length)return;this.i=(this.i+dl+this.list.length)%this.list.length;const p=this.list[this.i],im=$('rj-i');
     im.style.opacity=0;setTimeout(()=>{im.src=p.filename;im.style.opacity=1},120);static_($('rm-rej'),180);
-    $('rj-id').textContent=`CAM-09 · ${p.id||'—'}`;$('rj-dir').textContent=p.dir?'DIR '+p.dir:'DIR —';$('rj-c').textContent=`${now()}\n${String(this.i+1).padStart(4,'0')} / ${this.list.length.toLocaleString()} REJECTED`;
+    $('rj-id').textContent=`CAM-05 · ${p.id||'—'}`;$('rj-dir').textContent=p.dir?'DIR '+p.dir:'DIR —';$('rj-c').textContent=`${now()}\n${String(this.i+1).padStart(4,'0')} / ${this.list.length.toLocaleString()} REJECTED`;
     $('rj-r').textContent=String(p.reason||'사유 없음').replace(/`/g,'').split(/\n-+\n/)[0];
     const s=$('rj-s');s.classList.remove('on');setTimeout(()=>{void s.offsetWidth;s.classList.add('on')},500);if(user)this.start()}};
 $('rj-c').style.whiteSpace='pre';
@@ -2366,7 +2374,7 @@ function showI(k){const L=IT.list;if(!L.length)return;IT.i=(k+L.length)%L.length
   const bars=[...$('it-ck').querySelectorAll('.bb b')];
   $('it-vs').textContent=`${String(IT.i+1).padStart(2,'0')}/${L.length}`;$('it-f1s').textContent=`A∩B = ${L.length}`;
   const memo=memoMain(p.reason);$('it-log').innerHTML='';
-  typeLog([`<span style="opacity:.55">${addr()}  조회 cam-09 · frame ${esc(p.id||'')}</span>`]);
+  typeLog([`<span style="opacity:.55">${addr()}  조회 cam-05 · frame ${esc(p.id||'')}</span>`]);
   scramble($('it-tg'),p.id||'',900);$('it-tgs').innerHTML=`<b>${V}</b> · ${memo?esc(memo.length>40?memo.slice(0,40)+'…':memo):'A ∩ B'}`;
   $('it-c').textContent=`${String(IT.i+1).padStart(2,'0')} / ${L.length}`;document.querySelectorAll('#it-tl span').forEach((s2,n)=>s2.classList.toggle('on',n===IT.i));
   // 1.3s → B 로 밀고 들어감 (B 로 찍었다)
