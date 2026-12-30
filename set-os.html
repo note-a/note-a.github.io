@@ -1282,8 +1282,12 @@ function makePanel(kind,w,h,opt){
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:false}));
   const grp=new THREE.Group();grp.add(mesh);
   // 하우징: 깊은 금속 케이스 + 앞으로 튀어나온 프레임 + 볼트 + 유리 + 거치 암
-  const FR=0.07,FD=0.09;
-  const back=new THREE.Mesh(new THREE.BoxGeometry(w+FR*2,h+FR*2,0.26),STEEL(0x30373c,.5,.35));back.position.z=-0.14;grp.add(back);
+  const FR=0.09,FD=0.17;
+  const back=new THREE.Mesh(new THREE.BoxGeometry(w+FR*2,h+FR*2,0.6),STEEL(0x30373c,.5,.35));back.position.z=-0.31;grp.add(back);
+  // 옆면 발광 띠 (두께가 보이게)
+  [-1,1].forEach(sd=>{const st=new THREE.Mesh(new THREE.PlaneGeometry(0.5,h*.92),new THREE.MeshBasicMaterial({color:0x5ec9c0,transparent:true,opacity:.22,side:THREE.DoubleSide}));st.rotation.y=Math.PI/2;st.position.set(sd*(w/2+FR+0.002),0,-0.3);grp.add(st);
+    const ln=new THREE.Mesh(new THREE.PlaneGeometry(0.02,h*.92),new THREE.MeshBasicMaterial({color:0x9fe8e0,side:THREE.DoubleSide}));ln.rotation.y=Math.PI/2;ln.position.set(sd*(w/2+FR+0.003),0,-0.06);grp.add(ln);});
+  const topL=new THREE.Mesh(new THREE.PlaneGeometry(w+FR*2,0.6),new THREE.MeshBasicMaterial({color:0x7a8790,transparent:true,opacity:.35,side:THREE.DoubleSide}));topL.rotation.x=-Math.PI/2;topL.position.set(0,h/2+FR+0.002,-0.31);grp.add(topL);
   const frMat=STEEL(0x6a747c,.33,.7);
   [[0,h/2+FR/2,w+FR*2,FR],[0,-h/2-FR/2,w+FR*2,FR],[-w/2-FR/2,0,FR,h],[w/2+FR/2,0,FR,h]].forEach(([x0,y0,bw,bh])=>{
     const b=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,FD),frMat);b.position.set(x0,y0,FD/2-0.01);grp.add(b);});
@@ -1326,12 +1330,12 @@ function drawPanel(p,t){
       const sgn=side==='L'?-1:1;
       const SC=0.78;
       const s=sgn*(1.5*(MW+GX)+MW/2+GX*0.7+PW*SC/2);
-      const th=s/ARC_R,Rr=ARC_R-0.1;
+      const th=s/ARC_R*0.99,Rr=ARC_R-0.45;
       const defs=PANEL_DEFS[side],total=defs.reduce((a,d)=>a+d[1],0)*SC+(defs.length-1)*0.1;
       let y=(WALL_TOP+WALL_BOT)/2+total/2;
       defs.forEach(([kind,h,opt])=>{
         const p=makePanel(kind,PW,h,opt);p.grp.scale.setScalar(SC);
-        p.grp.position.set(Math.sin(th)*Rr,y-h*SC/2,ARC_Z-Math.cos(th)*Rr);p.grp.rotation.y=-th;
+        const k=defs.indexOf(defs.find(d=>d[0]===kind));p.grp.position.set(Math.sin(th)*Rr,y-h*SC/2,ARC_Z-Math.cos(th)*Rr+(k%2?0.25:-0.05));p.grp.rotation.y=-th-sgn*0.22;p.grp.rotation.x=(k%2?-1:1)*0.05;
         scene.add(p.grp);y-=h*SC+0.1;
       });
     });
