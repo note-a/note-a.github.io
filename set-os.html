@@ -814,7 +814,7 @@ void main(){
   l=smoothstep(.03,1.,l);l=pow(l,1.12);
   float n=h(uv*vec2(800.,500.)+fract(uT*13.))-.5;
   l+=n*(.018+uHack*.25);
-  float l0=dot(c,vec3(.299,.587,.114));vec3 col=l0>.002?c*(l/l0):vec3(l);col=mix(vec3(l),col,uType>1.5?0.:.6)*vec3(.95,1.,1.04)*.9;
+  float l0=dot(c,vec3(.299,.587,.114));vec3 col=l0>.002?c*(l/l0):vec3(l);col=vec3(l)*.92;
   col*=1.-.18*smoothstep(.45,.75,length(cc));
   col*=mix(1.,.45,uDim);
   col+=uHover*vec3(0.044,0.05,0.058);
