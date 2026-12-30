@@ -762,7 +762,7 @@ void main(){
     if(abs(uMode-3.)<.5){z=.62+.22*(.5+.5*sin(tq*.25+uSeed));}
     vec2 fuv=(q-.5)*z+.5+pan;
     fuv+=(vec2(h1(floor(uT*10.)+uSeed),h1(floor(uT*10.)+uSeed+9.))-.5)*.0016;
-    if(uMode<-.5){fuv=uv;ph=.5;}
+    if(uMode<-.5){fuv=uv;ph=.5;idx=0.;}
     // timelapse on LOG: fast stuttering cycle
     if(abs(uMode-4.)<.5){float tl=floor(uT*3.);idx=mod(tl,3.);fuv+=vec2(h1(tl)-.5,h1(tl+3.)-.5)*.06;ph=.5;}
     // mosaic on PILOT
@@ -931,8 +931,8 @@ FEEDS.forEach((f,i)=>{
   getVid(f.key,(vt)=>{mat.userData.vid=1;mat.uniforms.uMode.value=-1;if(f.lost)mat.uniforms.uVL.value=1;mat.uniforms.map.value=vt;mat.uniforms.map1.value=vt;mat.uniforms.map2.value=vt;mat.uniforms.uHas.value=1;},()=>{mat.userData.noVid=1;if(mat.userData.img){mat.uniforms.map.value=mat.userData.img;mat.uniforms.uHas.value=1;}});
   if(f.img){const b0=IMG_LIST.indexOf(f.img);
     getTex(f.img,t=>{mat.userData.img=t;if(mat.userData.noVid){mat.uniforms.map.value=t;mat.uniforms.uHas.value=1;}});
-    getTex(IMG_LIST[(b0+5)%IMG_LIST.length],t=>{mat.uniforms.map1.value=t;});
-    getTex(IMG_LIST[(b0+11)%IMG_LIST.length],t=>{mat.uniforms.map2.value=t;});}
+    getTex(IMG_LIST[(b0+5)%IMG_LIST.length],t=>{if(!mat.userData.vid)mat.uniforms.map1.value=t;});
+    getTex(IMG_LIST[(b0+11)%IMG_LIST.length],t=>{if(!mat.userData.vid)mat.uniforms.map2.value=t;});}
   if(f.lost){const t=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);t.needsUpdate=true;mat.uniforms.map.value=t;}
 });
 
