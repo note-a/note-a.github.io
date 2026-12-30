@@ -250,7 +250,7 @@ body.nogl #nogl{display:block;}
   <div id="tag">Instructions, coerced body, suspended gaze.</div>
 </div>
 <div class="hud" id="hc"><div id="hc-t"></div><div id="hc-s"></div></div>
-<div class="hud" id="h-br"><div id="tgt">선택된 채널 없음 No channel</div><div id="tgt-s">채널 위에 커서를 올리면 정보가 표시됩니다 / Hover a channel for info</div></div>
+<div id="h-br"><div class="dh"><span id="tgt">선택된 채널 없음 No channel</span><span id="tgt-t"></span></div><div class="db"><div id="tgt-s">채널 위에 커서를 올리면 정보가 표시됩니다 / Hover a channel for info</div><ol id="tgt-r"></ol></div></div>
 <div class="hud" id="h-help">드래그·스크롤: 시점 이동 Drag/Scroll: Look &nbsp;/&nbsp; 화면 클릭: 채널 열기 Click: Open channel</div>
 <div class="hud" id="h-l">THE MEASURER IS MEASURED · SUSPENDED GAZE</div>
 <div class="hud" id="h-r">12 FEEDS · 1 OBSERVER · 0 EXIT</div>
@@ -852,7 +852,12 @@ void main(){
   if(uType>1.5){float nz=h(floor(uv*vec2(400.,250.))+floor(uT*30.))*.8;float roll=step(.82,fract(uv.y*3.-uT*.7));l=uVL>.5?mix(l*1.1,nz,.38+.3*roll+.25*step(.93,h(vec2(floor(uT*8.),1.)))):nz;}
   l=smoothstep(.03,1.,l);l=pow(l,1.12);
   float n=h(uv*vec2(800.,500.)+fract(uT*13.))-.5;
-  l+=n*(.018+uHack*.25);
+  l+=n*(.075+uHack*.25);
+  // 노이즈: 가로 줄 잡음 · 흐르는 밴드 · 가끔 튀는 줄
+  float rowN=h(vec2(floor(uv.y*240.),floor(uT*24.)+uSeed))-.5;l+=rowN*.035;
+  float band=smoothstep(.0,.06,fract(uv.y*.6-uT*.11+uSeed))*smoothstep(.14,.06,fract(uv.y*.6-uT*.11+uSeed));l+=band*.05;
+  float tr2=step(.985,h(vec2(floor(uv.y*60.),floor(uT*12.)+uSeed*3.)));l=mix(l,h(uv*vec2(300.,4.)+uT)*.7,tr2*.6);
+  l+=(h(uv*vec2(1200.,700.)+fract(uT*31.))-.5)*.05;
   float l0=dot(c,vec3(.299,.587,.114));vec3 col=l0>.002?c*(l/l0):vec3(l);col=vec3(mix(.3,l,.62))*.74*vec3(1.02,1.,1.0);
   col*=1.-.18*smoothstep(.45,.75,length(cc));
   col*=mix(1.,.45,uDim);
@@ -1594,12 +1599,16 @@ function setHover(m){
   window.topoSet&&window.topoSet(m?m.i:-1);
   if(m){
     m.state=1;m.hack=1;m.hoverT=performance.now();drawOverlay(m,U.uT.value,true);
-    tgt.textContent=`${m.f.id} · ${m.f.name}`;tgt.classList.add('on');tgtS.textContent=m.f.sub;
+    tgt.textContent=`${m.f.id} · ${m.f.name}`;tgt.classList.add('on');tgtS.innerHTML=`채널 <b>${m.f.id}</b> 영상정보를 조회합니다. <span class="en">Viewing channel feed.</span>`;
+    {const d=new Date(),p2=n=>String(n).padStart(2,'0');document.getElementById('tgt-t').textContent=`${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+     const st=m.f.lost?'<em>신호 없음</em> <span class="en">No signal</span>':m.f.self?'관측자 본인 <span class="en">Observer</span>':'수신 중 <span class="en">Receiving</span>';
+     document.getElementById('tgt-r').innerHTML=`<li>분류 ${m.f.sub}</li><li>상태 ${st}</li><li>${m.f.url||m.f.act?'클릭하여 열람 <span class="en">Click to open.</span>':'열람 불가 <span class="en">Read-only.</span>'}</li>`;}
+    document.getElementById('h-br').classList.add('show');
     HACK.forEach((fn,k)=>setTimeout(()=>{if(hover===m)log(fn(m),k===2?'ok':null);},k*120));
     if(m.f.self)setTimeout(()=>log('주의: 관측자 프로필과 일치 (0.48)','wr'),380);
     if(m.f.lost)setTimeout(()=>log('신호 없음 — 장비 응답 없음 / No signal','er'),380);
     fin.uniforms.uShock.value=0.3;
-  }else{tgt.textContent='선택된 채널 없음 No channel';tgt.classList.remove('on');tgtS.textContent=isTouch?'채널을 눌러 선택 / Tap a channel':'채널 위에 커서를 올리면 정보가 표시됩니다 / Hover a channel for info';}
+  }else{document.getElementById('h-br').classList.remove('show');tgt.textContent='선택된 채널 없음 No channel';tgt.classList.remove('on');tgtS.textContent=isTouch?'채널을 눌러 선택 / Tap a channel':'채널 위에 커서를 올리면 정보가 표시됩니다 / Hover a channel for info';}
 }
 let pHover=null;
 function setPHover(p,u){
@@ -1614,7 +1623,7 @@ function setPHover(p,u){
       log(`mount ${p.opt.name.toLowerCase().replace(/ /g,'_')} … ok`,'ok');}
     else{tgt.textContent=({inter:'F.01 · 교차 분석',contour:'F.02 · 밀도 분포',data:'F.03 · DATA',radar:'F.04 · 형태 지표',analysis:'F.04 · 판정 현황'})[p.kind]||'';tgt.classList.add('on');tgtS.textContent='READ-ONLY TELEMETRY';}
   }
-  if(!p&&prev&&!hover){ret.classList.remove('lock');tgt.textContent='선택된 채널 없음 No channel';tgt.classList.remove('on');tgtS.textContent=isTouch?'채널을 눌러 선택 / Tap a channel':'채널 위에 커서를 올리면 정보가 표시됩니다 / Hover a channel for info';}
+  if(!p&&prev&&!hover){ret.classList.remove('lock');document.getElementById('h-br').classList.remove('show');tgt.textContent='선택된 채널 없음 No channel';tgt.classList.remove('on');tgtS.textContent=isTouch?'채널을 눌러 선택 / Tap a channel':'채널 위에 커서를 올리면 정보가 표시됩니다 / Hover a channel for info';}
 }
 const PDESC={
   inter:['F.01 · 교차 분석','SET ∩ SET:INCLUSION — instructions drawn from others\' photographs meet those drawn from my own. The overlap, |A∩B| = 32, is what this work tracks.'],
@@ -2167,6 +2176,22 @@ html,body,body *:not(svg):not(path){font-family:'IBM Plex Sans Condensed','IBM P
 #tgt{font-family:'IBM Plex Sans Condensed','IBM Plex Sans KR',sans-serif!important;font-weight:600!important;font-size:30px!important;letter-spacing:.02em!important;color:#e8eef0!important;text-shadow:0 2px 6px rgba(0,0,0,.9)!important}
 #tgt-s{font-family:'IBM Plex Sans KR','IBM Plex Sans Condensed',sans-serif!important;font-weight:500!important;font-size:13px!important;letter-spacing:.08em!important;color:#b3bfc4!important;text-shadow:0 1px 4px rgba(0,0,0,.9)!important}
 @media(max-width:767px){#tgt{font-size:22px!important}#tgt-s{font-size:11px!important}}
+
+/* ═══ 채널 정보 대화상자 (보안 서약창 양식) ═══ */
+#h-br{display:none!important;position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);z-index:60;width:min(460px,88vw);pointer-events:none;
+  background:#0d1012;border:1px solid #5d676e;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 24px rgba(0,0,0,.7)}
+#h-br.show{display:block!important}
+#h-br .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;background:linear-gradient(#59636b,#3a4248 55%,#2c3237);border-bottom:1px solid #1c2125}
+#h-br #tgt{font-family:'IBM Plex Sans KR','IBM Plex Sans Condensed',sans-serif!important;font-size:14px!important;font-weight:600!important;letter-spacing:0!important;color:#eef3f5!important;text-shadow:0 1px 0 rgba(0,0,0,.6)!important;line-height:1.3}
+#h-br #tgt-t{font:600 13px 'IBM Plex Sans Condensed','IBM Plex Sans KR',sans-serif;color:#e3eaee;white-space:nowrap}
+#h-br .db{padding:14px 16px 16px;font-family:'IBM Plex Sans KR','IBM Plex Sans Condensed',sans-serif}
+#h-br #tgt-s{font-size:13px!important;font-weight:400!important;letter-spacing:0!important;color:#c9d2d6!important;text-shadow:none!important;margin:0!important;line-height:1.6}
+#h-br #tgt-s b{color:#ff6a5c;font-weight:700}
+#h-br ol{margin:10px 0 0 18px;padding:0;font-size:12.5px;color:#c9d2d6;line-height:1.85}
+#h-br em{font-style:normal;color:#ff6a5c;font-weight:700}
+#h-br .en{color:#7c878d}
+
+#hc{display:none!important}
 </style>
 <div class="rm" id="rm-inter"><div class="bg"></div>
   <div class="lay">
