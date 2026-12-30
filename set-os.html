@@ -228,7 +228,7 @@ body.nogl #nogl{display:block;}
 </style>
 </head>
 <body>
-<div id="gv-strip"><b class="cls">대외비 RESTRICTED</b><span class="msg">인가된 사용자만 접속 · 모든 기록 감사 Authorized only · All access audited</span><span class="sp"></span><span class="ses">사용자 <b>observer</b> · 등급 Level 2 · 접속 IP 10.0.24.1 · 세션 Session <b id="gv-t">30:00</b></span></div>
+<div id="gv-strip"><span class="msg">인가된 사용자만 접속 · 모든 기록 감사 Authorized only · All access audited</span><span class="sp"></span><span class="ses">사용자 <b>observer</b> · 등급 Level 2 · 접속 IP 10.0.24.1 · 세션 Session <b id="gv-t">30:00</b></span></div>
 <div id="gv-foot">SET-ARCHIVE 통합영상관제 아카이브 시스템 v2.6 · 무단 열람·복제·반출 금지 · 시스템 운영 문의 내선 2207</div>
 <canvas id="gl"></canvas>
 <div id="vig"></div><div class="crt"></div><div id="tape"></div><div id="shadeT"></div><div id="shadeB"></div>
@@ -2499,7 +2499,7 @@ window.ROOMS={openSelf,openRej,openLost,openInter};
 })();
 </script>
 <script>(()=>{let s=1800;const e=document.getElementById('gv-t');setInterval(()=>{s=s>0?s-1:1800;if(e)e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
-['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>s=1800,{passive:true}))})();</script><div id="gv-wm"><div></div></div><div id="gv-cb">대외비 RESTRICTED</div>
+['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>s=1800,{passive:true}))})();</script><div id="gv-wm"><div></div></div>
 <div id="gv-lg"><canvas id="gv-ns"></canvas><div class="bx"><div class="hd"><span>보안 서약 및 접속 확인 Security Pledge</span><span id="gv-lgt"></span></div><div class="bd">
 <div class="ov"><div class="ovh"><span>열람 대상 · SET</span><span>SUBJECT OF RECORD</span></div>
 <p>수집 대상은 온라인 갤러리, 작업 아카이브, 작가 도록에 게시된 사진이다. 각 사진은 작가의 이름과 서사를 지운 채 형태·구조·표면의 정보로만 등록된다.</p>
@@ -2524,7 +2524,7 @@ window.ROOMS={openSelf,openRej,openLost,openInter};
 })();</script>
 <script>(()=>{const p=n=>String(n).padStart(2,'0');const d=new Date();const ts=d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
 const s='observer  10.0.24.1  '+ts;const w=document.querySelector('#gv-wm div');w.innerHTML=Array(260).fill('<span>'+s+'</span>').join('');
-const st=document.getElementById('gv-strip');if(st){st.insertAdjacentHTML('beforeend','<b class="cl2">대외비 RESTRICTED</b>');const m=st.querySelector('.msg');if(m)m.insertAdjacentHTML('beforebegin','<span class="doc">문서번호 SET-'+d.getFullYear()+'-'+p(d.getMonth()+1)+p(d.getDate())+'-0412</span>')}
+const st=document.getElementById('gv-strip');if(st){const m=st.querySelector('.msg');if(m)m.insertAdjacentHTML('beforebegin','<span class="doc">문서번호 SET-'+d.getFullYear()+'-'+p(d.getMonth()+1)+p(d.getDate())+'-0412</span>')}
 const lg=document.getElementById('gv-lg');document.getElementById('gv-lgt').textContent=ts;
 
 document.getElementById('gv-ok').onclick=()=>{try{sessionStorage.setItem('gvok',1)}catch(e){}lg.classList.add('off');setTimeout(()=>lg.remove(),450)};})()</script>
