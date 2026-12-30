@@ -2526,7 +2526,7 @@ window.ROOMS={openSelf,openRej,openLost,openInter};
 const s='observer  10.0.24.1  '+ts;const w=document.querySelector('#gv-wm div');w.innerHTML=Array(260).fill('<span>'+s+'</span>').join('');
 const st=document.getElementById('gv-strip');if(st){st.insertAdjacentHTML('beforeend','<b class="cl2">대외비 RESTRICTED</b>');const m=st.querySelector('.msg');if(m)m.insertAdjacentHTML('beforebegin','<span class="doc">문서번호 SET-'+d.getFullYear()+'-'+p(d.getMonth()+1)+p(d.getDate())+'-0412</span>')}
 const lg=document.getElementById('gv-lg');document.getElementById('gv-lgt').textContent=ts;
-let ok=0;try{ok=sessionStorage.getItem('gvok')}catch(e){}if(ok)lg.remove();
+
 document.getElementById('gv-ok').onclick=()=>{try{sessionStorage.setItem('gvok',1)}catch(e){}lg.classList.add('off');setTimeout(()=>lg.remove(),450)};})()</script>
 
 <style>
