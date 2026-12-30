@@ -27,6 +27,23 @@ canvas#gl.hot{cursor:pointer}
 #tip{position:fixed;z-index:21;pointer-events:none;padding:6px 10px;border:1px solid rgba(255,60,30,.5);background:rgba(10,0,0,.75);font-size:11px;letter-spacing:.5px;color:#ff7a5a;opacity:0;transition:opacity .15s;white-space:nowrap}
 #tip b{display:block;color:#ffb39a;font-weight:600;font-family:'IBM Plex Sans KR',sans-serif;letter-spacing:0;font-size:13px}
 #tip.on{opacity:1}
+#tip{white-space:normal;max-width:340px;padding:9px 12px}
+#tip i{display:block;font-style:normal;color:#c07060;font-size:11px;margin-top:3px}
+#tip em{display:block;font-style:italic;font-family:'IBM Plex Sans KR',sans-serif;color:rgba(245,205,190,.85);font-size:12px;line-height:1.55;margin-top:6px}
+#tip u{display:block;text-decoration:none;font-size:9px;letter-spacing:2px;color:#ff5030;margin-top:8px}
+#idx{position:fixed;z-index:38;right:18px;top:58px;bottom:70px;width:min(380px,92vw);background:rgba(10,0,0,.92);border:1px solid rgba(180,20,0,.45);display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateX(12px);transition:.25s}
+#idx.on{opacity:1;pointer-events:auto;transform:none}
+#idx-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(180,20,0,.35);font-size:10px;letter-spacing:3px;color:#ff6a48}
+#idx-h small{color:#a05040;margin-left:8px;letter-spacing:1px}
+#idx-x{background:none;border:1px solid rgba(200,60,30,.45);color:#d06050;font:inherit;font-size:9px;letter-spacing:2px;padding:5px 10px;cursor:pointer}
+#idx-l{overflow-y:auto;padding:6px 0}
+.ix{display:grid;grid-template-columns:54px 1fr;gap:2px 10px;padding:10px 16px;border-bottom:1px solid rgba(120,10,0,.25);cursor:pointer}
+.ix:hover{background:rgba(120,10,0,.25)}
+.ic{font-size:10px;letter-spacing:1px;grid-row:span 3;padding-top:2px}
+.it{font:600 13px 'IBM Plex Sans KR',sans-serif;color:#ffb39a}
+.is{font-size:10px;color:#a06050}
+.ie{font:italic 12px/1.5 'IBM Plex Sans KR',sans-serif;color:rgba(240,200,185,.75)}
+
 #cross{position:fixed;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;z-index:19;pointer-events:none;opacity:.35}
 #cross::before,#cross::after{content:'';position:absolute;background:#ff4020}
 #cross::before{left:6px;top:0;width:1px;height:14px}#cross::after{top:6px;left:0;height:1px;width:14px}
@@ -42,6 +59,7 @@ canvas#gl.hot{cursor:pointer}
 #pop-t{font:600 20px 'IBM Plex Sans KR',sans-serif;color:#ff6a48;line-height:1.35}
 #pop-sub{font-size:12px;color:#c07060;margin-top:6px}
 #pop-x{background:none;border:1px solid rgba(200,60,30,.45);color:#d06050;font:inherit;font-size:10px;letter-spacing:2px;padding:7px 14px;cursor:pointer}
+#pop-dev{background:rgba(120,10,0,.35);border:1px solid rgba(220,60,30,.6);color:#ff8a68;font:inherit;font-size:10px;letter-spacing:2px;padding:7px 14px;cursor:pointer;margin-right:6px}
 #pop-b{overflow-y:auto;padding:24px 30px 34px;font:400 14px/2 'IBM Plex Sans KR',sans-serif;color:rgba(245,215,200,.9)}
 #pop-b .sec{font-weight:600;color:#ff6a48;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(200,60,30,.3)}
 #pop-b p{margin-bottom:14px}
@@ -92,9 +110,9 @@ body.locked #tip{left:50%!important;top:54%!important;transform:translateX(-50%)
 <div class="hud" id="hud-tl"><div id="lamp"></div><span>REFERENCE · DARKROOM</span><span id="cnt" style="opacity:.6"></span></div>
 <div class="hud" id="hud-tr">
   <button class="f on" data-f="all">ALL</button><button class="f" data-f="book">BOOK</button><button class="f" data-f="idea">IDEA</button><button class="f" data-f="ref">REF</button><button class="f" data-f="exhibit">EXHIBIT</button>
-  <button id="b-auto" class="on" style="margin-left:10px">AUTO</button><button id="b-snd" class="on">SOUND</button>
+  <button id="b-idx" style="margin-left:10px">INDEX 목록</button><button id="b-auto" class="on">AUTO</button><button id="b-snd" class="on">SOUND</button>
 </div>
-<div class="hud" id="hud-bl">방향키 ▲▼ 앞뒤 ◀▶ 좌우 회전 · 화면 드래그로 둘러보기 · 바닥 탭하면 그 자리로 이동<br>빈 곳 클릭 → 마우스 고정(자유 시점) · ESC 해제<br>바닥 더블클릭 → 그곳으로 걷기 · 걸린 인화지 클릭 → 필름 현상부터 인화까지<br>CLICK TO LOOK FREELY · WASD TO WALK · CLICK A PRINT TO START</div>
+<div class="hud" id="hud-bl">방향키 ▲▼ 앞뒤 ◀▶ 좌우 회전 · 화면 드래그로 둘러보기 · 바닥 탭하면 그 자리로 이동<br>빈 곳 클릭 → 마우스 고정(자유 시점) · ESC 해제<br>바닥 더블클릭 → 그곳으로 걷기 · 걸린 인화지 클릭 → 글 읽기 · 현상하기로 공정 체험<br>CLICK TO LOOK FREELY · WASD TO WALK · CLICK A PRINT TO START</div>
 <div id="nav"><button data-st="door">입구<small>ENTRANCE</small></button><button data-st="dry">건조대<small>DRYING LINES</small></button><button data-st="film">필름 현상<small>FILM DEV</small></button><button data-st="enl">확대기<small>ENLARGERS</small></button><button data-st="wet">현상대<small>WET BENCH</small></button><button data-st="shelf">약품 선반<small>CHEMISTRY</small></button></div>
 <div id="pad">
   <span></span><button data-k="w">▲</button><span></span>
@@ -103,8 +121,9 @@ body.locked #tip{left:50%!important;top:54%!important;transform:translateX(-50%)
 </div>
 <div class="hud" id="hud-br"><div id="timer">00:00.0</div><div id="stage"></div><button id="skip">▶▶ 빠르게 FAST</button></div>
 <div id="note"></div>
-<div id="tip"><span id="tip-s"></span><b id="tip-t"></b></div>
-<div id="pop"><div id="pop-h"><div><div id="pop-s"></div><div id="pop-t"></div><div id="pop-sub"></div></div><button id="pop-x">× CLOSE</button></div><div id="pop-b"></div></div>
+<div id="tip"><span id="tip-s"></span><b id="tip-t"></b><i id="tip-sub"></i><em id="tip-ex"></em><u id="tip-h"></u></div>
+<div id="idx"><div id="idx-h"><span>INDEX · 목록 <small id="idx-n"></small></span><button id="idx-x">× CLOSE</button></div><div id="idx-l"></div></div>
+<div id="pop"><div id="pop-h"><div><div id="pop-s"></div><div id="pop-t"></div><div id="pop-sub"></div></div><button id="pop-dev">▶ 현상하기 DEVELOP</button><button id="pop-x">× CLOSE</button></div><div id="pop-b"></div></div>
 <div id="intro"><div id="iq">너무 오래 보는 것은 은유가 아닙니다. 이는 문자 그대로의 조건입니다.<br>특정한 것을 찾도록 훈련된 눈은 때때로 그렇지 않은 곳에서 그런 것들을 발견할 수 있습니다.<br>눈은 너무 간절히 찾고 싶어하기 때문에 발명을 하지 못합니다.<br>발견하는 것과 발명하는 것에는 차이가 있습니다.<br>차이점은 철자는 정확해 보이지만 그렇지 않은 단어처럼<br>희미한 것에 대해 느끼는 일종의 잘못된 감정입니다.<br>뇌가 이해하기 전에 세 번 읽습니다.<br><br>아마도 그 중 일부도 여기 있을 것입니다. 옳아 보였지만 옳지 않았던 일들.<br>언젠가는 그것을 해결해야 할 것입니다.</div><div id="ie">— CLICK TO ENTER THE DARKROOM —</div></div>
 
 <script type="module">
@@ -559,6 +578,17 @@ LINES.forEach(L=>{
 });
 const PW=.5,PH=.4;
 const prints=[];
+const TYC={book:'B',idea:'I',ref:'R',exhibit:'E'};
+function itCode(it){return TYC[it.type]+'·'+String(ITEMS.filter(b=>b.type===it.type).indexOf(it)+1).padStart(3,'0');}
+function wrapTxt(c,s,maxW,maxL){const out=[];let line='';for(const ch of s){if(c.measureText(line+ch).width>maxW){out.push(line);line=ch;if(out.length>=maxL)break;}else line+=ch;}
+  if(out.length<maxL&&line)out.push(line);else if(out.length>=maxL){out[maxL-1]=out[maxL-1].slice(0,-1)+'…';}return out;}
+function tagMat(it){const tc=TC[it.type];return new THREE.MeshBasicMaterial({transparent:true,side:THREE.DoubleSide,depthWrite:false,map:ctex(640,300,(c,W,H)=>{
+  c.fillStyle='rgba(14,0,0,.82)';c.fillRect(0,0,W,H);c.strokeStyle=tc;c.lineWidth=3;c.strokeRect(2,2,W-4,H-4);
+  c.font='600 30px "IBM Plex Mono",monospace';c.fillStyle=tc;c.fillText(itCode(it)+'  ['+it.type.toUpperCase()+']',24,46);
+  c.font='700 50px "IBM Plex Sans KR",sans-serif';c.fillStyle='#ffd2c0';let y=112;wrapTxt(c,it.fullTitle||it.title,W-48,1).forEach(l=>{c.fillText(l,24,y);y+=54;});
+  c.font='400 26px "IBM Plex Sans KR",sans-serif';c.fillStyle='#d08a74';c.fillText((it.sub||'').slice(0,40),24,y);y+=46;
+  c.font='italic 400 26px "IBM Plex Sans KR",sans-serif';c.fillStyle='rgba(255,215,200,.85)';wrapTxt(c,'“'+(it.ex||'')+'”',W-48,2).forEach(l=>{c.fillText(l,24,y);y+=34;});
+},null,false)});}
 function buildPrints(){
   prints.forEach(p=>scene.remove(p.g));prints.length=0;
   const groups=[[],[],[]];ITEMS.forEach((it,i)=>groups[i%3].push(it));
@@ -570,7 +600,10 @@ function buildPrints(){
       const k=VK[it.id%VK.length],mt=printMat(k);
       const sheet=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH,10,8),mt);sheet.position.y=-PH/2-.04;sheet.castShadow=true;
       const pa=sheet.geometry.attributes.position;for(let q=0;q<pa.count;q++){const x=pa.getX(q),y=pa.getY(q);pa.setZ(q,Math.sin((x/PW+.5)*Math.PI)*.015+(y<0?-y*y*.2:0));}pa.needsUpdate=true;sheet.geometry.computeVertexNormals();
-      piv.add(sheet);g.rotation.y=(R()-.5)*.3;
+      piv.add(sheet);
+      const tag=new THREE.Mesh(new THREE.PlaneGeometry(PW*1.1,PW*1.1*300/640),tagMat(it));tag.position.set(0,-PH-.07-PW*.26,.006);tag.renderOrder=2;tag.castShadow=true;piv.add(tag);
+      const clip=new THREE.Mesh(new THREE.BoxGeometry(.03,.035,.012),M.pin);clip.position.set(0,-PH-.06,.006);piv.add(clip);
+      g.rotation.y=(R()-.5)*.3;
       prints.push({it,g,piv,sheet,mat:mt,k,ang:0,vel:0,ang2:0,vel2:0,dev:0,u,li,drip:R()*3,vis:1});
     });});
   updateFilter();
@@ -672,24 +705,24 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{if(proc)retur
 /* ═══════════ 선택 · 인화 과정 (필름 현상 → 인화) ═══════════ */
 const ray=new THREE.Raycaster();let hover=null,proc=null,filmDone=false,speed=1;
 function pickPrint(){if(locked)ptr.set(0,0);ray.setFromCamera(ptr,camera);ray.far=8;const hits=ray.intersectObjects(prints.filter(p=>p.vis>.5&&!(proc&&proc.p===p)).map(p=>p.sheet),false);return hits[0]?prints.find(p=>p.sheet===hits[0].object):null;}
-function onClick(){const p=pickPrint();if(p&&!proc){startProc(p);return true;}return false;}
+function onClick(){const p=pickPrint();if(p&&!proc){openPop(p.it,p);return true;}return false;}
 const sheetM=add(new THREE.Mesh(new THREE.PlaneGeometry(PW*.8,PH*.8),new THREE.MeshBasicMaterial()));sheetM.visible=false;
 const FILM_ST=[
-  ['load','필름 로딩 LOAD · 완전 암흑',5,'안전광도 끔. 손의 감각만으로 필름을 릴에 감아 탱크에 넣는다.'],
-  ['pour_dev','현상액 붓기 POUR DEVELOPER',2.4,'뚜껑을 닫은 탱크는 빛이 들지 않는다. 20°C 현상액.'],
-  ['agitate','교반 AGITATION',6,'30초마다 네 번 뒤집는다. 기포가 붙지 않게 탱크를 톡톡 친다.'],
-  ['stopfix','정지 · 정착 STOP / FIX',4,'정지액으로 현상을 멈추고, 정착액으로 남은 은을 녹여낸다.'],
-  ['wash','수세 WASH',2.6,'흐르는 물로 정착액을 씻어낸다.'],
-  ['hangfilm','필름 건조 DRY FILM',3.4,'클립으로 집어 건다. 네거티브가 처음 모습을 드러낸다.'],
+  ['load','필름 로딩 LOAD · 완전 암흑',2.25,'안전광도 끔. 손의 감각만으로 필름을 릴에 감아 탱크에 넣는다.'],
+  ['pour_dev','현상액 붓기 POUR DEVELOPER',1.08,'뚜껑을 닫은 탱크는 빛이 들지 않는다. 20°C 현상액.'],
+  ['agitate','교반 AGITATION',2.7,'30초마다 네 번 뒤집는다. 기포가 붙지 않게 탱크를 톡톡 친다.'],
+  ['stopfix','정지 · 정착 STOP / FIX',1.8,'정지액으로 현상을 멈추고, 정착액으로 남은 은을 녹여낸다.'],
+  ['wash','수세 WASH',1.17,'흐르는 물로 정착액을 씻어낸다.'],
+  ['hangfilm','필름 건조 DRY FILM',1.53,'클립으로 집어 건다. 네거티브가 처음 모습을 드러낸다.'],
 ];
 const PRINT_ST=[
-  ['carrier','네거 장착 CARRIER',2.4,'마른 네거티브에서 한 컷을 골라 캐리어에 끼운다.'],
-  ['focus','초점 FOCUS',3,'인화지 없이 조리개를 열고 그레인 포커서로 맞춘다.'],
-  ['test','테스트 스트립 TEST STRIP',3.6,'카드로 가리며 몇 초씩 단계 노광한다.'],
-  ['expose','노광 EXPOSE',3.6,'레드 필터를 치우고 정해진 시간만큼 빛을 준다.'],
-  ['develop','현상 DEVELOP',5,'트레이를 흔든다. 상이 서서히 떠오른다.'],
-  ['stop','정지 STOP',1.6,''],['fix','정착 FIX',2.2,''],['washp','수세 WASH',2,''],
-  ['dry','건조 DRY',2.8,'젖은 인화지를 줄에 건다.'],
+  ['carrier','네거 장착 CARRIER',1.08,'마른 네거티브에서 한 컷을 골라 캐리어에 끼운다.'],
+  ['focus','초점 FOCUS',1.35,'인화지 없이 조리개를 열고 그레인 포커서로 맞춘다.'],
+  ['test','테스트 스트립 TEST STRIP',1.62,'카드로 가리며 몇 초씩 단계 노광한다.'],
+  ['expose','노광 EXPOSE',1.62,'레드 필터를 치우고 정해진 시간만큼 빛을 준다.'],
+  ['develop','현상 DEVELOP',2.25,'트레이를 흔든다. 상이 서서히 떠오른다.'],
+  ['stop','정지 STOP',0.72,''],['fix','정착 FIX',0.99,''],['washp','수세 WASH',0.9,''],
+  ['dry','건조 DRY',1.26,'젖은 인화지를 줄에 건다.'],
 ];
 function startProc(p){setAuto(false);cam.goal=null;if(locked)document.exitPointerLock();
   const steps=(filmDone?[]:FILM_ST).concat(PRINT_ST);
@@ -766,14 +799,21 @@ function tickProc(dt){
 
 /* ═══════════ 필터 · 팝업 · 인트로 ═══════════ */
 let flt='all';
-document.querySelectorAll('#hud-tr .f').forEach(b=>b.onclick=()=>{flt=b.dataset.f;document.querySelectorAll('#hud-tr .f').forEach(x=>x.classList.toggle('on',x===b));updateFilter();});
+document.querySelectorAll('#hud-tr .f').forEach(b=>b.onclick=()=>{flt=b.dataset.f;document.querySelectorAll('#hud-tr .f').forEach(x=>x.classList.toggle('on',x===b));updateFilter();if($('idx').classList.contains('on'))buildIdx();});
 function updateFilter(){let n=0;prints.forEach(p=>{p.vis=flt==='all'||p.it.type===flt?1:0;if(p.vis)n++;});$('cnt').textContent=n+' ITEMS';}
-function openPop(it){$('pop-s').textContent=[it.status,it.type.toUpperCase()].filter(Boolean).join(' · ');$('pop-s').style.color=TC[it.type];
+let popP=null;
+function openPop(it,p){popP=p||prints.find(q=>q.it===it)||null;$('pop-dev').style.display=popP&&!proc?'inline-block':'none';$('pop-s').textContent=[it.status,it.type.toUpperCase()].filter(Boolean).join(' · ');$('pop-s').style.color=TC[it.type];
   $('pop-t').textContent=it.fullTitle||it.title;$('pop-sub').textContent=it.sub||'';const pv=(it.preview||it.ex||'내용 없음').trim();let h='';
   pv.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(/^(제\d+장|\d+\.)/.test(l)||/^#+\s/.test(l))h+=`<div class="sec">${l.replace(/^#+\s*/,'')}</div>`;else h+=`<p>${l}</p>`;});
   $('pop-b').innerHTML=h;$('pop-b').scrollTop=0;$('pop').classList.add('on');}
+function buildIdx(){const L=$('idx-l');L.innerHTML='';$('idx-n').textContent=ITEMS.length+' ITEMS';
+  ITEMS.filter(it=>flt==='all'||it.type===flt).forEach(it=>{const d=document.createElement('div');d.className='ix';
+    d.innerHTML=`<span class="ic" style="color:${TC[it.type]}">${itCode(it)}</span><span class="it">${it.fullTitle||it.title}</span><span class="is">${it.sub||''}</span><span class="ie">${it.ex?'“'+it.ex+'”':''}</span>`;
+    d.onclick=()=>{$('idx').classList.remove('on');openPop(it);};L.appendChild(d);});}
+$('b-idx').onclick=e=>{e.stopPropagation();if(locked)document.exitPointerLock();buildIdx();$('idx').classList.toggle('on');};
+$('idx-x').onclick=()=>$('idx').classList.remove('on');
 function closePop(){$('pop').classList.remove('on');}
-$('pop-x').onclick=closePop;
+$('pop-x').onclick=closePop;$('pop-dev').onclick=()=>{const p=popP;closePop();if(p&&!proc){if(!p.vis){flt='all';updateFilter();}startProc(p);}};
 let entered=false,doorOpen=0;
 $('intro').onclick=()=>{$('intro').classList.add('out');entered=true;initAudio();VK.forEach(k=>vtex(k));for(const k in vTex)vTex[k].userData.v.play().catch(()=>{});
   cam.pos.set(0,EYE,RZ-1.4);cam.yaw=cam.tyaw=0;cam.pitch=cam.tpitch=0;doorOpen=1;setAuto(false);goTo(new THREE.Vector3(-.3,EYE,RZ-2.4),new THREE.Vector3(-.6,1.6,-1.5),4.5);};
@@ -849,13 +889,13 @@ function frame(now){
   projMat.uniforms.uBlur.value=proc&&proc.blur!=null&&proc.steps[proc.si]&&proc.steps[proc.si][0]==='focus'?proc.blur:0;
   {const n=speed;for(let i=0;i<n;i++){if(i)clock+=dt;tickProc(dt);}}
   if(!dragging&&entered&&!$('pop').classList.contains('on')){const p=pickPrint();if(p!==hover){hover=p;cvs.classList.toggle('hot',!!p);}
-    if(p){const tip=$('tip');tip.classList.add('on');$('tip-s').textContent=`${p.it.type.toUpperCase()} · ${p.dev?'DEVELOPED 현상됨':'LATENT IMAGE 잠상'}`;$('tip-s').style.color=TC[p.it.type];$('tip-t').textContent=p.it.fullTitle||p.it.title;
-      const sx=(ptr.x+1)/2*innerWidth,sy=(1-ptr.y)/2*innerHeight;tip.style.left=Math.min(innerWidth-280,sx+16)+'px';tip.style.top=(sy+16)+'px';}
+    if(p){const tip=$('tip');tip.classList.add('on');$('tip-s').textContent=`${p.it.type.toUpperCase()} · ${p.dev?'DEVELOPED 현상됨':'LATENT IMAGE 잠상'}`;$('tip-s').style.color=TC[p.it.type];$('tip-t').textContent=itCode(p.it)+'  '+(p.it.fullTitle||p.it.title);$('tip-sub').textContent=p.it.sub||'';$('tip-ex').textContent=p.it.ex?'“'+p.it.ex+'”':'';$('tip-h').textContent='클릭 → 글 읽기 READ';
+      const sx=(ptr.x+1)/2*innerWidth,sy=(1-ptr.y)/2*innerHeight;tip.style.left=Math.min(innerWidth-360,sx+16)+'px';tip.style.top=(sy+16)+'px';}
     else $('tip').classList.remove('on');}
   composer.render();requestAnimationFrame(frame);
 }
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);});
-buildPrints();drawTimer(0,false);requestAnimationFrame(frame);fetchRemoteItems();
+buildPrints();drawTimer(0,false);requestAnimationFrame(frame);fetchRemoteItems();document.fonts&&Promise.all(['600 36px "IBM Plex Sans KR"','400 22px "IBM Plex Sans KR"','600 26px "IBM Plex Mono"'].map(f=>document.fonts.load(f,'가A'))).then(()=>{if(!proc)buildPrints();}).catch(()=>{});
 
 </script>
 </body>
