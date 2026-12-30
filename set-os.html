@@ -468,7 +468,7 @@ const FEEDS=[
   {id:'CAM-04',key:'CAM-08',name:'ARCHIVE.3D/2',   sub:'SPATIAL INDEX v2',       url:'portfolio-3d2.html', img:'DSCF6079'},
   {id:'CAM-05',key:'CAM-09',name:'SET ∩ INCLUSION', sub:'교집합 · 두 실험이 함께 통과시킨 사진', img:'DSCF6085', act:'inter'},
   {id:'CAM-08',key:'CAM-10',name:'ABOUT',          sub:'작업 설명 · STATEMENT',    act:'case',               img:'DSCF6087'},
-  {id:'CAM-12',key:'CAM-11',name:'SIGNAL LOST',    sub:'NO CARRIER · 어음',          lost:true, url:'test.html'}
+  {id:'CAM-12',key:'CAM-11',name:'SIGNAL LOST',    sub:'NO CARRIER · 어음',          lost:true, url:'index2.html'}
 ];
 // 배치 순서: gallery1·gallery2·교집합·about 가운데, 3D 아카이브는 구석
 {const ORD=isMob?['CAM-07','CAM-09','CAM-08','CAM-05','CAM-01','CAM-03','CAM-04','CAM-02','CAM-06','CAM-00','CAM-10','CAM-11']
@@ -2499,63 +2499,101 @@ let ok=0;try{ok=sessionStorage.getItem('gvok')}catch(e){}if(ok)lg.remove();
 document.getElementById('gv-ok').onclick=()=>{try{sessionStorage.setItem('gvok',1)}catch(e){}lg.classList.add('off');setTimeout(()=>lg.remove(),450)};})()</script>
 
 <style>
-#gate{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;background:rgba(3,5,6,.72);backdrop-filter:blur(2px)}
-#gate.show{display:flex}
-#gate .w{width:min(460px,90vw);background:#0d1012;border:1px solid #5d676e;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 40px rgba(0,0,0,.85);font-family:'IBM Plex Sans KR','IBM Plex Sans Condensed',sans-serif}
-#gate .dh{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:linear-gradient(#59636b,#3a4248 55%,#2c3237);border-bottom:1px solid #1c2125;font-size:13px;font-weight:600;color:#eef3f5}
-#gate .dh span{font:500 11px 'IBM Plex Sans Condensed',sans-serif;color:#c9d2d6}
-#gate .db{padding:16px 16px 14px}
-#gate .meta{display:flex;justify-content:space-between;font:500 10.5px 'IBM Plex Mono',monospace;color:#7c878d;margin-bottom:12px;border-bottom:1px solid #2a3135;padding-bottom:8px}
-#gate .q{font-size:13.5px;line-height:1.65;color:#e3eaee;min-height:44px}
-#gate .q small{display:block;color:#7c878d;font-size:11.5px;margin-top:2px}
-#gate input{width:100%;margin:12px 0 6px;background:#070909;border:1px solid #3a4248;color:#eef3f5;font:500 14px 'IBM Plex Mono',monospace;padding:9px 10px;letter-spacing:1px;outline:none}
-#gate input:focus{border-color:#8b979c}
-#gate .st{height:18px;font:500 11px 'IBM Plex Mono',monospace;color:#7c878d}
-#gate .st.er{color:#ff6a5c}#gate .st.ok{color:#9fd0c0}
-#gate .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
-#gate .dots{display:flex;gap:6px}#gate .dots i{width:9px;height:9px;border:1px solid #5d676e}#gate .dots i.on{background:#c6d0da;border-color:#c6d0da}
-#gate button{font:600 12px 'IBM Plex Sans Condensed','IBM Plex Sans KR',sans-serif;color:#eef3f5;border:1px solid #7c878d;background:linear-gradient(#4a535a,#2c3237);padding:7px 16px;cursor:pointer}
-#gate button.x{background:none;border-color:#3a4248;color:#8b979c}
-#gate .w.shake{animation:gsh .35s}
-@keyframes gsh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-#gwipe{position:fixed;inset:0;z-index:9600;pointer-events:none;background:#000;opacity:0;transition:opacity .5s}
+#gate{position:fixed;inset:0;z-index:9500;display:none;background:#040404;overflow:hidden;font-family:'IBM Plex Mono',monospace}
+#gate.show{display:block}
+#g-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#g-pad{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(300px,84vw);opacity:0;transition:opacity .8s;pointer-events:none;
+  background:rgba(6,8,9,.86);border:1px solid #3a4248;box-shadow:0 0 0 1px #000,0 20px 60px #000;padding:16px}
+#gate.ready #g-pad{opacity:1;pointer-events:auto}
+#g-pad .h{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:#6e797e;margin-bottom:12px}
+#g-disp{height:44px;border:1px solid #2a3135;background:#000;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+#g-disp i{width:10px;height:10px;border:1px solid #5d676e;border-radius:50%}
+#g-disp i.on{background:#c6d0da;border-color:#c6d0da}
+#g-disp.er i{border-color:#ff5a4c}#g-disp.er i.on{background:#ff5a4c}
+#g-disp.ok i{background:#9fd0c0;border-color:#9fd0c0}
+#g-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#g-keys button{height:52px;background:#0d1012;border:1px solid #2a3135;color:#c6d0da;font:500 18px 'IBM Plex Mono',monospace;cursor:pointer;touch-action:manipulation}
+#g-keys button:hover{border-color:#5d676e}
+#g-keys button:active,#g-keys button.p{background:#2c3237;color:#fff}
+#g-keys button.f{font-size:11px;letter-spacing:1px;color:#7c878d}
+#g-st{height:16px;margin-top:10px;font-size:10px;letter-spacing:1px;color:#6e797e;text-align:center}
+#g-st.er{color:#ff5a4c}
+#gate.shake #g-pad{animation:gsh .35s}
+@keyframes gsh{20%,60%{transform:translate(calc(-50% - 6px),-50%)}40%,80%{transform:translate(calc(-50% + 6px),-50%)}}
+#g-x{position:absolute;right:14px;top:44px;background:none;border:1px solid #2a3135;color:#5d676e;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:2px;padding:6px 10px;cursor:pointer;z-index:2}
+#gwipe{position:fixed;inset:0;z-index:9600;pointer-events:none;background:#000;opacity:0;transition:opacity .4s}
 #gwipe.on{opacity:1}
 #gwipe pre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 12px/1.6 'IBM Plex Mono',monospace;color:#c6d0da;margin:0}
+
+#gate::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.35) 2px 3px),radial-gradient(90% 90% at 50% 50%,transparent 40%,rgba(0,0,0,.88))}
+#g-pad{background:rgba(8,8,8,.85)!important;border:1px solid rgba(230,230,230,.7)!important;box-shadow:0 0 0 1px rgba(0,0,0,.8),0 0 24px rgba(255,255,255,.18),inset 0 0 30px rgba(255,255,255,.05)!important;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);z-index:1}
+#g-pad .h{color:#f2f2f2!important;text-shadow:0 0 6px rgba(255,255,255,.8)}
+#g-pad .h span:last-child{color:#8a8a8a;text-shadow:0 0 6px rgba(0,0,0,0)}
+#g-disp{background:rgba(0,0,0,.7)!important;border-color:rgba(200,200,200,.4)!important}
+#g-disp i{border-color:rgba(200,200,200,.55)!important;border-radius:0!important;transform:rotate(45deg)}
+#g-disp i.on{background:#f2f2f2!important;border-color:#f2f2f2!important;box-shadow:0 0 8px #f2f2f2}
+#g-disp.er i{border-color:#555!important}#g-disp.er i.on{background:#555!important;box-shadow:none}
+#g-disp.ok i{background:#ffffff!important;box-shadow:0 0 12px #ffffff}
+#g-keys button{background:rgba(20,20,20,.7)!important;border:1px solid rgba(200,200,200,.28)!important;color:#e6e6e6!important;text-shadow:0 0 6px rgba(230,230,230,.7);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+#g-keys button:hover{border-color:#f2f2f2!important;background:rgba(50,50,50,.7)!important}
+#g-keys button:active,#g-keys button.p{background:#f2f2f2!important;color:#000!important;text-shadow:none}
+#g-keys button.f{color:#8a8a8a!important;text-shadow:0 0 6px rgba(0,0,0,0)}
+#g-st{color:#f2f2f2!important}#g-st.er{color:#8a8a8a!important}
+#g-x{border-color:rgba(200,200,200,.4)!important;color:#f2f2f2!important;z-index:3}
+#gwipe pre{color:#f2f2f2!important;text-shadow:0 0 8px rgba(255,255,255,.8)}
+#gwipe{background:#040404!important}
 </style>
-<div id="gate"><div class="w"><div class="dh"><b>CAM-12 재연결 인증</b><span>RECONNECT · AUTH REQUIRED</span></div><div class="db">
-<div class="meta"><span>CH-12 · NO CARRIER</span><span id="g-n">01 / 03</span></div>
-<div class="q" id="g-q"></div>
-<input id="g-i" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="> 응답 입력 answer">
-<div class="st" id="g-s"></div>
-<div class="ft"><div class="dots"><i></i><i></i><i></i></div><div><button class="x" id="g-x">취소 Cancel</button> <button id="g-ok">확인 Submit</button></div></div>
-</div></div></div>
+<div id="gate"><canvas id="g-cv"></canvas><button id="g-x">× ESC</button>
+<div id="g-pad"><div class="h"><span>CH-12</span><span>▒▒▒ ▓░▒</span></div>
+<div id="g-disp"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="g-keys"><button>7</button><button>8</button><button>9</button><button>4</button><button>5</button><button>6</button><button>1</button><button>2</button><button>3</button><button class="f" data-k="c">CLR</button><button>0</button><button class="f" data-k="b">DEL</button></div>
+<div id="g-st"></div></div></div>
 <div id="gwipe"><pre id="gw-t"></pre></div>
 <script>
 (function(){
-  const Q=[
-    ['교집합 SET ∩ INCLUSION 에서 일치한 지시문의 수는?','How many instructions matched in the intersection? · 채팅 기록을 보라','728f6ecb4bbf466be4a6a894'],
-    ['결과가 0건인 질의는 어디에 기록되는가?','Where are zero-result queries logged?','a85928b4edbc8439ea2ad29b|4d824c581f01a59fc5bf6e22'],
-    ['접근 코드를 입력하라. 쏘고, 찍고, 이어지는 것.','Enter the access code. Shoot · capture · ____','a0657cf59d02555f96fc84bb'],
-  ];
-  const $=i=>document.getElementById(i);let step=0,miss=0,lock=0;
-  async function H(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('setos:'+v.trim().toLowerCase().replace(/\s+/g,'')));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24);}
-  function show(){$('g-n').textContent=String(step+1).padStart(2,'0')+' / 03';$('g-q').innerHTML=Q[step][0]+'<small>'+Q[step][1]+'</small>';$('g-i').value='';$('g-s').textContent='';$('g-s').className='st';
-    document.querySelectorAll('#gate .dots i').forEach((d,i)=>d.classList.toggle('on',i<step));setTimeout(()=>$('g-i').focus(),50);}
-  window.openGate=function(){step=0;miss=0;$('gate').classList.add('show');show();};
-  function close(){$('gate').classList.remove('show');}
-  function go(){const u=atob('aW5kZXgyLmh0bWw=');$('gate').classList.remove('show');const w=$('gwipe'),t=$('gw-t');w.classList.add('on');
-    const L=['> carrier detected ......... CH-12','> handshake ................ OK','> clearance ................ LEVEL 0','> routing ..................','> 연결됨 CONNECTED'];let i=0;t.textContent='';
-    (function nx(){if(i<L.length){t.textContent+=L[i++]+'\n';setTimeout(nx,260);}else setTimeout(()=>{location.href=u;},450);})();}
-  window.__gateCode=v=>H(v).then(h=>{if(h===Q[2][2]){go();return true}return false});
-  async function submit(){if(Date.now()<lock)return;const v=$('g-i').value;if(!v.trim())return;const h=await H(v);
-    if(Q[step][2].split('|').includes(h)){step++;$('g-s').textContent='✓ 확인 VERIFIED';$('g-s').className='st ok';
-      if(step>=Q.length){document.querySelectorAll('#gate .dots i').forEach(d=>d.classList.add('on'));setTimeout(go,500);}else setTimeout(show,550);}
-    else{miss++;const w=document.querySelector('#gate .w');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');
-      if(miss>=3){lock=Date.now()+15000;miss=0;$('g-s').textContent='✕ 3회 실패 · 15초간 잠김 LOCKED';$('g-s').className='st er';step=0;setTimeout(show,15000);}
-      else{$('g-s').textContent=`✕ 불일치 MISMATCH (${miss}/3)`;$('g-s').className='st er';$('g-i').select();}}}
-  $('g-ok').onclick=submit;$('g-x').onclick=close;
-  $('g-i').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')submit();if(e.key==='Escape')close();});
-  $('gate').addEventListener('click',e=>{if(e.target.id==='gate')close();});
+  const HASH='491d63e1d8c5aa21aad6ea4c';
+  const $=i=>document.getElementById(i);let buf='',miss=0,lock=0,raf=0,t0=0,busy=false;
+  async function H(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('setos:'+String(v).trim().toLowerCase().replace(/\s+/g,'')));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24);}
+  // 알아볼 수 없는 화면
+  const G='▒▓░█▚▞▙▟▛▜⌬⍰⌖⎔⏣⟟⟊⧗⧖ꙮ◬◭◮ᚠᚱᛟᛞ¤§¶ΨΞЖЯѪѬ㎡㏒㍿㌀ㇰㇱ漢鬱龘ㄾㅬㆅㆆ뷁뤠쀍췗쀼뙜쭁0123456789#%&@$*+=<>/\\|';
+  const cv=$('g-cv'),cx=cv.getContext('2d');let W,Hh,cols,rows,cells=[];
+  function size(){W=cv.width=innerWidth;Hh=cv.height=innerHeight;cols=Math.ceil(W/12);rows=Math.ceil(Hh/18);cells=[];for(let i=0;i<cols*rows;i++)cells.push(G[Math.random()*G.length|0]);}
+  function draw(now){const e=(now-t0)/1000;cx.fillStyle='rgba(4,4,4,.55)';cx.fillRect(0,0,W,Hh);cx.shadowColor='rgba(255,255,255,.8)';cx.shadowBlur=0;
+    cx.font='14px "IBM Plex Mono",monospace';cx.textBaseline='top';
+    for(let n=0;n<cols*rows*.08;n++){cells[Math.random()*cells.length|0]=G[Math.random()*G.length|0];}
+    const band=(e*220)%Hh;
+    for(let r=0;r<rows;r++){const y=r*18;const off=(Math.random()<.04?(Math.random()-.5)*80:0)+(Math.abs(y-band)<40?Math.sin(e*40+r)*14:0);
+      for(let c=0;c<cols;c++){const ch=cells[r*cols+c];const v=Math.random();
+        cx.fillStyle=v<.012?'rgba(255,255,255,1)':v<.05?'rgba(235,235,235,.95)':v<.25?'rgba(190,190,190,.5)':'rgba(110,110,110,.22)';cx.fillText(ch,c*12+off,y);}}
+    if(Math.random()<.12){const y=Math.random()*Hh,h=4+Math.random()*30;const img=cx.getImageData(0,y,W,h);cx.putImageData(img,(Math.random()-.5)*60,y);}
+    if(Math.random()<.05){cx.fillStyle='rgba(255,255,255,.06)';cx.fillRect(0,0,W,Hh);}
+    if(Math.random()<.03){cx.fillStyle='rgba(255,255,255,.08)';cx.fillRect(0,Math.random()*Hh,W,2+Math.random()*6);}
+    cx.fillStyle='rgba(255,255,255,.07)';cx.fillRect(0,band-1,W,2);
+    if(e>2.6&&!$('gate').classList.contains('ready')){$('gate').classList.add('ready');}
+    raf=requestAnimationFrame(draw);}
+  function upd(){document.querySelectorAll('#g-disp i').forEach((d,i)=>d.classList.toggle('on',i<buf.length));}
+  window.openGate=function(){buf='';miss=0;busy=false;$('gate').classList.remove('ready');$('g-disp').className='';$('g-st').textContent='';upd();size();$('gate').classList.add('show');t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);};
+  function close(){$('gate').classList.remove('show','ready');cancelAnimationFrame(raf);}
+  function go(){const u=atob('aW5kZXgyLmh0bWw=');$('g-disp').className='ok';const w=$('gwipe'),t=$('gw-t');setTimeout(()=>{w.classList.add('on');close();},300);
+    const L=['> carrier detected ......... CH-12','> handshake ................ OK','> clearance ................ ▒▒▒','> routing ..................','> 연결됨 CONNECTED'];let i=0;t.textContent='';
+    (function nx(){if(i<L.length){t.textContent+=L[i++]+'\n';setTimeout(nx,240);}else setTimeout(()=>{location.href=u;},420);})();}
+  window.__gateCode=v=>H(v).then(h=>{if(h===HASH){go();return true}return false});
+  async function check(){busy=true;const h=await H(buf);
+    if(h===HASH){go();return;}
+    miss++;$('g-disp').className='er';$('gate').classList.remove('shake');void $('gate').offsetWidth;$('gate').classList.add('shake');
+    if(miss>=3){lock=Date.now()+15000;miss=0;$('g-st').textContent='LOCKED · 15s';$('g-st').className='er';setTimeout(()=>{$('g-st').textContent='';$('g-st').className='';},15000);}
+    else{$('g-st').textContent='✕ '+miss+'/3';$('g-st').className='er';}
+    setTimeout(()=>{buf='';upd();$('g-disp').className='';busy=false;},600);}
+  function key(k){if(busy||Date.now()<lock||!$('gate').classList.contains('ready'))return;
+    if(k==='c'){buf='';}else if(k==='b'){buf=buf.slice(0,-1);}else if(buf.length<6){buf+=k;}
+    upd();if(buf.length===6)check();}
+  document.querySelectorAll('#g-keys button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();key(b.dataset.k||b.textContent);b.classList.add('p');setTimeout(()=>b.classList.remove('p'),120);}));
+  addEventListener('keydown',e=>{if(!$('gate').classList.contains('show'))return;e.stopPropagation();
+    if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('b');else if(e.key==='Escape')close();},true);
+  $('g-x').onclick=close;
+  addEventListener('resize',()=>{if($('gate').classList.contains('show'))size();});
 })();
 </script>
 </body>
