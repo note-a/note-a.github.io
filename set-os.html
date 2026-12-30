@@ -2121,6 +2121,14 @@ html,body{font-family:'Malgun Gothic','Apple SD Gothic Neo','Segoe UI',sans-seri
 #gv-lg .bd{padding:18px 16px;font-size:12px;line-height:1.75;color:#8c96a8}
 #gv-lg .bd b{color:#e0483c}
 #gv-lg ol{margin:8px 0 14px 18px;padding:0}
+#gv-lg .ov{border:1px solid #282c30;background:#0d0e10;padding:10px 12px 4px;margin-bottom:14px}
+#gv-lg .ovh{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#c9d2d6;font-weight:700;border-bottom:1px solid #22262a;padding-bottom:6px;margin-bottom:8px}
+#gv-lg .ovh span:last-child{font-weight:500;color:#5d6670;font-size:10px;letter-spacing:.5px}
+#gv-lg .ov p{margin:0 0 7px;color:#a9b4c4;font-size:12px;line-height:1.7}
+#gv-lg .ov em{font-style:normal;color:#dfe6ee;font-weight:700}
+#gv-lg .ov p.en{color:#5d6670;font-size:11px;line-height:1.55}
+#gv-lg .bx{max-height:92vh;overflow-y:auto}
+@media(max-width:600px){#gv-lg .ovh span:last-child{display:none}#gv-lg .ov p{font-size:11.5px}#gv-lg .ov p.en{font-size:10.5px}}
 #gv-lg .ft{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
 #gv-lg button{font:600 12px 'Malgun Gothic','Pretendard',sans-serif;padding:7px 18px;border:1px solid #34383f;background:#181a1d;color:#a3b0c4;cursor:pointer}
 #gv-lg button.ok{background:#3b3f46;border-color:#4c515b;color:#bdcbe3}
@@ -2488,6 +2496,11 @@ window.ROOMS={openSelf,openRej,openLost,openInter};
 <script>(()=>{let s=1800;const e=document.getElementById('gv-t');setInterval(()=>{s=s>0?s-1:1800;if(e)e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
 ['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>s=1800,{passive:true}))})();</script><div id="gv-wm"><div></div></div><div id="gv-cb">대외비 RESTRICTED</div>
 <div id="gv-lg"><div class="bx"><div class="hd"><span>보안 서약 및 접속 확인 Security Pledge</span><span id="gv-lgt"></span></div><div class="bd">
+<div class="ov"><div class="ovh"><span>열람 대상 · SET</span><span>SUBJECT OF RECORD</span></div>
+<p>수집 대상은 온라인 갤러리, 작업 아카이브, 작가 도록에 게시된 사진이다. 각 사진은 작가의 이름과 서사를 지운 채 형태·구조·표면의 정보로만 등록된다.</p>
+<p>본 시스템은 ‘개인의 시선’이라 불리는 사진들을 수집·해체하여, 시선을 발생시키는 조건을 측정한다. 측정 대상은 무엇을 보는가가 아니다. <em>무엇이 보게 하는가.</em></p>
+<p>반복되는 패턴은 ‘시선의 문법’으로 요약되어 촬영 지시문으로 변환된다. 관측자는 그 지시문에 따라 다시 촬영하며, 그 결과 역시 본 기록에 편입된다.</p>
+<p class="en">Subjects are photographs posted to online galleries, project archives and artists’ catalogues, registered only as information of form, structure and surface — names and narratives removed. This system collects and dismantles photographs called “a personal gaze,” and measures the conditions that produce the gaze. What is measured is not what one sees, but what makes one see. Recurring patterns are summarized as a grammar of the gaze and converted into shooting instructions. The observer shoots again by them, and the results are entered into this record as well.</p></div>
 본 시스템은 <b>대외비 RESTRICTED</b> 자료를 취급하는 업무용 전산망입니다.
 <ol><li>열람 자료의 무단 복제·촬영·반출을 금지합니다. <span style="opacity:.6">No copying, photographing or removal.</span></li><li>모든 화면에는 사용자 식별 정보가 표시되며 접속·조회 기록은 보존됩니다. <span style="opacity:.6">Every screen is watermarked; all access is retained.</span></li><li>업무 목적 외 열람 시 관련 규정에 따라 조치됩니다. <span style="opacity:.6">Unauthorized viewing will be acted upon.</span></li></ol>
 위 사항을 확인하였으며 이에 동의합니다. <span style="opacity:.6">I have read and agree.</span></div><div class="ft"><button onclick="location.href='/'">취소 Cancel</button><button class="ok" id="gv-ok">확인 OK</button></div></div></div>
