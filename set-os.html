@@ -327,6 +327,7 @@ setInterval(()=>{
   let k=0;function tick(){const [u,m]=MSG[k++%MSG.length];say(`<b>${u}</b> ${m}`);document.getElementById('chat-on').textContent=(3+(Math.random()*4|0))+' ONLINE';setTimeout(tick,2600+Math.random()*3200);}
   setTimeout(tick,1800);
   f.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();
+    if(q&&window.__gateCode&&!f.__chk){f.__chk=1;window.__gateCode(q).then(ok=>{if(ok){say(`<b>you</b> ${'*'.repeat(q.length)}`,'me');say('[SYSTEM] 인가 코드 확인 · AUTH CODE ACCEPTED','sys');inp.value='';f.__chk=0;}else{f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}));f.__chk=0;}});return;}
     if(q){say(`<b>you</b> ${q.replace(/[<>&]/g,'')}`,'me');}
     say('[SYSTEM] connecting to MEASURE.DB…','sys');log(`join measure.db${q?' · query='+q:''}`,'ok');
     leave('measure.html'+(q?'?q='+encodeURIComponent(q):''));inp.value='';});
@@ -1688,6 +1689,7 @@ function activate(m){
   if(f.act==='case'){openCase();return;}
   if(f.act==='inter'){m.hack=1;fin.uniforms.uShock.value=1;log('opening intersection: SET ∩ INCLUSION','ok');ROOMS.openInter();return;}
   if(f.act==='self'||f.act==='rej'||f.act==='lost'){m.hack=1;fin.uniforms.uShock.value=1;log(f.act==='self'?'opening observer file: YOU':f.act==='rej'?'mounting drop archive':'listening for lost signals','ok');({self:ROOMS.openSelf,rej:ROOMS.openRej,lost:ROOMS.openLost})[f.act]();return;}
+  if(f.lost&&window.openGate){m.hack=1;fin.uniforms.uShock.value=1;log('CAM-12 재연결 시도 · reconnect requested','wr');openGate();return;}
   if(!f.url){m.hack=1;fin.uniforms.uShock.value=1;log(f.self?'cannot breach yourself.':'feed is read-only.','wr');return;}
   setHover(m);m.hack=1;fin.uniforms.uShock.value=1;
   log(`채널 열기 ${f.id} → ${f.url}`,'ok');
@@ -2495,5 +2497,66 @@ const st=document.getElementById('gv-strip');if(st){st.insertAdjacentHTML('befor
 const lg=document.getElementById('gv-lg');document.getElementById('gv-lgt').textContent=ts;
 let ok=0;try{ok=sessionStorage.getItem('gvok')}catch(e){}if(ok)lg.remove();
 document.getElementById('gv-ok').onclick=()=>{try{sessionStorage.setItem('gvok',1)}catch(e){}lg.classList.add('off');setTimeout(()=>lg.remove(),450)};})()</script>
+
+<style>
+#gate{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;background:rgba(3,5,6,.72);backdrop-filter:blur(2px)}
+#gate.show{display:flex}
+#gate .w{width:min(460px,90vw);background:#0d1012;border:1px solid #5d676e;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 40px rgba(0,0,0,.85);font-family:'IBM Plex Sans KR','IBM Plex Sans Condensed',sans-serif}
+#gate .dh{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:linear-gradient(#59636b,#3a4248 55%,#2c3237);border-bottom:1px solid #1c2125;font-size:13px;font-weight:600;color:#eef3f5}
+#gate .dh span{font:500 11px 'IBM Plex Sans Condensed',sans-serif;color:#c9d2d6}
+#gate .db{padding:16px 16px 14px}
+#gate .meta{display:flex;justify-content:space-between;font:500 10.5px 'IBM Plex Mono',monospace;color:#7c878d;margin-bottom:12px;border-bottom:1px solid #2a3135;padding-bottom:8px}
+#gate .q{font-size:13.5px;line-height:1.65;color:#e3eaee;min-height:44px}
+#gate .q small{display:block;color:#7c878d;font-size:11.5px;margin-top:2px}
+#gate input{width:100%;margin:12px 0 6px;background:#070909;border:1px solid #3a4248;color:#eef3f5;font:500 14px 'IBM Plex Mono',monospace;padding:9px 10px;letter-spacing:1px;outline:none}
+#gate input:focus{border-color:#8b979c}
+#gate .st{height:18px;font:500 11px 'IBM Plex Mono',monospace;color:#7c878d}
+#gate .st.er{color:#ff6a5c}#gate .st.ok{color:#9fd0c0}
+#gate .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
+#gate .dots{display:flex;gap:6px}#gate .dots i{width:9px;height:9px;border:1px solid #5d676e}#gate .dots i.on{background:#c6d0da;border-color:#c6d0da}
+#gate button{font:600 12px 'IBM Plex Sans Condensed','IBM Plex Sans KR',sans-serif;color:#eef3f5;border:1px solid #7c878d;background:linear-gradient(#4a535a,#2c3237);padding:7px 16px;cursor:pointer}
+#gate button.x{background:none;border-color:#3a4248;color:#8b979c}
+#gate .w.shake{animation:gsh .35s}
+@keyframes gsh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#gwipe{position:fixed;inset:0;z-index:9600;pointer-events:none;background:#000;opacity:0;transition:opacity .5s}
+#gwipe.on{opacity:1}
+#gwipe pre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 12px/1.6 'IBM Plex Mono',monospace;color:#c6d0da;margin:0}
+</style>
+<div id="gate"><div class="w"><div class="dh"><b>CAM-12 재연결 인증</b><span>RECONNECT · AUTH REQUIRED</span></div><div class="db">
+<div class="meta"><span>CH-12 · NO CARRIER</span><span id="g-n">01 / 03</span></div>
+<div class="q" id="g-q"></div>
+<input id="g-i" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="> 응답 입력 answer">
+<div class="st" id="g-s"></div>
+<div class="ft"><div class="dots"><i></i><i></i><i></i></div><div><button class="x" id="g-x">취소 Cancel</button> <button id="g-ok">확인 Submit</button></div></div>
+</div></div></div>
+<div id="gwipe"><pre id="gw-t"></pre></div>
+<script>
+(function(){
+  const Q=[
+    ['교집합 SET ∩ INCLUSION 에서 일치한 지시문의 수는?','How many instructions matched in the intersection? · 채팅 기록을 보라','728f6ecb4bbf466be4a6a894'],
+    ['결과가 0건인 질의는 어디에 기록되는가?','Where are zero-result queries logged?','a85928b4edbc8439ea2ad29b|4d824c581f01a59fc5bf6e22'],
+    ['접근 코드를 입력하라. 쏘고, 찍고, 이어지는 것.','Enter the access code. Shoot · capture · ____','a0657cf59d02555f96fc84bb'],
+  ];
+  const $=i=>document.getElementById(i);let step=0,miss=0,lock=0;
+  async function H(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('setos:'+v.trim().toLowerCase().replace(/\s+/g,'')));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24);}
+  function show(){$('g-n').textContent=String(step+1).padStart(2,'0')+' / 03';$('g-q').innerHTML=Q[step][0]+'<small>'+Q[step][1]+'</small>';$('g-i').value='';$('g-s').textContent='';$('g-s').className='st';
+    document.querySelectorAll('#gate .dots i').forEach((d,i)=>d.classList.toggle('on',i<step));setTimeout(()=>$('g-i').focus(),50);}
+  window.openGate=function(){step=0;miss=0;$('gate').classList.add('show');show();};
+  function close(){$('gate').classList.remove('show');}
+  function go(){const u=atob('aW5kZXgyLmh0bWw=');$('gate').classList.remove('show');const w=$('gwipe'),t=$('gw-t');w.classList.add('on');
+    const L=['> carrier detected ......... CH-12','> handshake ................ OK','> clearance ................ LEVEL 0','> routing ..................','> 연결됨 CONNECTED'];let i=0;t.textContent='';
+    (function nx(){if(i<L.length){t.textContent+=L[i++]+'\n';setTimeout(nx,260);}else setTimeout(()=>{location.href=u;},450);})();}
+  window.__gateCode=v=>H(v).then(h=>{if(h===Q[2][2]){go();return true}return false});
+  async function submit(){if(Date.now()<lock)return;const v=$('g-i').value;if(!v.trim())return;const h=await H(v);
+    if(Q[step][2].split('|').includes(h)){step++;$('g-s').textContent='✓ 확인 VERIFIED';$('g-s').className='st ok';
+      if(step>=Q.length){document.querySelectorAll('#gate .dots i').forEach(d=>d.classList.add('on'));setTimeout(go,500);}else setTimeout(show,550);}
+    else{miss++;const w=document.querySelector('#gate .w');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');
+      if(miss>=3){lock=Date.now()+15000;miss=0;$('g-s').textContent='✕ 3회 실패 · 15초간 잠김 LOCKED';$('g-s').className='st er';step=0;setTimeout(show,15000);}
+      else{$('g-s').textContent=`✕ 불일치 MISMATCH (${miss}/3)`;$('g-s').className='st er';$('g-i').select();}}}
+  $('g-ok').onclick=submit;$('g-x').onclick=close;
+  $('g-i').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')submit();if(e.key==='Escape')close();});
+  $('gate').addEventListener('click',e=>{if(e.target.id==='gate')close();});
+})();
+</script>
 </body>
 </html>
