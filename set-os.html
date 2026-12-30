@@ -1475,6 +1475,10 @@ const fin=new ShaderPass({uniforms:{tDiffuse:{value:null},uT:U.uT,uAb:{value:0.0
     float lu=dot(c,vec3(.299,.587,.114));float red=smoothstep(.05,.25,c.r-max(c.g,c.b));
     vec3 gr=mix(vec3(lu),c,.7)*vec3(.88,1.02,1.03)+vec3(0.,.006,.006)*(1.-lu);
     c=mix(gr,c,red);
+    // 음영: 가장자리·위아래를 살짝 눌러 깊이감
+    vec2 vq=(vUv-.5)*vec2(1.05,1.25);float vg=smoothstep(1.05,.25,length(vq));
+    c*=mix(.62,1.,vg)*(.93+.07*smoothstep(0.,.55,vUv.y))*(1.-.06*smoothstep(.75,1.,vUv.y));
+    c=mix(c,c*c*1.7,.12);
     c+=(h(uv*vec2(913.,577.)+fract(uT))-.5)*.012;
     gl_FragColor=vec4(c,1.);
   }`});
