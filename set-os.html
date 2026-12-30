@@ -469,6 +469,10 @@ const FEEDS=[
   {id:'CAM-10',name:'ABOUT',          sub:'작업 설명 · STATEMENT',    act:'case',               img:'DSCF6087'},
   {id:'CAM-11',name:'SIGNAL LOST',    sub:'NO CARRIER · 어음',          lost:true, url:'test.html'}
 ];
+// 배치 순서: gallery1·gallery2·교집합·about 가운데, 3D 아카이브는 구석
+{const ORD=isMob?['CAM-07','CAM-09','CAM-08','CAM-05','CAM-01','CAM-03','CAM-04','CAM-02','CAM-06','CAM-00','CAM-10','CAM-11']
+                :['CAM-07','CAM-00','CAM-06','CAM-08','CAM-09','CAM-01','CAM-02','CAM-10','CAM-03','CAM-05','CAM-04','CAM-11'];
+ FEEDS.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));}
 
 /* ══ ROOM ══ */
 // floor grid
@@ -577,7 +581,7 @@ const ARC_R=isMob?30:6.3,ARC_Z=isMob?24:0.2;
 const wall=new THREE.Group();scene.add(wall);
 const monitors=[];
 const loader=new THREE.TextureLoader();
-const bezelMat=[[0x5a636b,.42,.55],[0x5a636b,.42,.55],[0x7a848d,.35,.7],[0x2a2f34,.5,.3],[0x3a4248,.4,.45],[0x1c2024,.55,.25]].map(a=>STEEL(...a));
+const bezelMat=[[0x4a535a,1,.07],[0x4a535a,1,.07],[0x5a646d,1,.09],[0x2a2f34,1,.05],[0x30373c,1,.06],[0x1c2024,1,.05]].map(a=>STEEL(...a));
 const edgeMat=new THREE.LineBasicMaterial({color:GREEN,transparent:true,opacity:.28});
 const rowY=r=>(ROWS-1)/2*(MH+GY)-r*(MH+GY)+1.6;
 const WALL_TOP=rowY(0)+MH/2,WALL_BOT=rowY(ROWS-1)-MH/2;
@@ -1385,7 +1389,7 @@ const tilt=new THREE.Group();tilt.position.y=-0.55;pan.add(tilt);
   const coneG=new THREE.ConeGeometry(2.6,10,40,1,true);coneG.translate(0,-5,0);coneG.rotateX(-Math.PI/2);
   const cone=new THREE.Mesh(coneG,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:U,
     vertexShader:`varying float vZ;varying vec3 vN,vV;void main(){vZ=position.z;vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*mv;}`,
-    fragmentShader:`uniform float uT;varying float vZ;varying vec3 vN,vV;void main(){float f=1.-abs(dot(vN,vV));float a=exp(-vZ*.22)*.10*(.4+f);
+    fragmentShader:`uniform float uT;varying float vZ;varying vec3 vN,vV;void main(){float f=1.-abs(dot(vN,vV));float a=exp(-vZ*.22)*.028*(.4+f);
       a*=.85+.15*sin(vZ*6.-uT*6.);gl_FragColor=vec4(0.80,0.86,0.93,a);}`}));
   cone.position.z=0.88;tilt.add(cone);cctv.userData.cone=cone;
   // camera that renders the SELF feed
