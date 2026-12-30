@@ -1085,48 +1085,94 @@ function specTick(t){
     SPEC.ax0=SPEC.ax.slice();SPEC.ax=[0,0,0,0].map(()=>+(0.3+Math.random()*0.65).toFixed(2));}
   const k=Math.min(1,(t-SPEC.t0)/0.6);return SPEC.ax.map((v,i)=>SPEC.ax0[i]+(v-SPEC.ax0[i])*(1-Math.pow(1-k,3)));
 }
+
+// ── 3D 투영 도우미 (캔버스 안 입체 그래픽) ──
+function V3(cx,cy,sc,yaw,pitch,dist){const cy_=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  return (X,Y,Z)=>{const x1=X*cy_-Z*sy,z1=X*sy+Z*cy_;const y2=Y*cp-z1*sp,z2=Y*sp+z1*cp;const f=dist/(dist+z2);return [cx+x1*sc*f,cy-y2*sc*f,z2,f];};}
+function poly3(x,P,pts,close){x.beginPath();pts.forEach((q,i)=>{const r=P(...q);i?x.lineTo(r[0],r[1]):x.moveTo(r[0],r[1]);});if(close)x.closePath();}
+function floorGrid(x,P,n,s,a){for(let i=-n;i<=n;i++){const al=a*(1-Math.abs(i)/n*.6);x.strokeStyle=`rgba(140,190,195,${al})`;x.lineWidth=1;poly3(x,P,[[i*s,0,-n*s],[i*s,0,n*s]]);x.stroke();poly3(x,P,[[-n*s,0,i*s],[n*s,0,i*s]]);x.stroke();}}
+function box3(x,P,cx,cz,w,d,h,col,a){const v=[[cx-w,0,cz-d],[cx+w,0,cz-d],[cx+w,0,cz+d],[cx-w,0,cz+d]];const u=v.map(q=>[q[0],h,q[2]]);
+  const faces=[[v[0],v[1],u[1],u[0]],[v[1],v[2],u[2],u[1]],[v[2],v[3],u[3],u[2]],[v[3],v[0],u[0],u[3]],u];
+  faces.map(f=>({f,z:f.reduce((s,q)=>s+P(...q)[2],0)/f.length})).sort((p,q)=>q.z-p.z).forEach(({f},k)=>{
+    poly3(x,P,f,true);x.fillStyle=`rgba(${col},${f===u?a*1.4:a*(.55+.12*k)})`;x.fill();x.strokeStyle=`rgba(${col},.9)`;x.lineWidth=1;x.stroke();});}
 const DRAW={
   inter(x,W,H,t){
     panelHeader(x,W,'교차 분석 INTERSECTION','F.01','');
-    const cx=W/2,cy=48+(H-48)/2,r=(H-48)*0.33+Math.sin(t*.8)*3,off=r*0.42;
-    x.strokeStyle=GD+'.12)';x.lineWidth=1;
-    for(let gx=0;gx<W;gx+=26){x.beginPath();x.moveTo(gx,48);x.lineTo(gx,H);x.stroke();}
-    for(let gy=48;gy<H;gy+=26){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke();}
-    const g=x.createRadialGradient(cx,cy,0,cx,cy,r*0.7);g.addColorStop(0,'rgba(164,176,196,.55)');g.addColorStop(1,'rgba(51,55,62,0)');
-    x.save();x.beginPath();x.arc(cx-off,cy,r,0,7);x.clip();x.beginPath();x.arc(cx+off,cy,r,0,7);x.fillStyle=g;x.fill();x.restore();
-    x.setLineDash([5,5]);x.strokeStyle='#a4b0c4';x.lineWidth=2;
-    x.beginPath();x.arc(cx-off,cy,r,0,7);x.stroke();x.beginPath();x.arc(cx+off,cy,r,0,7);x.stroke();x.setLineDash([]);
-    x.strokeStyle=GD+'.5)';x.beginPath();x.moveTo(cx-off-r-10,cy);x.lineTo(cx+off+r+10,cy);x.stroke();
-    const a=t*.6,px=cx+off+Math.cos(a)*r,py=cy+Math.sin(a)*r;
-    x.beginPath();x.moveTo(cx+off,cy);x.lineTo(px,py);x.stroke();
-    x.fillStyle=GR;[cx-off,cx,cx+off].forEach(v=>{x.beginPath();x.arc(v,cy,4,0,7);x.fill();});
-    x.beginPath();x.arc(px,py,5,0,7);x.fill();
+    const top=48,P=V3(W/2,top+(H-top)*.56,(H-top)*.36,t*.25,.42,5);
+    x.save();x.beginPath();x.rect(0,top,W,H-top);x.clip();
+    floorGrid(x,(a,b,c)=>P(a,b-1.15,c),6,.4,.16);
+    const R=1,off=.55;
+    // 구 두 개 (위도·경도 와이어프레임, 뒤→앞)
+    [[-off,'190,205,215'],[off,'120,200,195']].forEach(([ox,col])=>{
+      for(let la=-60;la<=60;la+=30){const y=Math.sin(la*Math.PI/180)*R,r=Math.cos(la*Math.PI/180)*R;const pts=[];for(let k=0;k<=48;k++){const a=k/48*Math.PI*2;pts.push([ox+Math.cos(a)*r,y,Math.sin(a)*r]);}
+        x.strokeStyle=`rgba(${col},.32)`;x.lineWidth=1;poly3(x,P,pts);x.stroke();}
+      for(let lo=0;lo<180;lo+=30){const a0=lo*Math.PI/180,pts=[];for(let k=0;k<=48;k++){const b=k/48*Math.PI*2;pts.push([ox+Math.cos(b)*R*Math.cos(a0),Math.sin(b)*R,Math.cos(b)*R*Math.sin(a0)]);}
+        x.strokeStyle=`rgba(${col},.22)`;poly3(x,P,pts);x.stroke();}
+      const c=P(ox,0,0),g=x.createRadialGradient(c[0],c[1],0,c[0],c[1],(H-top)*.36*c[3]);g.addColorStop(0,`rgba(${col},.16)`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.beginPath();x.arc(c[0],c[1],(H-top)*.36*c[3],0,7);x.fill();
+    });
+    // 교집합 링 (두 구가 만나는 원) + 렌즈 채움
+    const rr=Math.sqrt(R*R-off*off),ring=[];for(let k=0;k<=64;k++){const a=k/64*Math.PI*2;ring.push([0,Math.cos(a)*rr,Math.sin(a)*rr]);}
+    poly3(x,P,ring,true);x.fillStyle='rgba(150,230,220,.18)';x.fill();x.strokeStyle='#bff0ea';x.lineWidth=2.5;x.stroke();
+    // 그림자
+    poly3(x,P,ring.map(q=>[q[0]*1+0,-1.15,q[2]]));x.strokeStyle='rgba(0,0,0,.0)';
+    const sp=P(0,-1.15,0);x.fillStyle='rgba(120,200,195,.12)';x.beginPath();x.ellipse(sp[0],sp[1],60*sp[3],14*sp[3],0,0,7);x.fill();
+    // 궤도 점
+    const a=t*.9,pt=[0,Math.cos(a)*rr,Math.sin(a)*rr],pp=P(...pt),c0=P(0,0,0);
+    x.strokeStyle='rgba(191,240,234,.6)';x.lineWidth=1;x.beginPath();x.moveTo(c0[0],c0[1]);x.lineTo(pp[0],pp[1]);x.stroke();
+    x.fillStyle='#e6fffb';x.beginPath();x.arc(pp[0],pp[1],5*pp[3],0,7);x.fill();
+    x.restore();
     x.font=PF(19);x.fillStyle=TX;x.textAlign='left';x.textBaseline='alphabetic';
-    x.fillText('SET (A)',cx-off-r+6,cy-r-6);x.fillText('INCL (B)',cx+off+r*0.2,cy+r+22);
-    x.fillText(`(${Math.round(Math.cos(a)*51)},${Math.round(Math.sin(a)*51)})`,px+8,py-8);
-    x.fillText('A∩B = 32',cx+off+r*0.25,cy-r*0.55);
-    x.fillStyle=GD+'.7)';x.fillText(`r=${Math.round(r/2)}`,cx-off-r+10,cy-8);x.fillText('A\\B',cx-off-r+14,cy+30);
+    const la=P(-off-.7,1.05,0),lb=P(off+.4,-1.0,0);x.fillText('SET (A)',la[0],la[1]);x.fillText('INCL (B)',lb[0],lb[1]);
+    x.fillStyle='#bff0ea';x.fillText('A∩B = 32',pp[0]+10,pp[1]-8);
+    x.font=PF(16,400);x.fillStyle=GD+'.7)';x.fillText(`yaw ${((t*.25*57.3)%360).toFixed(0)}°  r=${rr.toFixed(2)}`,12,H-12);
   },
   contour(x,W,H,t){
     panelHeader(x,W,'밀도 분포 DENSITY','F.02','');
-    const top=48,secH=74,fh=H-top-secH,cx=W*0.5+Math.sin(t*.25)*30,cy=top+fh*0.5+Math.cos(t*.2)*12;
-    x.save();x.beginPath();x.rect(0,top,W,fh);x.clip();
-    for(let k=1;k<12;k++){
-      x.strokeStyle=k%4===0?GD+'.85)':GD+'.45)';x.lineWidth=k%4===0?2:1.2;x.beginPath();
-      for(let s=0;s<=64;s++){const a=s/64*Math.PI*2;
-        const rr=k*20*(1+.22*Math.sin(a*3+t*.4+k*.3)+.12*Math.cos(a*5-t*.3));
-        const X=cx+Math.cos(a)*rr*1.45,Y=cy+Math.sin(a)*rr*0.8;s?x.lineTo(X,Y):x.moveTo(X,Y);}
-      x.closePath();x.stroke();
-    }
+    const top=48,secH=70,P=V3(W/2,top+(H-top-secH)*.66,(W)*.19,t*.18+.6,.62,7);
+    const hf=(X,Z)=>1.25*Math.exp(-((X-.6*Math.sin(t*.2))**2+(Z-.3)**2)/1.1)+.6*Math.exp(-((X+1.4)**2+(Z+.9)**2)/.6)+.08*Math.sin(X*2.3+t*.6)*Math.cos(Z*2.1);
+    x.save();x.beginPath();x.rect(0,top,W,H-top-secH);x.clip();
+    const N=22,S=3,st=S*2/N;
+    // 와이어 메시: 뒤에서 앞으로
+    for(let i=0;i<=N;i++){const z=-S+i*st,pts=[];for(let j=0;j<=N;j++){const X=-S+j*st;pts.push([X,hf(X,z),z]);}
+      x.strokeStyle=`rgba(150,215,210,${.3+.4*(i/N)})`;x.lineWidth=1;poly3(x,P,pts);x.stroke();}
+    for(let j=0;j<=N;j++){const X=-S+j*st,pts=[];for(let i=0;i<=N;i++){const z=-S+i*st;pts.push([X,hf(X,z),z]);}
+      x.strokeStyle='rgba(150,215,210,.26)';poly3(x,P,pts);x.stroke();}
+    // 높이 등고선 점 (높을수록 밝게)
+    for(let i=0;i<=N*2;i++)for(let j=0;j<=N*2;j++){const X=-S+j*st/2,z=-S+i*st/2,h=hf(X,z);const lv=h*6;if(Math.abs(lv-Math.round(lv))<.07&&h>.12){const p=P(X,h,z);x.fillStyle=`rgba(200,245,240,${Math.min(.9,.25+h*.5)})`;x.fillRect(p[0]-1,p[1]-1,2.2,2.2);}}
+    // 피크 마커
+    const px=.6*Math.sin(t*.2),ph=hf(px,.3),pk=P(px,ph,.3),pb=P(px,0,.3);
+    x.strokeStyle='#e6fffb';x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.moveTo(pb[0],pb[1]);x.lineTo(pk[0],pk[1]-24);x.stroke();x.setLineDash([]);
+    x.fillStyle='#e6fffb';x.beginPath();x.arc(pk[0],pk[1],4,0,7);x.fill();
     x.restore();
-    x.strokeStyle='#bfcde5';x.lineWidth=2;x.beginPath();x.moveTo(cx-12,cy);x.lineTo(cx+12,cy);x.moveTo(cx,cy-12);x.lineTo(cx,cy+12);x.stroke();
-    x.font=PF(24);x.fillStyle='#bfcde5';x.textAlign='left';x.textBaseline='middle';x.fillText(`PK +${148+Math.round(Math.sin(t*.7)*6)}`,cx+18,cy-6);
-    // section A–A'
+    x.font=PF(22);x.fillStyle='#e6fffb';x.textAlign='left';x.textBaseline='middle';x.fillText(`PK +${148+Math.round(Math.sin(t*.7)*6)}`,pk[0]+10,pk[1]-30);
     const sy=H-secH;x.strokeStyle=GD+'.7)';x.lineWidth=1;x.beginPath();x.moveTo(0,sy);x.lineTo(W,sy);x.stroke();
-    x.font=PF(18);x.fillStyle=GD+'.85)';x.fillText('SECTION A–A′',10,sy+18);
-    x.strokeStyle=GR;x.lineWidth=2;x.beginPath();
-    for(let X=0;X<=W;X+=4){const d=(X-cx)/W;const Y=H-8-Math.exp(-d*d*16)*(secH-30)-Math.sin(X*.05+t)*2;X?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();
-    x.strokeStyle=GD+'.5)';x.beginPath();x.moveTo(cx,sy);x.lineTo(cx,H);x.stroke();
+    x.font=PF(17);x.fillStyle=GD+'.85)';x.fillText('SECTION A–A′',10,sy+16);
+    const g=x.createLinearGradient(0,sy,0,H);g.addColorStop(0,'rgba(140,210,205,.35)');g.addColorStop(1,'rgba(140,210,205,0)');
+    x.beginPath();x.moveTo(0,H);for(let X=0;X<=W;X+=4){const xx=-S+X/W*S*2;x.lineTo(X,H-6-hf(xx,.3)*(secH-26)/1.4);}x.lineTo(W,H);x.closePath();x.fillStyle=g;x.fill();
+    x.strokeStyle=GR;x.lineWidth=2;x.beginPath();for(let X=0;X<=W;X+=4){const xx=-S+X/W*S*2,Y=H-6-hf(xx,.3)*(secH-26)/1.4;X?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();
+  },
+  radar(x,W,H,t){
+    panelHeader(x,W,'형태 지표 MORPHOLOGY','F.04','');
+    const ax=specTick(t),top=48,P=V3(W/2,top+(H-top)*.6,Math.min(W,H-top)*.3,t*.2,.55,5);
+    x.save();x.beginPath();x.rect(0,top,W,H-top);x.clip();
+    floorGrid(x,P,5,.3,.12);
+    const A=[0,Math.PI/2,Math.PI,Math.PI*1.5],L=['DS','SD','SA','KV'];
+    const pt=(i,v,h)=>[Math.cos(A[i])*v*1.2,h,Math.sin(A[i])*v*1.2];
+    [.25,.5,.75,1].forEach(v=>{x.setLineDash(v<1?[4,4]:[]);poly3(x,P,[0,1,2,3].map(i=>pt(i,v,0)),true);x.strokeStyle='rgba(140,190,195,.3)';x.lineWidth=1;x.stroke();});x.setLineDash([]);
+    [0,1,2,3].forEach(i=>{poly3(x,P,[[0,0,0],pt(i,1.08,0)]);x.strokeStyle='rgba(140,190,195,.45)';x.stroke();});
+    // 고스트(이전 판정) 바닥면
+    poly3(x,P,[.7,.62,.5,.55].map((v,i)=>pt(i,v,0)),true);x.fillStyle='rgba(128,138,153,.12)';x.fill();
+    // 값 = 높이 → 입체 프리즘
+    const hgt=v=>v*1.1,base=ax.map((v,i)=>pt(i,v,0)),topP=ax.map((v,i)=>pt(i,v,hgt(v)));
+    const sides=[0,1,2,3].map(i=>{const j=(i+1)%4,f=[base[i],base[j],topP[j],topP[i]];return {f,z:f.reduce((s,q)=>s+P(...q)[2],0)/4};}).sort((a,b)=>b.z-a.z);
+    poly3(x,P,base,true);x.fillStyle='rgba(120,200,195,.18)';x.fill();
+    sides.forEach(({f},k)=>{poly3(x,P,f,true);x.fillStyle=`rgba(120,200,195,${.08+.05*k})`;x.fill();x.strokeStyle='rgba(180,235,230,.55)';x.lineWidth=1;x.stroke();});
+    poly3(x,P,topP,true);x.fillStyle='rgba(170,235,228,.28)';x.fill();x.strokeStyle='#bff0ea';x.lineWidth=2.5;x.stroke();
+    x.restore();
+    x.textAlign='center';x.textBaseline='middle';
+    ax.forEach((v,i)=>{const p=P(...topP[i]),b=P(...base[i]);x.strokeStyle='rgba(191,240,234,.5)';x.lineWidth=1;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(p[0],p[1]);x.stroke();
+      x.fillStyle='#e6fffb';x.beginPath();x.arc(p[0],p[1],5,0,7);x.fill();x.font=PF(20);x.fillStyle=TX;x.fillText(v.toFixed(2),p[0],p[1]-16);
+      const lp=P(...pt(i,1.28,0));x.font=PF(22);x.fillStyle=GR;x.fillText(L[i],lp[0],lp[1]);});
   },
   data(x,W,H,t){
     panelHeader(x,W,'DATA','F.03','');
@@ -1139,13 +1185,23 @@ const DRAW={
     const j=v=>(v+Math.sin(t*1.3+v)*0.4);
     const rows=[[['|A|','2,847',TX],['|B|','2,310',TX],['|A∩B|','32',PK],['|A∪B|','5,125',TX]],
       [['∂A',j(329.1).toFixed(1),TX],['Δ','+'+j(14.9).toFixed(1),TX],['∩','RATIO',GD+'.7)'],['','',TX]],
-      [['+36','▓▓▓',TX],['+72','▓▓▓',TX],['+108','▓▓▓',TX],['','',TX]],
+      [],
       [['∇mag',j(2.29).toFixed(2),TX],['azim',((343+t*4)%360|0)+'°',TX],['pk','3',PK],['','',TX]]];
     rows.forEach((col,c)=>col.forEach(([k,v,cl],r)=>{
       const y=top+90+r*34;x.font=PF(19,400);x.fillStyle=GD+'.7)';x.fillText(k,c*cw+8,y);
       x.font=PF(19);x.fillStyle=cl;x.textAlign='right';x.fillText(v,(c+1)*cw-8,y);x.textAlign='left';
     }));
     x.strokeStyle=GD+'.5)';x.strokeRect(cw+10,top+168,cw-20,8);x.fillStyle=GR;x.fillRect(cw+11,top+169,(cw-22)*(.4+.2*Math.sin(t)),6);
+    // ELEV BANDS → 입체 막대
+    const P=V3(2*cw+cw/2,top+178,cw*.3,.7+Math.sin(t*.3)*.15,.5,6);
+    floorGrid(x,P,3,.5,.12);
+    [[-1,.9],[0,1.6],[1,2.3]].forEach(([z,h],k)=>{box3(x,P,-.6+k*.6,z*.2,.22,.22,h*(.85+.15*Math.sin(t*1.1+k)),'140,210,205',.18);});
+    x.font=PF(16,400);x.fillStyle=TX;['+36','+72','+108'].forEach((s,k)=>{const p=P(-.6+k*.6,0,.6);x.textAlign='center';x.fillText(s,p[0],p[1]+16);});x.textAlign='left';
+    // GRADIENT → 3D 벡터 화살표
+    const Q=V3(3*cw+cw/2,top+210,cw*.25,t*.4,.45,6),az=(343+t*4)*Math.PI/180,tip=[Math.cos(az)*1.2,.9,Math.sin(az)*1.2];
+    floorGrid(x,Q,2,.6,.1);poly3(x,Q,[[0,0,0],tip]);x.strokeStyle='#bff0ea';x.lineWidth=2;x.stroke();
+    const tp=Q(...tip);x.fillStyle='#e6fffb';x.beginPath();x.arc(tp[0],tp[1],4,0,7);x.fill();
+    poly3(x,Q,[[0,0,0],[tip[0],0,tip[2]],tip]);x.setLineDash([3,3]);x.strokeStyle='rgba(191,240,234,.45)';x.lineWidth=1;x.stroke();x.setLineDash([]);
   },
   gallery(x,W,H,t,hx){
     panelHeader(x,W,'GALLERY','G.','');
@@ -1160,29 +1216,15 @@ const DRAW={
       x.fillStyle=Math.sin(t*4+c)>-.3?GR:GD+'.3)';x.beginPath();x.arc(ox+86,top+26,9,0,7);x.fill();
       x.strokeStyle=GD+'.3)';x.beginPath();x.moveTo(ox,top+48);x.lineTo(ox+cw,top+48);x.stroke();
       x.font=PF(26);x.fillStyle=TX;name.forEach((n,k)=>x.fillText(n,ox+10,top+76+k*30));
+      // 입체 아이콘: G.01 = 겹친 사진 장, G.02 = 회전 큐브
+      const P=V3(ox+cw*.74,top+92,cw*.11,t*.5+c,.5,6);
+      if(c===0){for(let k=0;k<5;k++){const y=k*.28-.5;poly3(x,P,[[-1,y,-.7],[1,y,-.7],[1,y,.7],[-1,y,.7]],true);x.fillStyle=`rgba(140,210,205,${.06+k*.03})`;x.fill();x.strokeStyle=`rgba(191,240,234,${.3+k*.12})`;x.lineWidth=1;x.stroke();}}
+      else{const v=[-1,1];const E=[];v.forEach(a=>v.forEach(b=>{E.push([[a,b,-1],[a,b,1]],[[a,-1,b],[a,1,b]],[[-1,a,b],[1,a,b]]);}));
+        E.forEach(e=>{poly3(x,P,e);x.strokeStyle='rgba(191,240,234,.7)';x.lineWidth=1.3;x.stroke();});
+        const s=.45+.15*Math.sin(t*2);E.forEach(e=>{poly3(x,P,e.map(q=>q.map(u=>u*s)));x.strokeStyle='rgba(140,210,205,.45)';x.stroke();});}
       kv.forEach(([k,v,cl],r)=>{const y=top+150+r*30;x.font=PF(19,400);x.fillStyle=GD+'.6)';x.fillText(k,ox+10,y);x.font=PF(20);x.fillStyle=cl;x.textAlign='right';x.fillText(v,ox+cw-12,y);x.textAlign='left';});
       x.font=PF(20);x.fillStyle=hv?'#bfcde5':GD+'.8)';x.fillText('→ OPEN',ox+10,H-22);
     });
-  },
-  radar(x,W,H,t){
-    panelHeader(x,W,'형태 지표 MORPHOLOGY','F.04','');
-    const ax=specTick(t),cx=W/2,cy=48+(H-48)/2+6,R=Math.min(W,H-48)*0.34;
-    const P=(i,v)=>{const a=[-Math.PI/2,0,Math.PI/2,Math.PI][i];return [cx+Math.cos(a)*R*v,cy+Math.sin(a)*R*v];};
-    x.strokeStyle=GD+'.25)';x.lineWidth=1;
-    [.25,.5,.75,1].forEach(v=>{x.setLineDash(v<1?[4,4]:[]);x.beginPath();[0,1,2,3].forEach(i=>{const [a,b]=P(i,v);i?x.lineTo(a,b):x.moveTo(a,b);});x.closePath();x.stroke();});
-    x.setLineDash([]);x.beginPath();x.moveTo(cx,cy-R);x.lineTo(cx,cy+R);x.moveTo(cx-R,cy);x.lineTo(cx+R,cy);x.stroke();
-    x.font=PF(17,400);x.fillStyle=GD+'.5)';x.textAlign='left';x.textBaseline='middle';
-    ['0.25','0.50','0.75','1.00'].forEach((s,k)=>x.fillText(s,cx+6,cy-R*(k+1)/4));
-    // ghost
-    x.fillStyle='rgba(128,138,153,.12)';x.strokeStyle='rgba(141,152,169,.4)';x.beginPath();
-    [.7,.62,.5,.55].forEach((v,i)=>{const [a,b]=P(i,v+.05*Math.sin(t+i));i?x.lineTo(a,b):x.moveTo(a,b);});x.closePath();x.fill();x.stroke();
-    x.fillStyle='rgba(164,176,196,.25)';x.strokeStyle='#a4b0c4';x.lineWidth=3;x.beginPath();
-    ax.forEach((v,i)=>{const [a,b]=P(i,v);i?x.lineTo(a,b):x.moveTo(a,b);});x.closePath();x.fill();x.stroke();
-    x.font=PF(22);x.textAlign='center';
-    ax.forEach((v,i)=>{const [a,b]=P(i,v);x.fillStyle='#a4b0c4';x.beginPath();x.arc(a,b,6,0,7);x.fill();
-      x.fillStyle=TX;x.fillText(v.toFixed(2),a+(i===1?-34:i===3?34:0),b+(i===0?-18:i===2?18:-16));});
-    x.font=PF(24);x.fillStyle=GR;
-    [['DS',cx,cy-R-24],['SD',cx+R+30,cy],['SA',cx,cy+R+26],['KV',cx-R-30,cy]].forEach(([s,a,b])=>x.fillText(s,a,b));
   },
   analysis(x,W,H,t){
     panelHeader(x,W,'판정 현황 VERDICT','F.04','');
@@ -1197,6 +1239,11 @@ const DRAW={
       [['score',score.toFixed(2),PK],['cut',cut,cut==='DROP'?'#ff5a4f':AM]]];
     C.forEach((col,c)=>col.forEach(([k,v,cl],r)=>{const y=top+68+r*34;x.font=PF(19,400);x.fillStyle=GD+'.65)';x.textAlign='left';x.fillText(k,c*cw+10,y);
       x.font=PF(20);x.fillStyle=cl;x.textAlign='right';x.fillText(v,(c+1)*cw-10,y);}));
+    // 점수 게이지 → 입체 기둥 4개 + 컷라인 평면
+    const P=V3(2*cw+cw/2,H-26,cw*.2,.55+Math.sin(t*.25)*.2,.42,6);
+    floorGrid(x,P,2,.5,.1);
+    const cutY=.6*2.2;poly3(x,P,[[-1.1,cutY,-.5],[1.1,cutY,-.5],[1.1,cutY,.5],[-1.1,cutY,.5]],true);x.fillStyle='rgba(255,120,100,.08)';x.fill();x.strokeStyle='rgba(255,140,120,.45)';x.lineWidth=1;x.stroke();
+    ax.forEach((v,k)=>box3(x,P,-.75+k*.5,0,.16,.16,v*2.2,'140,210,205',.2));
   },
   pilot(x,W,H,t,hx){
     panelHeader(x,W,'미분류 채널 UNSORTED','','');
@@ -1208,9 +1255,17 @@ const DRAW={
     tabs.forEach((s,k)=>{if(k)x.beginPath(),x.moveTo(k*tw,ty),x.lineTo(k*tw,ty+40),x.stroke();
       x.fillStyle=k===act?GR:GD+'.55)';x.font=PF(18);x.textAlign='center';x.fillText(s,k*tw+tw/2,ty+21);
       if(k===act){x.fillRect(k*tw+8,ty+37,tw-16,3);}});
-    x.textAlign='left';x.font=PF(18,400);x.fillStyle=GD+'.6)';x.fillText('DATE    QUERY',14,ty+70);
-    x.textAlign='center';x.fillStyle=GD+'.75)';x.font=PF(20,400);
-    const msg=['— NO RECORDS —','CANDIDATES: 0','GRAMMAR CODES: 83'][act];x.fillText(msg+(Math.sin(t*5)>0?' _':'  '),W/2,ty+118);
+    // 공집합 Ø → 회전하는 3D 토러스 + 사선
+    const P=V3(W/2,ty+40+(H-ty-120)/2+10,Math.min(W,H-ty-120)*.3,t*.35,.5+Math.sin(t*.3)*.2,5);
+    floorGrid(x,(a,b,c)=>P(a,b-1.2,c),5,.35,.1);
+    const Rm=.9,rm=.22;
+    for(let u=0;u<24;u++){const a=u/24*Math.PI*2,pts=[];for(let v=0;v<=16;v++){const b=v/16*Math.PI*2;pts.push([(Rm+rm*Math.cos(b))*Math.cos(a),rm*Math.sin(b),(Rm+rm*Math.cos(b))*Math.sin(a)].map((q,i)=>i===1?q:q));}
+      const rot=pts.map(([X,Y,Z])=>[X,Z,Y]);poly3(x,P,rot);x.strokeStyle='rgba(140,210,205,.3)';x.lineWidth=1;x.stroke();}
+    for(let v=0;v<8;v++){const b=v/8*Math.PI*2,pts=[];for(let u=0;u<=48;u++){const a=u/48*Math.PI*2;pts.push([(Rm+rm*Math.cos(b))*Math.cos(a),(Rm+rm*Math.cos(b))*Math.sin(a),rm*Math.sin(b)]);}
+      poly3(x,P,pts);x.strokeStyle='rgba(191,240,234,.45)';x.stroke();}
+    poly3(x,P,[[-1.4,-1.4,0],[1.4,1.4,0]]);x.strokeStyle='#bff0ea';x.lineWidth=2.5;x.stroke();
+    x.textAlign='center';x.fillStyle=GD+'.75)';x.font=PF(18,400);
+    const msg=['— NO RECORDS —','CANDIDATES: 0','GRAMMAR CODES: 83'][act];x.fillText(msg+(Math.sin(t*5)>0?' _':'  '),W/2,H-78);
     const hv=hx!=null;
     x.fillStyle=hv?'rgba(164,176,196,.16)':'rgba(164,176,196,.05)';x.fillRect(10,H-60,W-20,46);
     x.strokeStyle=hv?'#bfcde5':GD+'.7)';x.lineWidth=2;x.strokeRect(10,H-60,W-20,46);
@@ -1252,7 +1307,7 @@ function drawPanel(p,t){
   x.fillStyle=bg;x.fillRect(0,0,W,H);
   // 미세 도트 그리드
   x.fillStyle='rgba(150,200,205,.06)';for(let gy=6;gy<H;gy+=12)for(let gx=6;gx<W;gx+=12)x.fillRect(gx,gy,1,1);
-  x.save();x.shadowColor='rgba(150,215,220,.45)';x.shadowBlur=5;DRAW[p.kind](x,W,H,t,p.hx);x.restore();
+  x.save();x.shadowColor="rgba(150,215,220,.4)";x.shadowBlur=3;DRAW[p.kind](x,W,H,t,p.hx);x.restore();
   // 안쪽 그림자(깊이감)
   const iv=x.createLinearGradient(0,0,0,H);iv.addColorStop(0,'rgba(0,0,0,.35)');iv.addColorStop(.08,'rgba(0,0,0,0)');iv.addColorStop(.9,'rgba(0,0,0,0)');iv.addColorStop(1,'rgba(0,0,0,.4)');x.fillStyle=iv;x.fillRect(0,0,W,H);
   x.strokeStyle=p.hx!=null?'#cfe3ea':'#5e6b74';x.lineWidth=1.5;x.strokeRect(.75,.75,W-1.5,H-1.5);
@@ -1732,7 +1787,7 @@ function loop(){
   monitors.forEach(m=>{if((frameN+m.i)%every===0||m===hover)drawOverlay(m,t,blink);});
   if(frameN%6===0)drawDesk(t);
   if(bands.tk)bands.tk.tex.offset.x=(t*0.018)%1;
-  panels.forEach(p=>{if((frameN+p.i*3)%(isMob?10:6)===0||p===pHover)drawPanel(p,t);});
+  panels.forEach(p=>{if((frameN+p.i)%(isMob?10:2)===0||p===pHover)drawPanel(p,t);});
 
   tubes.forEach((o,k)=>{o.t.material.color.setHex(o.flick&&Math.random()<.08?0x1a1c1f:0x7a8392);});
   const dk=scene.userData.desk;
@@ -1745,11 +1800,11 @@ function loop(){
     m.hack=Math.max(0,m.hack-dt*5);u.uHack.value=m.hack*m.hack;
     u.uHover.value+=((m===hover?1:0)-u.uHover.value)*0.15;
     u.uDim.value+=(((hover&&m!==hover)?1:0)-u.uDim.value)*0.1;
-    m.edge.material.opacity=0.38+u.uHover.value*0.5;
+    m.edge.material.opacity=0.12+u.uHover.value*0.25;
     m.edge.material.color.setHex(m===hover?0xa4b0c4:GREEN);
     m.led.visible=m.f.lost?(Math.sin(t*9+m.i)>0):(Math.sin(t*1.3+m.i*2.1)>-.8);
     m.led2.visible=Math.random()<(m===hover?.5:.04);
-    m.lip.material.opacity=.25+u.uHover.value*.6;
+    m.lip.material.opacity=.1+u.uHover.value*.3;
     if(m.grp.userData.shaft)m.grp.userData.shaft.material.uniforms.uI.value=.35+u.uHover.value*1.6;
     const s=1+u.uHover.value*0.03;m.grp.scale.set(s,s,1);
   });
