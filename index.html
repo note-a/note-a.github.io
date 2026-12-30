@@ -48,7 +48,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;z-index:1}
 <li>무단 접근 및 기록의 외부 유출 시 관련 규정에 따라 조치됩니다.<span>Unauthorized access or disclosure will be acted upon.</span></li>
 </ol>
 <div class="lg" id="lg"></div>
-<div class="rdlog"><span>열람기록</span><span>열람자 <b id="rdid">—</b></span><span>열람 후 즉시 반납 · 복사 및 촬영 금지</span></div>
+<div class="rdlog"><span>열람기록</span><span>접속 IP·브라우저 정보는 방문 기록으로 저장됩니다</span><span>열람자 <b id="rdid">—</b></span><span>열람 후 즉시 반납 · 복사 및 촬영 금지</span></div>
 <label class="ck"><input type="checkbox" id="agree"> 위 내용을 확인하였으며 관측에 동의합니다. <span>I have read and consent.</span></label>
 <div class="ft"><span>SET.OS 관측기록관리국장<br><span class="e2">OBSERVATION RECORDS BUREAU</span></span><button class="enter" id="enter" disabled>동의 및 접속 ENTER</button></div></div></div>
 <div id="scan"></div><div id="cls"><span>대외비 &nbsp;·&nbsp; CLASSIFIED &nbsp;·&nbsp; 본 화면의 내용은 인가된 자 외에 열람할 수 없음</span></div>
@@ -195,6 +195,12 @@ html.offbg{background:#000}
 
 </style>
 <script>
+window.__sid='SBJ-'+Math.random().toString(16).slice(2,8).toUpperCase();
+function __logVisit(ip){try{fetch('https://pebjiuctncctcqceomdm.supabase.co/rest/v1/site_visits',{method:'POST',keepalive:true,
+  headers:{'apikey':'sb_publishable_COccPm3r7RzvevlJVbqTbA_06nWG230','Content-Type':'application/json','Prefer':'return=minimal'},
+  body:JSON.stringify({ip:ip||null,page:location.pathname.slice(0,200),ua:navigator.userAgent.slice(0,400),screen:screen.width+'x'+screen.height,
+    tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||'').slice(0,60),ref:(document.referrer||'').slice(0,400),subject_id:window.__sid})}).catch(()=>{});}catch(e){}}
+fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(j=>{window.__ip=j.ip;__logVisit(j.ip);const e=document.getElementById('ipv');if(e)e.textContent=j.ip;}).catch(()=>{__logVisit(null);window.__ip='확인 불가';const e=document.getElementById('ipv');if(e)e.textContent='확인 불가';});
 const nEl=document.getElementById('n'),wEl=document.getElementById('w');
 const NOISE=' .·:;-~=+*';
 const NAMES=['edge','threshold','corner','horizon','diagonal','repetition','gap','glare','reflection','back','half-face','doorway',
@@ -245,10 +251,10 @@ function frame(){step();const now=performance.now();
   if(!leaving)setTimeout(()=>requestAnimationFrame(frame),40)}
 frame();
 (function(){const lg=document.getElementById('lg');const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'—';
-  const id='SBJ-'+Math.random().toString(16).slice(2,8).toUpperCase();
-  const d=new Date(),ds=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' '+d.toTimeString().slice(0,8);const L=[[`접속일시  ${ds}`,''],[`단말정보  ${screen.width}×${screen.height} · ${tz}`,''],[`대상번호  ${id}`,'r'],['처리상태  관측 중 UNDER OBSERVATION','r']];
+  const id=window.__sid;
+  const d=new Date(),ds=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' '+d.toTimeString().slice(0,8);const L=[[`접속일시  ${ds}`,''],[`단말정보  ${screen.width}×${screen.height} · ${tz}`,''],[`접속 IP   <span id="ipv">조회 중 …</span>`,'r'],[`대상번호  ${id}`,'r'],['처리상태  관측 중 UNDER OBSERVATION','r']];
   let i=0;(function nx(){if(i>=L.length)return;const d=document.createElement('div');if(L[i][1])d.className=L[i][1];lg.appendChild(d);const s=L[i][0];let k=0;
-    (function ty(){d.textContent=s.slice(0,++k);if(k<s.length)setTimeout(ty,14);else{i++;setTimeout(nx,380);}})();})();
+    const html=/<span/.test(s),plain=s.replace(/<[^>]+>/g,'');(function ty(){d.textContent=plain.slice(0,++k);if(k<plain.length)setTimeout(ty,14);else{if(html){d.innerHTML=s;if(window.__ip)document.getElementById('ipv').textContent=window.__ip;}i++;setTimeout(nx,380);}})();})();
   document.getElementById('ret-t').textContent=id+' · TRACKING';document.getElementById('rdid').textContent=id;
   const ret=document.getElementById('ret');let rx=innerWidth/2,ry=innerHeight/2;
   (function lp(){const tx=(ex+.5)*innerWidth/cols,ty=(ey+.5)*innerHeight/rows;rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;ret.style.transform=`translate(${rx|0}px,${ry|0}px)`;requestAnimationFrame(lp)})();})();
